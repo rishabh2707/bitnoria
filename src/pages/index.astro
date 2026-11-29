@@ -1,150 +1,326 @@
+
 ---
 import '../styles/global.css';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
 const topics = [
-	{ title: 'AI Agents', href: `${base}/ai-agents/`, text: 'Agents, LLMs, and the tooling around them.' },
-	{ title: 'Distributed Systems', href: `${base}/distributed-systems/`, text: 'Scalable, resilient architectures and their trade-offs.' },
-	{ title: 'Big Data', href: `${base}/big-data/`, text: 'Data processing at scale, from batch to streaming.' },
-	{ title: 'System Design', href: `${base}/system-design/`, text: 'Design walkthroughs for real-world systems.' },
-	{ title: 'Java', href: `${base}/java/`, text: 'Java and JVM fundamentals, patterns, and performance.' },
+  {
+    title: 'Artificial Intelligence',
+    description: 'LLMs, RAG, AI agents and intelligent systems',
+    count: '18+ articles',
+    icon: '✳',
+    color: 'cyan',
+    link: 'ai-agents/',
+  },
+  {
+    title: 'Distributed Systems',
+    description: 'Scalable and resilient architectures',
+    count: '20+ articles',
+    icon: '◈',
+    color: 'blue',
+    link: 'distributed-systems/',
+  },
+  {
+    title: 'Java & Spring',
+    description: 'Build robust backend applications',
+    count: '28+ articles',
+    icon: '♧',
+    color: 'green',
+    link: 'java/',
+  },
+  {
+    title: 'Kafka & Streaming',
+    description: 'Real-time data pipelines and events',
+    count: '16+ articles',
+    icon: '⌘',
+    color: 'purple',
+    link: 'distributed-systems/',
+  },
+  {
+    title: 'Big Data Engineering',
+    description: 'Spark, Hadoop and data processing',
+    count: '24+ articles',
+    icon: '✧',
+    color: 'orange',
+    link: 'big-data/',
+  },
+  {
+    title: 'System Design',
+    description: 'Architecture, patterns and scalability',
+    count: '22+ articles',
+    icon: '⬡',
+    color: 'pink',
+    link: 'system-design/',
+  },
 ];
+
+const articles = [
+  {
+    category: 'Big Data',
+    title: 'Understanding Apache Spark Execution',
+    description: 'A deep dive into Spark applications, jobs, stages and tasks.',
+    time: '8 min read',
+    link: 'big-data/',
+    icon: '⚡',
+  },
+  {
+    category: 'Kafka',
+    title: 'How Kafka Consumer Groups Scale',
+    description: 'Understand consumer groups, partitioning and scalability.',
+    time: '10 min read',
+    link: 'distributed-systems/',
+    icon: '◉',
+  },
+  {
+    category: 'System Design',
+    title: 'Designing Reliable Distributed Workflows',
+    description: 'Patterns, best practices and real-world examples.',
+    time: '12 min read',
+    link: 'system-design/',
+    icon: '◇',
+  },
+];
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<!doctype html>
-<html lang="en" data-theme="dark">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Bitnoria is a technology knowledge hub for AI, software engineering, distributed systems, and cloud." />
-		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-		<title>Bitnoria</title>
-	</head>
-	<body>
-		<header class="bn-nav">
-			<a class="bn-brand" href={`${base}/`}>Bitnoria</a>
-			<nav>
-				<a href={`${base}/ai-agents/`}>Explore</a>
-				<a href="https://github.com/rishabh2707/bitnoria">GitHub</a>
-			</nav>
-		</header>
+<title>Bitnoria — Engineering Knowledge Hub</title>
+<meta
+  name="description"
+  content="Explore AI, software engineering, computer science, distributed systems, big data and system design."
+/>
 
-		<main>
-			<section class="bn-hero">
-				<div>
-					<span class="bn-kicker">A personal engineering knowledge base</span>
-					<h1>Understand systems. Build with confidence.</h1>
-					<p>Practical notes, architecture breakdowns, experiments and lessons learned, all in one place.</p>
-					<div class="bn-actions">
-						<a class="sl-link-button primary" href={`${base}/ai-agents/`}>Explore topics</a>
-						<a class="sl-link-button secondary" href={`${base}/system-design/`}>Latest articles</a>
-					</div>
-				</div>
-				<img src={`${base}/images/engineering-network.svg`} alt="" width="600" height="400" />
-			</section>
+<div class="bn-site">
 
-			<section class="bn-topics">
-				<h2>Explore engineering topics</h2>
-				<div class="bn-grid">
-					{
-						topics.map((t) => (
-							<a class="card" href={t.href}>
-								<strong class="title">{t.title}</strong>
-								<span>{t.text}</span>
-							</a>
-						))
-					}
-				</div>
-			</section>
-		</main>
-	</body>
-</html>
+  <!-- Navigation -->
+  <header class="bn-header">
+    <a href={base} class="bn-brand">
+      <span class="bn-logo">B</span>
+      <span>Bitnoria</span>
+    </a>
 
-<style is:global>
-	body {
-		margin: 0;
-		font-family: var(--sl-font);
-		background: var(--sl-color-bg);
-		color: var(--sl-color-gray-2);
-	}
-	.bn-nav {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding: 1rem 2rem;
-		border-bottom: 1px solid var(--sl-color-hairline);
-	}
-	.bn-nav a {
-		color: var(--sl-color-gray-2);
-		text-decoration: none;
-		margin-left: 1.5rem;
-	}
-	.bn-nav .bn-brand {
-		margin: 0;
-		color: var(--sl-color-white);
-		font-weight: 700;
-	}
-	.bn-hero {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 2rem;
-		align-items: center;
-		max-width: 72rem;
-		margin: 0 auto;
-		padding: 4rem 2rem;
-		background: var(--bn-glow);
-	}
-	.bn-hero h1 {
-		font-size: clamp(2.25rem, 5vw, 3.5rem);
-		line-height: 1.1;
-		letter-spacing: -0.02em;
-		margin: 1rem 0;
-		color: var(--sl-color-white);
-	}
-	.bn-hero img {
-		width: 100%;
-		height: auto;
-	}
-	.bn-actions {
-		display: flex;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-	}
-	.bn-actions .sl-link-button {
-		display: inline-block;
-		padding: 0.6rem 1.2rem;
-		border: 1px solid var(--bn-card-border);
-		text-decoration: none;
-		color: var(--sl-color-white);
-	}
-	.bn-actions .sl-link-button.primary {
-		border-color: transparent;
-	}
-	.bn-topics {
-		max-width: 72rem;
-		margin: 0 auto;
-		padding: 2rem 2rem 4rem;
-	}
-	.bn-topics h2 {
-		color: var(--sl-color-white);
-	}
-	.bn-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-		gap: 1rem;
-	}
-	.bn-grid .card {
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		padding: 1.25rem;
-		text-decoration: none;
-		color: var(--sl-color-gray-2);
-	}
-	@media (max-width: 50rem) {
-		.bn-hero {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+    <nav class="bn-nav">
+      <a href={base} class="active">Explore</a>
+      <a href={`${base}system-design/`}>Learning Paths</a>
+      <a href={`${base}big-data/`}>Articles</a>
+      <a href={`${base}about/`}>About</a>
+    </nav>
+
+    <div class="bn-header-right">
+      <label class="bn-search">
+        <span>⌕</span>
+        <input
+          id="topic-search"
+          type="search"
+          placeholder="Search engineering knowledge..."
+        />
+      </label>
+
+      <button id="theme-toggle" class="bn-theme" aria-label="Toggle theme">
+        ☾
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="bn-hero">
+      <div class="bn-hero-content">
+
+        <div class="bn-eyebrow">
+          <span>▣</span>
+          A PERSONAL ENGINEERING KNOWLEDGE BASE
+        </div>
+
+        <h1>
+          Understand systems.<br />
+          <span>Build with confidence.</span>
+        </h1>
+
+        <p>
+          Practical notes, architecture breakdowns, experiments
+          and lessons learned — all in one place.
+        </p>
+
+        <div class="bn-actions">
+          <a href="#topics" class="bn-button primary">
+            ➤ Explore topics →
+          </a>
+          <a href="#articles" class="bn-button secondary">
+            ▤ Latest articles
+          </a>
+        </div>
+
+      </div>
+
+      <div class="bn-hero-image">
+        <img
+          src={`${base}images/engineering-network.svg`}
+          alt="Connected engineering systems illustration"
+        />
+      </div>
+    </section>
+
+    <!-- Topics -->
+    <section class="bn-section" id="topics">
+
+      <div class="bn-section-heading">
+        <div>
+          <h2>Explore engineering topics</h2>
+          <span class="bn-heading-line"></span>
+        </div>
+        <a href="#topics">View all topics →</a>
+      </div>
+
+      <div class="bn-topic-grid" id="topic-grid">
+        {topics.map((topic) => (
+          <a
+            href={`${base}${topic.link}`}
+            class={`bn-topic-card ${topic.color}`}
+            data-search={topic.title.toLowerCase()}
+          >
+            <div class="bn-topic-icon">{topic.icon}</div>
+            <h3>{topic.title}</h3>
+            <p>{topic.description}</p>
+            <span class="bn-count">{topic.count} →</span>
+          </a>
+        ))}
+      </div>
+
+    </section>
+
+    <!-- Latest Articles -->
+    <section class="bn-section bn-latest" id="articles">
+
+      <div class="bn-section-heading">
+        <div>
+          <h2>Recently documented</h2>
+          <span class="bn-heading-line"></span>
+        </div>
+        <a href={`${base}big-data/`}>View all articles →</a>
+      </div>
+
+      <div class="bn-latest-layout">
+
+        <div class="bn-article-grid" id="article-grid">
+
+          {articles.map((article) => (
+            <a
+              href={`${base}${article.link}`}
+              class="bn-article-card"
+              data-search={article.title.toLowerCase()}
+            >
+              <div class="bn-article-art">
+                <span>{article.icon}</span>
+              </div>
+
+              <div class="bn-article-content">
+                <div class="bn-article-meta">
+                  <span>{article.category}</span>
+                  <small>◷ {article.time}</small>
+                </div>
+
+                <h3>{article.title}</h3>
+                <p>{article.description}</p>
+              </div>
+            </a>
+          ))}
+
+        </div>
+
+        <!-- Learning path -->
+        <aside class="bn-learning-card">
+
+          <div class="bn-learning-title">
+            <span class="bn-learning-icon">▣</span>
+            <div>
+              <h3>Apache Spark: From Fundamentals to Production</h3>
+              <small>Suggested learning path</small>
+            </div>
+          </div>
+
+          <div class="bn-progress-info">
+            <div class="bn-progress">
+              <span></span>
+            </div>
+            <small>60% Complete</small>
+          </div>
+
+          <div class="bn-steps">
+            <div class="done">
+              <span>✓</span>
+              <small>Core<br />Concepts</small>
+            </div>
+            <div class="done">
+              <span>✓</span>
+              <small>DataFrame<br />API</small>
+            </div>
+            <div>
+              <span>3</span>
+              <small>Performance<br />Tuning</small>
+            </div>
+            <div>
+              <span>4</span>
+              <small>Structured<br />Streaming</small>
+            </div>
+            <div>
+              <span>5</span>
+              <small>Production<br />Practices</small>
+            </div>
+          </div>
+
+          <a href={`${base}big-data/`} class="bn-learning-link">
+            Explore learning path →
+          </a>
+
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bn-footer">
+    <a href={base} class="bn-brand">
+      <span class="bn-logo">B</span>
+      <span>Bitnoria</span>
+    </a>
+
+    <div class="bn-footer-links">
+      <a href={`${base}about/`}>About</a>
+      <a href="https://github.com/rishabh2707/bitnoria">GitHub</a>
+      <a href="https://www.linkedin.com/">LinkedIn</a>
+    </div>
+
+    <p>Knowledge today. Expertise tomorrow.</p>
+  </footer>
+
+</div>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#topic-search');
+
+  search?.addEventListener('input', () => {
+    const query = search.value.toLowerCase();
+
+    document.querySelectorAll<HTMLElement>('[data-search]').forEach((item) => {
+      item.style.display = item.dataset.search?.includes(query) ? '' : 'none';
+    });
+  });
+
+  const themeButton = document.querySelector('#theme-toggle');
+
+  themeButton?.addEventListener('click', () => {
+    const html = document.documentElement;
+    const isLight = html.classList.toggle('bn-light');
+
+    themeButton.textContent = isLight ? '☀' : '☾';
+    localStorage.setItem('bitnoria-theme', isLight ? 'light' : 'dark');
+  });
+
+  if (localStorage.getItem('bitnoria-theme') === 'light') {
+    document.documentElement.classList.add('bn-light');
+    if (themeButton) themeButton.textContent = '☀';
+  }
+</script>

@@ -1,6 +1,54 @@
+
 ---
-title: Big Data
-description: Data processing at scale, from batch to streaming.
+title: Apache Spark Fundamentals
+description: Understanding Apache Spark architecture and execution.
 ---
 
-Guides on batch and stream processing, storage formats, and data pipelines.
+# Apache Spark Fundamentals
+
+Apache Spark is a distributed processing engine designed
+for large-scale data processing.
+
+## Spark Architecture
+
+The main components are:
+
+- Driver
+- Cluster Manager
+- Executors
+- Tasks
+- Jobs
+- Stages
+
+## Execution Flow
+
+```text
+Spark Application
+       |
+       v
+     Driver
+       |
+       v
+  DAG Scheduler
+       |
+       v
+ Task Scheduler
+       |
+       v
+    Executors
+       |
+       v
+  Distributed Data
+```
+
+## Important Topics
+
+1. RDD
+2. DataFrame
+3. Dataset
+4. Transformations
+5. Actions
+6. Lazy Evaluation
+7. Shuffle
+8. Partitioning
+9. Structured Streaming

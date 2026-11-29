@@ -1,6 +1,52 @@
+
 ---
-title: AI Agents
-description: Building, orchestrating, and evaluating AI agents and LLM-powered systems.
+title: Understanding AI Agents
+description: Introduction to AI agents and their architecture.
 ---
 
-Notes and guides on AI agents, LLMs, tool use, and the tooling around them.
+# Understanding AI Agents
+
+AI agents are intelligent systems capable of perceiving their
+environment, reasoning about information, making decisions and
+executing actions to achieve specific goals.
+
+## What is an AI Agent?
+
+An AI agent combines an LLM with tools, memory, instructions
+and an execution loop.
+
+## Core Components
+
+1. **LLM:** Reasoning and decision-making engine.
+2. **Tools:** External capabilities such as APIs and databases.
+3. **Memory:** Stores relevant context and previous interactions.
+4. **Planning:** Breaks complex tasks into smaller steps.
+5. **Execution:** Performs the planned actions.
+
+## Typical Architecture
+
+```text
+           User Input
+               |
+               v
+         Agent Runtime
+               |
+               v
+          LLM / Brain
+               |
+        +------+------+
+        |      |      |
+      Memory  Tools  Planning
+        |      |      |
+        +------+------+
+               |
+               v
+          Final Output
+```
+
+## Key Takeaways
+
+- Agents can execute multi-step tasks.
+- Tools extend LLM capabilities.
+- Memory helps preserve context.
+- Planning improves task execution.
