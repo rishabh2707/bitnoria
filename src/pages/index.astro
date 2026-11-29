@@ -7,49 +7,17 @@ const topics = [
     title: 'Artificial Intelligence',
     description: 'LLMs, RAG, AI agents and intelligent systems',
     count: '18+ articles',
-    icon: '✳',
+    icon: '/icons/artificial-intelligence.svg',
     color: 'cyan',
     link: 'ai-agents/',
-  },
-  {
-    title: 'Distributed Systems',
-    description: 'Scalable and resilient architectures',
-    count: '20+ articles',
-    icon: '◈',
-    color: 'blue',
-    link: 'distributed-systems/',
-  },
-  {
-    title: 'Java & Spring',
-    description: 'Build robust backend applications',
-    count: '28+ articles',
-    icon: '♧',
-    color: 'green',
-    link: 'java/',
-  },
-  {
-    title: 'Kafka & Streaming',
-    description: 'Real-time data pipelines and events',
-    count: '16+ articles',
-    icon: '⌘',
-    color: 'purple',
-    link: 'distributed-systems/',
   },
   {
     title: 'Big Data Engineering',
     description: 'Spark, Hadoop and data processing',
     count: '24+ articles',
-    icon: '✧',
+    icon: '/icons/big-data-engineering.svg',
     color: 'orange',
     link: 'big-data/',
-  },
-  {
-    title: 'System Design',
-    description: 'Architecture, patterns and scalability',
-    count: '22+ articles',
-    icon: '⬡',
-    color: 'pink',
-    link: 'system-design/',
   },
 ];
 
@@ -61,27 +29,16 @@ const articles = [
     time: '8 min read',
     link: 'big-data/',
     icon: '⚡',
-  },
-  {
-    category: 'Kafka',
-    title: 'How Kafka Consumer Groups Scale',
-    description: 'Understand consumer groups, partitioning and scalability.',
-    time: '10 min read',
-    link: 'distributed-systems/',
-    icon: '◉',
-  },
-  {
-    category: 'System Design',
-    title: 'Designing Reliable Distributed Workflows',
-    description: 'Patterns, best practices and real-world examples.',
-    time: '12 min read',
-    link: 'system-design/',
-    icon: '◇',
-  },
+  }
 ];
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
 
 <title>Bitnoria — Engineering Knowledge Hub</title>
 <meta
@@ -128,9 +85,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <div class="bn-hero-content">
 
         <div class="bn-eyebrow">
-          <span>▣</span>
-          A PERSONAL ENGINEERING KNOWLEDGE BASE
-        </div>
+  <img
+    src={`${base}images/engineering-knowledge-base.png`}
+    alt=""
+    class="bn-eyebrow-icon"
+  />
+  <span>A Personal Engineering Knowledge Base</span>
+</div>
 
         <h1>
           Understand systems.<br />
@@ -139,12 +100,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
         <p>
           Practical notes, architecture breakdowns, experiments
-          and lessons learned — all in one place.
+          and lessons learned all in one place.
         </p>
 
         <div class="bn-actions">
           <a href="#topics" class="bn-button primary">
-            ➤ Explore topics →
+            ➤ Explore topics ->
           </a>
           <a href="#articles" class="bn-button secondary">
             ▤ Latest articles
@@ -179,7 +140,17 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
             class={`bn-topic-card ${topic.color}`}
             data-search={topic.title.toLowerCase()}
           >
-            <div class="bn-topic-icon">{topic.icon}</div>
+            <div class="bn-topic-icon">
+              <img
+                src={`${base}${topic.icon.replace(/^\//, '')}`}
+                alt={`${topic.title} icon`}
+                class="category-icon"
+                width="52"
+                height="52"
+                loading="lazy"
+              />
+            </div>
+
             <h3>{topic.title}</h3>
             <p>{topic.description}</p>
             <span class="bn-count">{topic.count} →</span>

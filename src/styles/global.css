@@ -14,6 +14,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -40,12 +41,17 @@ a {
 
 .bn-site {
   min-height: 100vh;
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* Navigation */
 
 .bn-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   height: 70px;
   padding: 0 3.5%;
   display: flex;
@@ -708,4 +714,34 @@ html.bn-light {
   .bn-search {
     width: 145px;
   }
+}
+.category-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 10px currentColor);
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+  transform: scale(1.12);
+}
+
+.bn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.bn-eyebrow-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.55));
 }
