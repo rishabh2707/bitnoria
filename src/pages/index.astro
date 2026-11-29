@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const topics = [
+	{ title: 'AI Agents', href: `${base}/ai-agents/`, text: 'Agents, LLMs, and the tooling around them.' },
+	{ title: 'Distributed Systems', href: `${base}/distributed-systems/`, text: 'Scalable, resilient architectures and their trade-offs.' },
+	{ title: 'Big Data', href: `${base}/big-data/`, text: 'Data processing at scale, from batch to streaming.' },
+	{ title: 'System Design', href: `${base}/system-design/`, text: 'Design walkthroughs for real-world systems.' },
+	{ title: 'Java', href: `${base}/java/`, text: 'Java and JVM fundamentals, patterns, and performance.' },
+];
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Bitnoria is a technology knowledge hub for AI, software engineering, distributed systems, and cloud." />
+		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+		<title>Bitnoria</title>
+	</head>
+	<body>
+		<header class="bn-nav">
+			<a class="bn-brand" href={`${base}/`}>Bitnoria</a>
+			<nav>
+				<a href={`${base}/ai-agents/`}>Explore</a>
+				<a href="https://github.com/rishabh2707/bitnoria">GitHub</a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="bn-hero">
+				<div>
+					<span class="bn-kicker">A personal engineering knowledge base</span>
+					<h1>Understand systems. Build with confidence.</h1>
+					<p>Practical notes, architecture breakdowns, experiments and lessons learned, all in one place.</p>
+					<div class="bn-actions">
+						<a class="sl-link-button primary" href={`${base}/ai-agents/`}>Explore topics</a>
+						<a class="sl-link-button secondary" href={`${base}/system-design/`}>Latest articles</a>
+					</div>
+				</div>
+				<img src={`${base}/images/engineering-network.svg`} alt="" width="600" height="400" />
+			</section>
+
+			<section class="bn-topics">
+				<h2>Explore engineering topics</h2>
+				<div class="bn-grid">
+					{
+						topics.map((t) => (
+							<a class="card" href={t.href}>
+								<strong class="title">{t.title}</strong>
+								<span>{t.text}</span>
+							</a>
+						))
+					}
+				</div>
+			</section>
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	body {
+		margin: 0;
+		font-family: var(--sl-font);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-2);
+	}
+	.bn-nav {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 1rem 2rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+	.bn-nav a {
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+		margin-left: 1.5rem;
+	}
+	.bn-nav .bn-brand {
+		margin: 0;
+		color: var(--sl-color-white);
+		font-weight: 700;
+	}
+	.bn-hero {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+		align-items: center;
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 4rem 2rem;
+		background: var(--bn-glow);
+	}
+	.bn-hero h1 {
+		font-size: clamp(2.25rem, 5vw, 3.5rem);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		margin: 1rem 0;
+		color: var(--sl-color-white);
+	}
+	.bn-hero img {
+		width: 100%;
+		height: auto;
+	}
+	.bn-actions {
+		display: flex;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+	}
+	.bn-actions .sl-link-button {
+		display: inline-block;
+		padding: 0.6rem 1.2rem;
+		border: 1px solid var(--bn-card-border);
+		text-decoration: none;
+		color: var(--sl-color-white);
+	}
+	.bn-actions .sl-link-button.primary {
+		border-color: transparent;
+	}
+	.bn-topics {
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 2rem 2rem 4rem;
+	}
+	.bn-topics h2 {
+		color: var(--sl-color-white);
+	}
+	.bn-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 1rem;
+	}
+	.bn-grid .card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 1.25rem;
+		text-decoration: none;
+		color: var(--sl-color-gray-2);
+	}
+	@media (max-width: 50rem) {
+		.bn-hero {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
