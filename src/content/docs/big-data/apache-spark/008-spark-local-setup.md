@@ -3,8 +3,6 @@ title: Install and Configure Apache Spark on macOS
 description: Step-by-step guide to installing Apache Spark locally on macOS, configuring Java, setting up a standalone cluster and running Spark applications.
 ---
 
-# Install and Configure Apache Spark on macOS
-
 This tutorial explains how to install Apache Spark on macOS and configure a local standalone cluster for development and learning.
 We will configure a single-machine Spark cluster consisting of:
 
