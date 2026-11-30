@@ -1,0 +1,164 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="740" viewBox="0 0 1100 740">
+
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9"
+            refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6" fill="none"
+            stroke="#64748b" stroke-width="1.3"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; }
+      .heading { font-size: 19px; font-weight: 700; fill: #172554; }
+      .sub { font-size: 12px; fill: #64748b; }
+      .label { font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .small { font-size: 12px; fill: #475569; }
+      .container { fill: #fff; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .node { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; }
+      .yarn { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+      .spark { fill: #ede9fe; stroke: #7c3aed; stroke-width: 1.5; }
+      .executor { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.5; }
+      .line { fill: none; stroke: #64748b; stroke-width: 1.6; marker-end: url(#arrow); }
+      .dashed { fill: none; stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="740" rx="14" fill="#f8fafc"/>
+
+  <text x="550" y="35" text-anchor="middle" class="heading">
+    Apache Spark on YARN — Cluster Mode
+  </text>
+  <text x="550" y="57" text-anchor="middle" class="sub">
+    Resource allocation by YARN • Distributed execution by Spark
+  </text>
+
+  <!-- Client -->
+  <rect x="410" y="78" width="280" height="62" rx="9"
+        fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="550" y="103" text-anchor="middle" class="label">Client / spark-submit</text>
+  <text x="550" y="123" text-anchor="middle" class="small">
+    Submits Spark application
+  </text>
+
+  <!-- Resource Manager -->
+  <rect x="355" y="175" width="390" height="105" rx="10" class="yarn"/>
+  <text x="550" y="199" text-anchor="middle" class="label">
+    YARN Resource Manager
+  </text>
+  <text x="550" y="220" text-anchor="middle" class="small">
+    Cluster-level resource management
+  </text>
+  <rect x="390" y="235" width="145" height="28" rx="5"
+        fill="#fff" stroke="#d97706"/>
+  <text x="462" y="254" text-anchor="middle" class="small">
+    Scheduler
+  </text>
+  <rect x="565" y="235" width="145" height="28" rx="5"
+        fill="#fff" stroke="#d97706"/>
+  <text x="637" y="254" text-anchor="middle" class="small">
+    Applications Manager
+  </text>
+
+  <path d="M550 140 V175" class="line"/>
+  <text x="563" y="159" class="small">Submit</text>
+
+  <!-- Cluster boundary -->
+  <rect x="35" y="315" width="1030" height="385" rx="13"
+        fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"
+        stroke-dasharray="7 5"/>
+  <text x="55" y="342" class="heading">YARN Cluster</text>
+  <text x="1040" y="342" text-anchor="end" class="sub">
+    Worker machines host Node Managers
+  </text>
+
+  <!-- RM allocation arrows -->
+  <path d="M450 280 V295 H280 V370" class="line"/>
+  <path d="M650 280 V295 H820 V370" class="line"/>
+  <text x="290" y="309" class="small">Container allocation</text>
+
+  <!-- Worker 1 -->
+  <rect x="65" y="370" width="450" height="295" rx="11" class="node"/>
+  <text x="290" y="398" text-anchor="middle" class="label">
+    Worker Node 1
+  </text>
+  <text x="290" y="418" text-anchor="middle" class="small">
+    Node Manager
+  </text>
+
+  <rect x="90" y="440" width="400" height="190" rx="9" class="container"/>
+  <text x="110" y="462" class="small">YARN Container</text>
+
+  <rect x="115" y="480" width="350" height="125" rx="8" class="spark"/>
+  <text x="290" y="504" text-anchor="middle" class="label">
+    Application Master Container
+  </text>
+  <text x="290" y="529" text-anchor="middle" class="label">
+    Spark Driver
+  </text>
+  <text x="290" y="551" text-anchor="middle" class="small">
+    DAG Scheduler • Task Scheduler
+  </text>
+  <text x="290" y="574" text-anchor="middle" class="small">
+    Coordinates execution and task scheduling
+  </text>
+
+  <!-- Worker 2 -->
+  <rect x="585" y="370" width="450" height="295" rx="11" class="node"/>
+  <text x="810" y="398" text-anchor="middle" class="label">
+    Worker Node 2
+  </text>
+  <text x="810" y="418" text-anchor="middle" class="small">
+    Node Manager
+  </text>
+
+  <rect x="610" y="440" width="400" height="190" rx="9" class="container"/>
+  <text x="630" y="462" class="small">YARN Containers</text>
+
+  <rect x="635" y="480" width="165" height="125" rx="8" class="executor"/>
+  <text x="717" y="505" text-anchor="middle" class="label">
+    Container 2
+  </text>
+  <text x="717" y="530" text-anchor="middle" class="label">
+    Executor 1
+  </text>
+  <text x="717" y="553" text-anchor="middle" class="small">
+    Tasks
+  </text>
+  <text x="717" y="574" text-anchor="middle" class="small">
+    Data processing
+  </text>
+
+  <rect x="820" y="480" width="165" height="125" rx="8" class="executor"/>
+  <text x="902" y="505" text-anchor="middle" class="label">
+    Container 3
+  </text>
+  <text x="902" y="530" text-anchor="middle" class="label">
+    Executor 2
+  </text>
+  <text x="902" y="553" text-anchor="middle" class="small">
+    Tasks
+  </text>
+  <text x="902" y="574" text-anchor="middle" class="small">
+    Data processing
+  </text>
+
+  <!-- Driver to Executors -->
+  <path d="M465 535 H550 V470 H717 V480" class="line"/>
+  <path d="M465 550 H565 V465 H902 V480" class="line"/>
+
+  <text x="550" y="451" text-anchor="middle" class="small">
+    Launches tasks
+  </text>
+
+  <!-- Legend -->
+  <rect x="65" y="675" width="13" height="13" rx="2" class="yarn"/>
+  <text x="85" y="686" class="small">YARN component</text>
+  <rect x="245" y="675" width="13" height="13" rx="2" class="spark"/>
+  <text x="265" y="686" class="small">Spark Driver</text>
+  <rect x="400" y="675" width="13" height="13" rx="2" class="executor"/>
+  <text x="420" y="686" class="small">Spark Executor</text>
+  <rect x="580" y="675" width="13" height="13" rx="2" class="container"/>
+  <text x="600" y="686" class="small">YARN Container</text>
+
+</svg>

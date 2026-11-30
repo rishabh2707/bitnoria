@@ -1,2 +1,6 @@
 ---
+const { entry } = Astro.locals.starlightRoute;
+const showTitle = entry.data.template !== 'splash';
 ---
+
+{showTitle && <h1 id="_top">{entry.data.title}</h1>}

@@ -1,0 +1,435 @@
+
+/* ==========================================
+   BITNORIA DOCUMENTATION THEME
+   ========================================== */
+
+/* Documentation layout variables */
+
+:root {
+  --sl-color-accent-low: #172746;
+  --sl-color-accent: #399dff;
+  --sl-color-accent-high: #a9d5ff;
+
+  --sl-color-white: #f4f6ff;
+  --sl-color-gray-1: #e4eaf8;
+  --sl-color-gray-2: #b5bfd9;
+  --sl-color-gray-3: #8291b1;
+  --sl-color-gray-4: #52617f;
+  --sl-color-gray-5: #283653;
+  --sl-color-gray-6: #151e33;
+  --sl-color-black: #080e1c;
+
+  --sl-color-bg: #080e1c;
+  --sl-color-bg-nav: #0b1324;
+  --sl-color-bg-sidebar: #0b1324;
+
+  --sl-content-width: 54rem;
+  --sl-sidebar-width: 18rem;
+
+  --sl-nav-height: 70px;
+}
+
+/* Main documentation background */
+
+.main-pane {
+  background:
+    radial-gradient(
+      ellipse at 80% 0%,
+      rgba(25, 82, 180, .09),
+      transparent 45%
+    ),
+    var(--sl-color-bg);
+}
+
+/* Sidebar */
+
+.sidebar-pane {
+  background: #0b1324;
+  border-right: 1px solid #283653;
+}
+
+.sidebar-content {
+  padding-top: 1.5rem;
+  font-size: 0.88rem;
+}
+
+.sidebar-content summary {
+  font-weight: 650;
+  color: #dce5fa;
+}
+
+.sidebar-content a {
+  border-radius: 6px;
+  transition: .2s ease;
+}
+
+.sidebar-content a:hover {
+  background: #151e33;
+  color: #399dff;
+}
+
+.sidebar-content a[aria-current="page"] {
+  background: linear-gradient(
+    90deg,
+    rgba(57, 157, 255, .16),
+    rgba(57, 157, 255, .03)
+  );
+  border-left: 2px solid #399dff;
+  color: #69baff;
+  font-weight: 650;
+}
+
+/* Article content */
+
+.sl-markdown-content {
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+.sl-markdown-content h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  line-height: 1.2;
+}
+
+.sl-markdown-content h2 {
+  margin-top: 2.7rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid #283653;
+  font-size: 1.55rem;
+  letter-spacing: -.5px;
+}
+
+.sl-markdown-content h3 {
+  margin-top: 2rem;
+  font-size: 1.15rem;
+  color: #c5d9ff;
+}
+
+/* Links */
+
+.sl-markdown-content a {
+  color: #59b2ff;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Code blocks */
+
+.sl-markdown-content pre {
+  border: 1px solid #283653;
+  border-radius: 10px;
+  background: #0c1426;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+}
+
+.sl-markdown-content :not(pre) > code {
+  background: #172746;
+  border: 1px solid #283e64;
+  border-radius: 5px;
+  color: #69baff;
+  padding: 2px 6px;
+}
+
+/* Right-side table of contents */
+
+.right-sidebar {
+  border-left: 1px solid #283653;
+}
+
+.right-sidebar-panel {
+  padding-top: 1.5rem;
+}
+
+.right-sidebar h2 {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8291b1;
+}
+
+.right-sidebar a {
+  font-size: .82rem;
+  transition: color .2s ease;
+}
+
+.right-sidebar a:hover,
+.right-sidebar a[aria-current="location"] {
+  color: #399dff;
+}
+
+/* Search */
+
+site-search button {
+  border-radius: 8px;
+  border-color: #283653;
+  background: #151e33;
+}
+
+/* Article navigation */
+
+.pagination-links a {
+  border: 1px solid #283653;
+  border-radius: 10px;
+  background: #111b30;
+  transition: .2s ease;
+}
+
+.pagination-links a:hover {
+  border-color: #399dff;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 50rem) {
+  .sl-markdown-content h1 {
+    font-size: 1.85rem;
+  }
+}
+
+/* Independently scrollable documentation sidebar */
+
+.sidebar-pane {
+  height: calc(100vh - var(--sl-nav-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #283653 transparent;
+}
+
+/* Chrome, Edge and Safari */
+.sidebar-pane::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-pane::-webkit-scrollbar-thumb {
+  background: #283653;
+  border-radius: 10px;
+}
+
+.sidebar-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* ==========================================
+   LIGHT THEME
+   ========================================== */
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbe9ff;
+  --sl-color-accent: #2563eb;
+  --sl-color-accent-high: #1d4ed8;
+
+  --sl-color-white: #14213b;
+  --sl-color-gray-1: #263954;
+  --sl-color-gray-2: #3b4a66;
+  --sl-color-gray-3: #596984;
+  --sl-color-gray-4: #8291b1;
+  --sl-color-gray-5: #d5deee;
+  --sl-color-gray-6: #e8efff;
+  --sl-color-gray-7: #f3f6fc;
+  --sl-color-black: #ffffff;
+
+  --sl-color-bg: #f3f6fc;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+}
+
+:root[data-theme='light'] .main-pane {
+  background: var(--sl-color-bg);
+}
+
+:root[data-theme='light'] .sidebar-pane {
+  background: #ffffff;
+  border-right-color: #d5deee;
+  scrollbar-color: #c3cfe6 transparent;
+}
+
+:root[data-theme='light'] .sidebar-pane::-webkit-scrollbar-thumb {
+  background: #c3cfe6;
+}
+
+:root[data-theme='light'] .sidebar-content summary {
+  color: #14213b;
+}
+
+:root[data-theme='light'] .sidebar-content a:hover {
+  background: #e8efff;
+  color: #2563eb;
+}
+
+:root[data-theme='light'] .sidebar-content a[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(37, 99, 235, .12), rgba(37, 99, 235, .02));
+  border-left-color: #2563eb;
+  color: #1d4ed8;
+}
+
+:root[data-theme='light'] .sl-markdown-content h2 {
+  border-bottom-color: #d5deee;
+}
+
+:root[data-theme='light'] .sl-markdown-content h3 {
+  color: #1e3a6e;
+}
+
+:root[data-theme='light'] .sl-markdown-content a {
+  color: #2563eb;
+}
+
+:root[data-theme='light'] .sl-markdown-content pre {
+  border-color: #d5deee;
+  background: #f8faff;
+  box-shadow: 0 4px 14px rgba(20, 33, 59, .06);
+}
+
+:root[data-theme='light'] .sl-markdown-content :not(pre) > code {
+  background: #e8efff;
+  border-color: #c9d8f5;
+  color: #1d4ed8;
+}
+
+:root[data-theme='light'] .right-sidebar {
+  border-left-color: #d5deee;
+}
+
+:root[data-theme='light'] .right-sidebar h2 {
+  color: #596984;
+}
+
+:root[data-theme='light'] .right-sidebar a:hover,
+:root[data-theme='light'] .right-sidebar a[aria-current="location"] {
+  color: #2563eb;
+}
+
+:root[data-theme='light'] site-search button {
+  border-color: #d5deee;
+  background: #eef2fa;
+}
+
+/* Big Data landing page */
+
+:root[data-theme='light'] .bn-category-hero {
+  background: linear-gradient(135deg, #eaf1ff, #d9e6ff);
+  border: 1px solid #c9d8f5;
+  color: #14213b;
+}
+
+:root[data-theme='light'] .bn-category-eyebrow {
+  color: #4a6491;
+}
+
+:root[data-theme='light'] .bn-category-hero h1 {
+  color: #14213b;
+}
+
+:root[data-theme='light'] .bn-category-tagline {
+  color: #263954;
+}
+
+:root[data-theme='light'] .bn-category-description {
+  color: #3b4a66;
+}
+
+:root[data-theme='light'] .bn-category-tags span {
+  border-color: #b9cbee;
+  background: #ffffff99;
+  color: #1e3a6e;
+}
+
+:root[data-theme='light'] .bn-concept-card {
+  background: #ffffff;
+  border-color: #d5deee;
+}
+
+:root[data-theme='light'] .bn-concept-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, .1);
+}
+
+:root[data-theme='light'] .bn-concept-card h3 {
+  color: #14213b;
+}
+
+:root[data-theme='light'] .bn-concept-card p {
+  color: #3b4a66;
+}
+
+:root[data-theme='light'] .bn-concept-link {
+  color: #2563eb;
+}
+
+:root[data-theme='light'] .pagination-links a {
+  border-color: #d5deee;
+  background: #ffffff;
+}
+
+/* Reduce paragraph spacing */
+.sl-markdown-content p {
+  margin-block: 0.5rem;
+  line-height: 1.5;
+}
+
+/* Reduce heading spacing */
+.sl-markdown-content h1 {
+  margin-block: 1.5rem 0.75rem;
+}
+
+.sl-markdown-content h2 {
+  margin-block: 1.5rem 0.6rem;
+}
+
+.sl-markdown-content h3 {
+  margin-block: 1rem 0.4rem;
+}
+
+/* Reduce list spacing */
+.sl-markdown-content ul,
+.sl-markdown-content ol {
+  margin-block: 0.4rem;
+  padding-inline-start: 1.5rem;
+}
+
+.sl-markdown-content li {
+  margin-block: 0.15rem;
+  line-height: 1.5;
+}
+
+/* Reduce spacing between list paragraphs */
+.sl-markdown-content li p {
+  margin-block: 0.2rem;
+}
+
+/* Reduce spacing around code blocks */
+.sl-markdown-content pre {
+  margin-block: 0.75rem;
+}
+
+/* Compact heading spacing */
+.sl-markdown-content h1 {
+  margin-top: 1.0rem;
+  margin-bottom: 0.5rem;
+}
+
+.sl-markdown-content h2 {
+  margin-top: 1.0rem;
+  margin-bottom: 0.4rem;
+}
+
+.sl-markdown-content h3 {
+  margin-top: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.sl-markdown-content h4 {
+  margin-top: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+/* When headings appear consecutively */
+.sl-markdown-content h1 + h2,
+.sl-markdown-content h2 + h3,
+.sl-markdown-content h3 + h4 {
+  margin-top: 0.35rem;
+}

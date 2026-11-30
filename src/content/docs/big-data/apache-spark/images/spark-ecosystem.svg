@@ -1,0 +1,129 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="100%">
+  <defs>
+    <linearGradient id="sparkCore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <style>
+      .heading { font: 600 16px Arial; fill: #334155; }
+      .item { font: 600 14px Arial; fill: #334155; }
+      .desc { font: 12px Arial; fill: #64748B; }
+      .connector { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .node { fill: #FFFFFF; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="760" rx="16" fill="#FFFFFF"/>
+
+  <text x="500" y="38" text-anchor="middle"
+        font-family="Arial" font-size="24" font-weight="700"
+        fill="#1E293B">Apache Spark Ecosystem</text>
+  <text x="500" y="60" text-anchor="middle" class="desc">
+    A layered view of the Spark ecosystem
+  </text>
+
+  <!-- Library Layer -->
+  <rect x="100" y="85" width="800" height="100" rx="12"
+        fill="#F5F3FF" stroke="#C4B5FD"/>
+  <text x="125" y="113" class="heading">Library Layer</text>
+
+  <g>
+    <rect x="125" y="130" width="165" height="42" rx="7" class="node" stroke="#DDD6FE"/>
+    <text x="207" y="156" text-anchor="middle" class="item">Spark SQL</text>
+
+    <rect x="315" y="130" width="175" height="42" rx="7" class="node" stroke="#DDD6FE"/>
+    <text x="402" y="156" text-anchor="middle" class="item">Structured Streaming</text>
+
+    <rect x="515" y="130" width="145" height="42" rx="7" class="node" stroke="#DDD6FE"/>
+    <text x="587" y="156" text-anchor="middle" class="item">MLlib</text>
+
+    <rect x="685" y="130" width="165" height="42" rx="7" class="node" stroke="#DDD6FE"/>
+    <text x="767" y="156" text-anchor="middle" class="item">GraphX</text>
+  </g>
+
+  <!-- Library to API -->
+  <path d="M500 185 V215" class="connector"/>
+  <path d="M493 207 L500 216 L507 207" class="connector"/>
+
+  <!-- API Layer -->
+  <rect x="100" y="220" width="800" height="100" rx="12"
+        fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="125" y="248" class="heading">API Layer</text>
+
+  <g>
+    <rect x="125" y="265" width="165" height="42" rx="7" class="node" stroke="#BFDBFE"/>
+    <text x="207" y="291" text-anchor="middle" class="item">Scala API</text>
+
+    <rect x="315" y="265" width="175" height="42" rx="7" class="node" stroke="#BFDBFE"/>
+    <text x="402" y="291" text-anchor="middle" class="item">Python API</text>
+
+    <rect x="515" y="265" width="145" height="42" rx="7" class="node" stroke="#BFDBFE"/>
+    <text x="587" y="291" text-anchor="middle" class="item">Java API</text>
+
+    <rect x="685" y="265" width="165" height="42" rx="7" class="node" stroke="#BFDBFE"/>
+    <text x="767" y="291" text-anchor="middle" class="item">R API</text>
+  </g>
+
+  <!-- API to Core -->
+  <path d="M500 320 V350" class="connector"/>
+  <path d="M493 342 L500 351 L507 342" class="connector"/>
+
+  <!-- Core Layer -->
+  <rect x="100" y="355" width="800" height="110" rx="14"
+        fill="url(#sparkCore)"/>
+  <text x="500" y="385" text-anchor="middle"
+        font-family="Arial" font-size="16" font-weight="600"
+        fill="#FFF7ED">Core Layer</text>
+  <text x="500" y="416" text-anchor="middle"
+        font-family="Arial" font-size="25" font-weight="700"
+        fill="#FFFFFF">Spark Core Engine</text>
+  <text x="500" y="442" text-anchor="middle"
+        font-family="Arial" font-size="13" fill="#FFF7ED">
+    Task Scheduling · Memory Management · Fault Tolerance · Distributed Execution
+  </text>
+
+  <!-- Core to lower layers -->
+  <path d="M500 465 V495 H265 V520" class="connector"/>
+  <path d="M500 495 H735 V520" class="connector"/>
+  <path d="M258 512 L265 521 L272 512" class="connector"/>
+  <path d="M728 512 L735 521 L742 512" class="connector"/>
+
+  <!-- Cluster Manager Layer -->
+  <rect x="55" y="525" width="420" height="165" rx="12"
+        fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="80" y="555" class="heading">Cluster Manager Layer</text>
+
+  <rect x="80" y="575" width="170" height="42" rx="7" class="node" stroke="#A7F3D0"/>
+  <text x="165" y="601" text-anchor="middle" class="item">Local</text>
+
+  <rect x="270" y="575" width="180" height="42" rx="7" class="node" stroke="#A7F3D0"/>
+  <text x="360" y="601" text-anchor="middle" class="item">Standalone</text>
+
+  <rect x="80" y="630" width="170" height="42" rx="7" class="node" stroke="#A7F3D0"/>
+  <text x="165" y="656" text-anchor="middle" class="item">YARN</text>
+
+  <rect x="270" y="630" width="180" height="42" rx="7" class="node" stroke="#A7F3D0"/>
+  <text x="360" y="656" text-anchor="middle" class="item">Kubernetes</text>
+
+  <!-- Storage Layer -->
+  <rect x="525" y="525" width="420" height="165" rx="12"
+        fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="550" y="555" class="heading">Storage Layer</text>
+
+  <rect x="550" y="575" width="170" height="42" rx="7" class="node" stroke="#FED7AA"/>
+  <text x="635" y="601" text-anchor="middle" class="item">HDFS</text>
+
+  <rect x="740" y="575" width="180" height="42" rx="7" class="node" stroke="#FED7AA"/>
+  <text x="830" y="601" text-anchor="middle" class="item">Amazon S3</text>
+
+  <rect x="550" y="630" width="170" height="42" rx="7" class="node" stroke="#FED7AA"/>
+  <text x="635" y="656" text-anchor="middle" class="item">Google Cloud Storage</text>
+
+  <rect x="740" y="630" width="180" height="42" rx="7" class="node" stroke="#FED7AA"/>
+  <text x="830" y="656" text-anchor="middle" class="item">Azure Blob Storage</text>
+
+  <text x="500" y="725" text-anchor="middle" class="desc">
+    Mesos: Legacy cluster manager (deprecated in modern Spark releases)
+  </text>
+</svg>
