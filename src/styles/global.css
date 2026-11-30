@@ -974,3 +974,85 @@ html:has(.bn-category-hero) .bn-category-hero {
 .bn-light .bn-hero-image img {
   filter: drop-shadow(0 6px 18px rgba(21, 93, 255, 0.14));
 }
+
+/* Global responsive layout */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Responsive images and diagrams */
+
+img,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Code blocks */
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+pre code {
+  white-space: pre;
+}
+
+/* Tables */
+
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive typography */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  p,
+  li {
+    line-height: 1.7;
+  }
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.55rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  pre {
+    font-size: 0.8rem;
+  }
+}
