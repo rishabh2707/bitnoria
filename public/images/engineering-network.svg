@@ -1,35 +1,224 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1076 518" width="1076" height="518">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c5cff"/>
-      <stop offset="1" stop-color="#4f7bff"/>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#07152f"/>
+      <stop offset="1" stop-color="#111039"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="blue" x2="1" y2="1">
+      <stop stop-color="#65eaff"/>
+      <stop offset=".5" stop-color="#167cff"/>
+      <stop offset="1" stop-color="#2636d8"/>
+    </linearGradient>
+    <linearGradient id="chip" x2="1" y2="1">
+      <stop stop-color="#087bdc"/>
+      <stop offset=".5" stop-color="#173f9d"/>
+      <stop offset="1" stop-color="#101b58"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#174aa8"/>
+      <stop offset="1" stop-color="#101b59"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <ellipse cx="300" cy="200" rx="260" ry="170" fill="url(#glow)"/>
-  <g stroke="url(#g)" stroke-width="2" opacity="0.7">
-    <line x1="300" y1="200" x2="120" y2="90"/>
-    <line x1="300" y1="200" x2="480" y2="80"/>
-    <line x1="300" y1="200" x2="90" y2="270"/>
-    <line x1="300" y1="200" x2="500" y2="290"/>
-    <line x1="300" y1="200" x2="300" y2="50"/>
-    <line x1="300" y1="200" x2="300" y2="350"/>
-    <line x1="120" y1="90" x2="300" y2="50"/>
-    <line x1="480" y1="80" x2="300" y2="50"/>
-    <line x1="90" y1="270" x2="300" y2="350"/>
-    <line x1="500" y1="290" x2="300" y2="350"/>
+
+  <!-- Orbital network -->
+  <g fill="none" stroke="#16499d" opacity=".55">
+    <ellipse cx="538" cy="258" rx="500" ry="195"
+             transform="rotate(-8 538 258)"/>
+    <ellipse cx="538" cy="258" rx="390" ry="145"
+             transform="rotate(-8 538 258)"/>
   </g>
-  <g fill="#0a0e24" stroke="url(#g)" stroke-width="2.5">
-    <circle cx="120" cy="90" r="18"/>
-    <circle cx="480" cy="80" r="18"/>
-    <circle cx="90" cy="270" r="18"/>
-    <circle cx="500" cy="290" r="18"/>
-    <circle cx="300" cy="50" r="16"/>
-    <circle cx="300" cy="350" r="16"/>
+
+  <!-- Connecting network -->
+  <g fill="none" stroke="#1687ed" stroke-width="2"
+     opacity=".8">
+    <path d="M235 226 L478 172 L616 104 L807 76"/>
+    <path d="M235 226 L236 301 L424 361 L584 403 L758 402 L963 247"/>
+    <path d="M360 92 L478 172 L617 104 L771 169 L916 205"/>
+    <path d="M328 381 L478 287 L616 224 L771 169 L861 115"/>
+    <path d="M616 104 L616 170 L771 169 L963 247"/>
+    <path d="M584 403 L584 326 L758 402"/>
   </g>
-  <rect x="258" y="158" width="84" height="84" rx="18" fill="url(#g)"/>
-  <path d="M283 187 l-14 13 14 13 M317 187 l14 13 -14 13 M306 180 l-12 40" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Network lights -->
+  <g fill="#3c9fff" filter="url(#glow)">
+    <circle cx="478" cy="172" r="3"/>
+    <circle cx="616" cy="104" r="3"/>
+    <circle cx="771" cy="169" r="3"/>
+    <circle cx="478" cy="287" r="4"/>
+    <circle cx="758" cy="402" r="3"/>
+    <circle cx="424" cy="361" r="3"/>
+  </g>
+  <g fill="#9a75ff" filter="url(#glow)">
+    <circle cx="142" cy="241" r="3"/>
+    <circle cx="77" cy="361" r="3"/>
+    <circle cx="454" cy="453" r="3"/>
+    <circle cx="1044" cy="104" r="3"/>
+    <circle cx="502" cy="81" r="3"/>
+  </g>
+
+  <!-- Analytics panel: top left -->
+  <g transform="translate(306 60) rotate(-10)">
+    <rect width="111" height="94" rx="12"
+          fill="url(#panel)" stroke="#2678ec" stroke-width="2"/>
+    <g stroke="#348fff" stroke-width="7">
+      <path d="M22 69V54 M36 69V43 M50 69V48
+               M64 69V34 M78 69V20"/>
+    </g>
+    <path d="M18 50 L36 38 L49 26 L64 34 L92 12"
+          stroke="#5adfff" stroke-width="2.5"
+          fill="none"/>
+    <path d="M82 12H92V22" stroke="#5adfff"
+          stroke-width="2.5" fill="none"/>
+  </g>
+
+  <!-- Database left -->
+  <g transform="translate(196 194)">
+    <path d="M0 18V82 Q0 102 39 102 Q78 102 78 82V18"
+          fill="url(#blue)" stroke="#328dff" stroke-width="2"/>
+    <path d="M0 39 Q39 62 78 39
+             M0 61 Q39 84 78 61"
+          stroke="#6ae5ff" stroke-width="2" fill="none"/>
+    <ellipse cx="39" cy="18" rx="39" ry="18"
+             fill="#1978ee" stroke="#9af2ff" stroke-width="2"/>
+    <path d="M36 18H42 M39 15V21"
+          stroke="white" stroke-width="2"/>
+  </g>
+
+  <!-- Database top -->
+  <g transform="translate(579 72)">
+    <path d="M0 14V80 Q0 100 37 100 Q74 100 74 80V14"
+          fill="url(#blue)" stroke="#328dff" stroke-width="2"/>
+    <path d="M0 35 Q37 57 74 35
+             M0 57 Q37 79 74 57"
+          stroke="#6ae5ff" stroke-width="2" fill="none"/>
+    <ellipse cx="37" cy="14" rx="37" ry="14"
+             fill="#1978ee" stroke="#9af2ff" stroke-width="2"/>
+  </g>
+
+  <!-- Cloud infrastructure -->
+  <path d="M830 137
+    C814 137 803 126 803 111
+    C803 98 812 87 825 84
+    C824 65 839 50 858 49
+    C869 34 891 37 901 53
+    C914 56 922 69 921 83
+    C936 89 943 103 938 118
+    C934 132 922 143 907 144Z"
+    fill="#164bc9" stroke="#36a0ff"
+    stroke-width="3"/>
+
+  <!-- Server stack -->
+  <g transform="translate(911 160)">
+    <g fill="#1a359a" stroke="#507aff" stroke-width="2">
+      <path d="M0 22L34 0L104 18L70 42L0 31Z"/>
+      <path d="M0 31L70 51V82L0 61Z"/>
+      <path d="M70 51L104 28V59L70 82Z"/>
+      <path d="M0 62L70 82V113L0 92Z"/>
+      <path d="M70 82L104 59V90L70 113Z"/>
+      <path d="M0 102L70 122V153L0 132Z"/>
+      <path d="M70 122L104 99V130L70 153Z"/>
+    </g>
+    <g fill="#56eaff" filter="url(#glow)">
+      <circle cx="17" cy="48" r="3"/>
+      <circle cx="30" cy="52" r="3"/>
+      <circle cx="17" cy="88" r="3"/>
+      <circle cx="30" cy="92" r="3"/>
+      <circle cx="17" cy="128" r="3"/>
+      <circle cx="30" cy="132" r="3"/>
+    </g>
+  </g>
+
+  <!-- Network topology panel -->
+  <g transform="translate(204 319) rotate(8)">
+    <rect width="124" height="139" rx="13"
+          fill="url(#panel)" stroke="#2865d9" stroke-width="2"/>
+    <g stroke="#328dff" stroke-width="2" fill="none">
+      <path d="M24 87L39 53L65 36L83 71L105 94L73 111Z"/>
+      <path d="M39 53L73 111 M65 36L105 94 M24 87L83 71"/>
+    </g>
+    <g fill="#369bff" stroke="#75e4ff">
+      <circle cx="24" cy="87" r="6"/>
+      <circle cx="39" cy="53" r="6"/>
+      <circle cx="65" cy="36" r="6"/>
+      <circle cx="83" cy="71" r="6"/>
+      <circle cx="105" cy="94" r="6"/>
+      <circle cx="73" cy="111" r="6"/>
+    </g>
+  </g>
+
+  <!-- Bottom database -->
+  <g transform="translate(549 362)">
+    <path d="M0 15V76 Q0 97 35 97 Q70 97 70 76V15"
+          fill="url(#blue)" stroke="#328dff" stroke-width="2"/>
+    <path d="M0 36 Q35 58 70 36
+             M0 57 Q35 79 70 57"
+          stroke="#6ae5ff" stroke-width="2" fill="none"/>
+    <ellipse cx="35" cy="15" rx="35" ry="15"
+             fill="#1978ee" stroke="#9af2ff" stroke-width="2"/>
+  </g>
+
+  <!-- Analytics monitor -->
+  <g transform="translate(727 346)">
+    <path d="M0 0H107V115H0Z"
+          fill="url(#panel)" stroke="#328dff" stroke-width="2"/>
+    <path d="M9 9H98V103H9Z"
+          fill="none" stroke="#3b9fff" opacity=".5"/>
+    <g fill="#4ad5ff">
+      <path d="M28 82V56H37V82Z"/>
+      <path d="M45 82V63H54V82Z"/>
+      <path d="M62 82V43H71V82Z"/>
+      <path d="M79 82V31H88V82Z"/>
+    </g>
+    <path d="M25 115H82L91 126H15Z"
+          fill="#102a76" stroke="#2456c4"/>
+  </g>
+
+  <!-- Central processor shadow -->
+  <path d="M419 231L589 148Q604 141 620 149
+           L758 221Q780 232 762 244
+           L611 331Q595 340 578 332
+           L425 256Q404 246 419 231Z"
+        fill="#02091e" opacity=".7"/>
+
+  <!-- Central processor side -->
+  <path d="M424 230L589 151Q604 144 620 152
+           L758 222Q779 233 760 245
+           L611 333Q596 342 578 334
+           L427 258Q405 247 424 230Z"
+        fill="url(#chip)" stroke="#168bff" stroke-width="2"/>
+
+  <!-- Central processor top -->
+  <path d="M424 230L589 151Q604 144 620 152
+           L758 222Q779 233 760 245
+           L611 321Q596 330 578 322
+           L427 250Q405 239 424 230Z"
+        fill="url(#chip)" stroke="#40dcff" stroke-width="2.5"/>
+
+  <!-- Processor inner border -->
+  <path d="M448 231L590 165Q604 159 617 165
+           L729 222Q741 228 728 236
+           L606 305Q594 312 581 306
+           L451 245Q435 238 448 231Z"
+        fill="#0a205c" stroke="#1688ed" stroke-width="2"/>
+
+  <!-- Code symbol -->
+  <text x="600" y="247"
+        font-family="Arial, sans-serif"
+        font-size="58" font-weight="500"
+        text-anchor="middle"
+        fill="#e0faff"
+        filter="url(#glow)">&lt;/&gt;</text>
+
+  <!-- Central connection light -->
+  <circle cx="478" cy="287" r="4"
+          fill="#49eaff" filter="url(#glow)"/>
+
 </svg>
