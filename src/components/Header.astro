@@ -1,0 +1,42 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<div class="bn-header">
+  <a href={base} class="bn-brand">
+    <span class="bn-logo">B</span>
+    <span>Bitnoria</span>
+  </a>
+
+  <nav class="bn-nav">
+    <a href={base}>Explore</a>
+    <a href={`${base}system-design/`}>Learning Paths</a>
+    <a href={`${base}big-data/`}>Articles</a>
+    <a href={`${base}about/`}>About</a>
+  </nav>
+
+  <div class="bn-header-right">
+    <Search />
+    <button id="theme-toggle" class="bn-theme" type="button" aria-label="Toggle theme">☾</button>
+  </div>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+
+  const apply = (theme: 'dark' | 'light') => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle('bn-light', theme === 'light');
+    if (button) button.textContent = theme === 'light' ? '☀' : '☾';
+  };
+
+  apply(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+
+  button?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    apply(next);
+    localStorage.setItem('bitnoria-theme', next);
+  });
+</script>

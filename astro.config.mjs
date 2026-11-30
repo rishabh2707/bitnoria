@@ -15,6 +15,14 @@ export default defineConfig({
 
       customCss: ['./src/styles/global.css'],
 
+      pagination: false,
+
+      components: {
+        Header: './src/components/Header.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
+      },
+
       social: [
         {
           icon: 'github',

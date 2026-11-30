@@ -1,0 +1,10 @@
+<script is:inline>
+  (() => {
+    let theme = 'dark';
+    try {
+      theme = localStorage.getItem('bitnoria-theme') === 'light' ? 'light' : 'dark';
+    } catch (e) {}
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle('bn-light', theme === 'light');
+  })();
+</script>

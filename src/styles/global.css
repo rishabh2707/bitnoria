@@ -151,7 +151,7 @@ a {
 /* Hero */
 
 .bn-hero {
-  min-height: 355px;
+  min-height: 300px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -734,6 +734,7 @@ html.bn-light {
   gap: 9px;
   white-space: nowrap;
   font-size: 12px;
+  font-weight: 500;
   letter-spacing: 1.5px;
 }
 
@@ -744,4 +745,232 @@ html.bn-light {
   object-fit: contain;
   border-radius: 50%;
   filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.55));
+}
+
+
+/* ==========================================
+   BITNORIA CATEGORY LANDING PAGE
+========================================== */
+
+.bn-category-hero {
+  padding: 2.5rem 2.2rem;
+  margin: 1rem 0 3rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #101e38, #183c70);
+  color: #ffffff;
+}
+
+.bn-category-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: #9dbce9;
+  margin-bottom: 1.6rem;
+}
+
+.bn-category-hero h1 {
+  color: #ffffff;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  margin-bottom: 0.7rem;
+  border: none;
+}
+
+.bn-category-tagline {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #c6d9f5;
+  margin-bottom: 1rem;
+}
+
+.bn-category-description {
+  max-width: 760px;
+  color: #d0dced;
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.bn-category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+.bn-category-tags span {
+  font-size: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #49668d;
+  border-radius: 30px;
+  color: #dceaff;
+  background: #ffffff0d;
+}
+
+.bn-category-actions {
+  margin-top: 1.8rem;
+}
+
+/* Concept section */
+
+.bn-concepts-section {
+  margin: 3rem 0;
+  scroll-margin-top: 5rem;
+}
+
+.bn-section-heading {
+  margin-bottom: 1.8rem;
+}
+
+.bn-section-heading > span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--sl-color-accent);
+}
+
+.bn-section-heading h2 {
+  font-size: 1.8rem;
+  margin: 0.5rem 0;
+  border: none;
+}
+
+.bn-section-heading p {
+  color: var(--sl-color-gray-2);
+  font-size: 0.95rem;
+}
+
+/* Concept cards */
+
+.bn-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bn-concept-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 205px;
+  padding: 1.4rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 12px;
+  background: var(--sl-color-bg);
+  text-decoration: none !important;
+  transition: transform 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.bn-concept-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sl-color-accent);
+  box-shadow: 0 8px 24px #16499d12;
+}
+
+.bn-concept-icon {
+  font-size: 1.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.bn-concept-card h3 {
+  font-size: 1.08rem;
+  color: var(--sl-color-text);
+  margin: 0 0 0.6rem;
+}
+
+.bn-concept-card p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--sl-color-gray-2);
+  margin: 0 0 1.2rem;
+}
+
+.bn-concept-link {
+  margin-top: auto;
+  color: var(--sl-color-accent);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .bn-category-hero {
+    padding: 1.6rem;
+  }
+
+  .bn-concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bn-concept-card {
+    min-height: 175px;
+  }
+}
+
+/* Big Data page: use the full screen width */
+
+html:has(.bn-category-hero) {
+  --sl-content-width: 100%;
+  --sl-content-pad-x: clamp(1rem, 4vw, 3.5rem);
+}
+
+html:has(.bn-category-hero) .sl-container {
+  max-width: none;
+}
+
+/* Doc pages: Starlight wrapper around the shared Bitnoria header */
+
+:root {
+  --sl-nav-height: 70px;
+}
+
+.header:has(> .bn-header) {
+  padding: 0;
+  border-bottom: none;
+  background: transparent;
+}
+
+.header:has(> .bn-header) .bn-header {
+  position: static;
+  height: 100%;
+}
+
+:root[data-theme='light'] .bn-header {
+  background: #fff;
+}
+
+:root[data-theme='light'] .bn-nav a,
+:root[data-theme='light'] .bn-brand {
+  color: #14213b;
+}
+
+@media (max-width: 750px) {
+  :root {
+    --sl-nav-height: 6.5rem;
+  }
+}
+
+.content-panel + .content-panel {
+  border-top: none;
+}
+
+/* Doc pages: remove the empty title panel above the hero and tighten spacing */
+
+.content-panel:has(> .sl-container:empty) {
+  display: none;
+}
+
+html:has(.bn-category-hero) .bn-category-hero {
+  margin-top: 0;
+}
+
+:root[data-theme='light'] .bn-theme {
+  color: #14213b;
+}
+
+/* Light theme: soften the glow around the hero illustration */
+
+.bn-light .bn-hero-image img {
+  filter: drop-shadow(0 6px 18px rgba(21, 93, 255, 0.14));
 }
