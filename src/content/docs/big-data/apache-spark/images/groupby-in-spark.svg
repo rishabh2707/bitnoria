@@ -1,0 +1,143 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9"
+            refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8" fill="none"
+            stroke="#64748b" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .title { font: bold 23px Arial, sans-serif; fill: #172033; }
+      .heading { font: bold 15px Arial, sans-serif; fill: #1e293b; }
+      .body { font: 13px Arial, sans-serif; fill: #334155; }
+      .small { font: 12px Arial, sans-serif; fill: #475569; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; }
+      .subcard { fill: #f8fafc; stroke: #dbe3ed; stroke-width: 1; }
+      .arrow { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .accent { fill: #eff6ff; stroke: #93c5fd; }
+      .result { fill: #ecfdf5; stroke: #86efac; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="440" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="600" y="38" text-anchor="middle" class="title">
+    How GROUP BY Works in Apache Spark
+  </text>
+  <text x="600" y="61" text-anchor="middle" class="small">
+    Partial Aggregation → Shuffle → Final Aggregation
+  </text>
+
+  <!-- Stage 1 -->
+  <rect x="25" y="95" width="190" height="280" rx="10" class="card"/>
+  <text x="120" y="122" text-anchor="middle" class="heading">1. Input Data</text>
+
+  <rect x="42" y="140" width="156" height="58" rx="6" class="subcard"/>
+  <text x="54" y="160" class="small">Partition 1</text>
+  <text x="54" y="180" class="body">101: 80K   102: 60K</text>
+
+  <rect x="42" y="211" width="156" height="58" rx="6" class="subcard"/>
+  <text x="54" y="231" class="small">Partition 2</text>
+  <text x="54" y="251" class="body">101: 90K   102: 50K</text>
+
+  <rect x="42" y="282" width="156" height="58" rx="6" class="subcard"/>
+  <text x="54" y="302" class="small">Partition 3</text>
+  <text x="54" y="322" class="body">103: 70K</text>
+
+  <!-- Arrow 1 -->
+  <path d="M215 235 H240" class="arrow"/>
+
+  <!-- Stage 2 -->
+  <rect x="245" y="95" width="190" height="280" rx="10" class="card"/>
+  <text x="340" y="122" text-anchor="middle" class="heading">2. Partial Aggregation</text>
+
+  <text x="340" y="151" text-anchor="middle" class="small">Local aggregation</text>
+
+  <rect x="262" y="166" width="156" height="45" rx="6" class="accent"/>
+  <text x="340" y="184" text-anchor="middle" class="small">Partition 1</text>
+  <text x="340" y="201" text-anchor="middle" class="body">101: 80K, 102: 60K</text>
+
+  <rect x="262" y="221" width="156" height="45" rx="6" class="accent"/>
+  <text x="340" y="239" text-anchor="middle" class="small">Partition 2</text>
+  <text x="340" y="256" text-anchor="middle" class="body">101: 90K, 102: 50K</text>
+
+  <rect x="262" y="276" width="156" height="45" rx="6" class="accent"/>
+  <text x="340" y="294" text-anchor="middle" class="small">Partition 3</text>
+  <text x="340" y="311" text-anchor="middle" class="body">103: 70K</text>
+
+  <text x="340" y="350" text-anchor="middle" class="small">Combine locally by key</text>
+
+  <!-- Arrow 2 -->
+  <path d="M435 235 H460" class="arrow"/>
+
+  <!-- Stage 3 -->
+  <rect x="465" y="95" width="190" height="280" rx="10" class="card"/>
+  <text x="560" y="122" text-anchor="middle" class="heading">3. Shuffle</text>
+  <text x="560" y="151" text-anchor="middle" class="small">Redistribute by key</text>
+
+  <rect x="482" y="166" width="156" height="48" rx="6" class="subcard"/>
+  <text x="560" y="185" text-anchor="middle" class="small">Key 101</text>
+  <text x="560" y="202" text-anchor="middle" class="body">80K + 90K</text>
+
+  <rect x="482" y="224" width="156" height="48" rx="6" class="subcard"/>
+  <text x="560" y="243" text-anchor="middle" class="small">Key 102</text>
+  <text x="560" y="260" text-anchor="middle" class="body">60K + 50K</text>
+
+  <rect x="482" y="282" width="156" height="48" rx="6" class="subcard"/>
+  <text x="560" y="301" text-anchor="middle" class="small">Key 103</text>
+  <text x="560" y="318" text-anchor="middle" class="body">70K</text>
+
+  <text x="560" y="350" text-anchor="middle" class="small">Same keys reach same partition</text>
+
+  <!-- Arrow 3 -->
+  <path d="M655 235 H680" class="arrow"/>
+
+  <!-- Stage 4 -->
+  <rect x="685" y="95" width="190" height="280" rx="10" class="card"/>
+  <text x="780" y="122" text-anchor="middle" class="heading">4. Final Aggregation</text>
+  <text x="780" y="151" text-anchor="middle" class="small">Aggregate shuffled values</text>
+
+  <rect x="702" y="166" width="156" height="48" rx="6" class="accent"/>
+  <text x="780" y="185" text-anchor="middle" class="small">Key 101</text>
+  <text x="780" y="202" text-anchor="middle" class="body">Total = 170K</text>
+
+  <rect x="702" y="224" width="156" height="48" rx="6" class="accent"/>
+  <text x="780" y="243" text-anchor="middle" class="small">Key 102</text>
+  <text x="780" y="260" text-anchor="middle" class="body">Total = 110K</text>
+
+  <rect x="702" y="282" width="156" height="48" rx="6" class="accent"/>
+  <text x="780" y="301" text-anchor="middle" class="small">Key 103</text>
+  <text x="780" y="318" text-anchor="middle" class="body">Total = 70K</text>
+
+  <!-- Arrow 4 -->
+  <path d="M875 235 H900" class="arrow"/>
+
+  <!-- Stage 5 -->
+  <rect x="905" y="95" width="270" height="280" rx="10" class="card"/>
+  <text x="1040" y="122" text-anchor="middle" class="heading">5. Output</text>
+
+  <rect x="925" y="145" width="230" height="34" rx="5" fill="#e2e8f0"/>
+  <text x="980" y="167" text-anchor="middle" class="body">Department</text>
+  <text x="1095" y="167" text-anchor="middle" class="body">Total Salary</text>
+
+  <rect x="925" y="185" width="230" height="36" rx="5" class="result"/>
+  <text x="980" y="208" text-anchor="middle" class="body">101</text>
+  <text x="1095" y="208" text-anchor="middle" class="body">170,000</text>
+
+  <rect x="925" y="227" width="230" height="36" rx="5" class="result"/>
+  <text x="980" y="250" text-anchor="middle" class="body">102</text>
+  <text x="1095" y="250" text-anchor="middle" class="body">110,000</text>
+
+  <rect x="925" y="269" width="230" height="36" rx="5" class="result"/>
+  <text x="980" y="292" text-anchor="middle" class="body">103</text>
+  <text x="1095" y="292" text-anchor="middle" class="body">70,000</text>
+
+  <text x="1040" y="340" text-anchor="middle" class="small">One aggregated row per key</text>
+
+  <!-- Footer -->
+  <text x="600" y="410" text-anchor="middle" class="small">
+    Spark execution: Partial HashAggregate → Exchange → Final HashAggregate
+  </text>
+</svg>

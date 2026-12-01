@@ -1,0 +1,38 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570">
+  <rect width="1000" height="570" fill="#ffffff"/>
+  <text x="500" y="35" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#172554">Executor JVM Heap Memory</text>
+
+  <rect x="350" y="55" width="300" height="48" rx="8" fill="#1e40af"/>
+  <text x="500" y="85" fill="white" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold">Executor JVM Heap</text>
+
+  <path d="M500 103 V125 H170 V150 M500 125 V150 M500 125 H830 V150" fill="none" stroke="#64748b" stroke-width="2"/>
+
+  <rect x="55" y="150" width="230" height="65" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="170" y="188" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#334155">Reserved Memory</text>
+
+  <rect x="385" y="150" width="230" height="65" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="500" y="188" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#92400e">User Memory</text>
+
+  <rect x="715" y="150" width="230" height="65" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="830" y="188" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#1e40af">Spark Memory</text>
+
+  <path d="M830 215 V245 H275 V275 M830 245 H725 V275" fill="none" stroke="#64748b" stroke-width="2"/>
+
+  <rect x="65" y="275" width="420" height="235" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="65" y="275" width="420" height="55" rx="10" fill="#15803d"/>
+  <text x="275" y="310" text-anchor="middle" fill="white" font-family="Arial" font-size="19" font-weight="bold">Storage Memory</text>
+  <text x="105" y="370" font-family="Arial" font-size="16" fill="#166534">✓ Cached RDD Partitions</text>
+  <text x="105" y="415" font-family="Arial" font-size="16" fill="#166534">✓ Cached DataFrame Partitions</text>
+  <text x="105" y="460" font-family="Arial" font-size="16" fill="#166534">✓ Broadcast Blocks</text>
+
+  <rect x="515" y="275" width="420" height="235" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <rect x="515" y="275" width="420" height="55" rx="10" fill="#be185d"/>
+  <text x="725" y="310" text-anchor="middle" fill="white" font-family="Arial" font-size="19" font-weight="bold">Execution Memory</text>
+  <text x="555" y="370" font-family="Arial" font-size="16" fill="#9d174d">✓ Joins</text>
+  <text x="555" y="405" font-family="Arial" font-size="16" fill="#9d174d">✓ Sorts</text>
+  <text x="555" y="440" font-family="Arial" font-size="16" fill="#9d174d">✓ Aggregations</text>
+  <text x="555" y="475" font-family="Arial" font-size="16" fill="#9d174d">✓ Shuffle Operations</text>
+
+  <text x="500" y="545" text-anchor="middle" font-family="Arial" font-size="13" fill="#64748b">Storage: Holds reusable data | Execution: Supports active computations</text>
+</svg>

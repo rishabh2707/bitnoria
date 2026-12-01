@@ -1,0 +1,59 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 900 490">
+  <defs>
+    <marker id="sArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="none" stroke="#64748b" stroke-width="1.2"/>
+    </marker>
+    <style>
+      .title{font:bold 22px Arial;fill:#0f172a}
+      .heading{font:bold 15px Arial;fill:#1e293b}
+      .small{font:11px Arial;fill:#475569}
+      .box{stroke-width:1.5;rx:9}
+      .arrow{stroke:#64748b;stroke-width:1.8;fill:none;marker-end:url(#sArrow)}
+      .dash{stroke-dasharray:5 4}
+    </style>
+  </defs>
+
+  <text x="450" y="32" text-anchor="middle" class="title">Spark Submit – Cluster Mode</text>
+
+  <rect x="30" y="65" width="230" height="370" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="145" y="91" text-anchor="middle" class="heading">Client Machine</text>
+
+  <rect x="60" y="135" width="170" height="65" class="box" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="145" y="161" text-anchor="middle" class="heading">spark-submit</text>
+  <text x="145" y="180" text-anchor="middle" class="small">Submit application</text>
+
+  <rect x="60" y="260" width="170" height="65" class="box" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="145" y="286" text-anchor="middle" class="heading">Application JAR</text>
+  <text x="145" y="305" text-anchor="middle" class="small">Your Spark application</text>
+
+  <rect x="300" y="65" width="570" height="370" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="585" y="91" text-anchor="middle" class="heading">Spark Cluster</text>
+
+  <rect x="465" y="115" width="240" height="58" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="585" y="139" text-anchor="middle" class="heading">Cluster Manager</text>
+  <text x="585" y="157" text-anchor="middle" class="small">Allocates resources</text>
+
+  <rect x="345" y="220" width="220" height="170" class="box" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="455" y="246" text-anchor="middle" class="heading">Driver Node</text>
+  <rect x="375" y="265" width="160" height="85" class="box" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="455" y="292" text-anchor="middle" class="heading">Driver</text>
+  <text x="455" y="312" text-anchor="middle" class="small">SparkContext / SparkSession</text>
+  <text x="455" y="330" text-anchor="middle" class="small">Coordinates execution</text>
+
+  <rect x="625" y="220" width="210" height="170" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="730" y="246" text-anchor="middle" class="heading">Worker Node</text>
+  <rect x="655" y="265" width="150" height="85" class="box" fill="#bbf7d0" stroke="#16a34a"/>
+  <text x="730" y="292" text-anchor="middle" class="heading">Executor</text>
+  <text x="730" y="312" text-anchor="middle" class="small">Runs tasks</text>
+  <text x="730" y="330" text-anchor="middle" class="small">Processes partitions</text>
+
+  <path d="M145 200 V260" class="arrow"/>
+  <path d="M230 167 H465" class="arrow"/>
+  <path d="M585 173 V195 H455 V220" class="arrow"/>
+  <path d="M585 195 H730 V220" class="arrow"/>
+  <path d="M565 305 H655" class="arrow"/>
+  <path d="M230 292 H285 V145 H465" class="arrow dash"/>
+
+  <text x="450" y="465" text-anchor="middle" class="small">Driver and executors run inside the cluster; client only submits the application.</text>
+</svg>
