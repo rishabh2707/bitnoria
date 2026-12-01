@@ -1,0 +1,98 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="260"
+     viewBox="0 0 1200 260">
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="260" rx="14" fill="#f8fafc"/>
+
+  <!-- Spark Application -->
+  <rect x="20" y="90" width="165" height="75"
+        rx="10" fill="#16499d"/>
+  <text x="102" y="134" text-anchor="middle"
+        font-family="Arial" font-size="17"
+        font-weight="bold" fill="#ffffff">
+    Spark Application
+  </text>
+
+  <!-- Arrow 1 -->
+  <path d="M185 127 H215" stroke="#64748b"
+        stroke-width="2.5" fill="none"
+        marker-end="url(#arrow)"/>
+
+  <!-- SparkSession -->
+  <rect x="225" y="90" width="155" height="75"
+        rx="10" fill="#dbeafe"
+        stroke="#2563eb" stroke-width="2"/>
+  <text x="302" y="134" text-anchor="middle"
+        font-family="Arial" font-size="18"
+        font-weight="bold" fill="#16499d">
+    SparkSession
+  </text>
+
+  <!-- Arrow 2 -->
+  <path d="M380 127 H410" stroke="#64748b"
+        stroke-width="2.5" fill="none"
+        marker-end="url(#arrow)"/>
+
+  <!-- SparkContext -->
+  <rect x="420" y="90" width="155" height="75"
+        rx="10" fill="#ede9fe"
+        stroke="#7c3aed" stroke-width="2"/>
+  <text x="497" y="134" text-anchor="middle"
+        font-family="Arial" font-size="18"
+        font-weight="bold" fill="#5b21b6">
+    SparkContext
+  </text>
+
+  <!-- Arrow 3 -->
+  <path d="M575 127 H605" stroke="#64748b"
+        stroke-width="2.5" fill="none"
+        marker-end="url(#arrow)"/>
+
+  <!-- Cluster Manager -->
+  <rect x="615" y="90" width="170" height="75"
+        rx="10" fill="#fef3c7"
+        stroke="#d97706" stroke-width="2"/>
+  <text x="700" y="134" text-anchor="middle"
+        font-family="Arial" font-size="17"
+        font-weight="bold" fill="#92400e">
+    Cluster Manager
+  </text>
+
+  <!-- Arrow 4 -->
+  <path d="M785 127 H815" stroke="#64748b"
+        stroke-width="2.5" fill="none"
+        marker-end="url(#arrow)"/>
+
+  <!-- Executors -->
+  <rect x="825" y="90" width="145" height="75"
+        rx="10" fill="#dcfce7"
+        stroke="#16a34a" stroke-width="2"/>
+  <text x="897" y="134" text-anchor="middle"
+        font-family="Arial" font-size="18"
+        font-weight="bold" fill="#166534">
+    Executors
+  </text>
+
+  <!-- Arrow 5 -->
+  <path d="M970 127 H1000" stroke="#64748b"
+        stroke-width="2.5" fill="none"
+        marker-end="url(#arrow)"/>
+
+  <!-- Execute Tasks -->
+  <rect x="1010" y="90" width="170" height="75"
+        rx="10" fill="#16499d"/>
+  <text x="1095" y="134" text-anchor="middle"
+        font-family="Arial" font-size="18"
+        font-weight="bold" fill="#ffffff">
+    Execute Tasks
+  </text>
+
+</svg>

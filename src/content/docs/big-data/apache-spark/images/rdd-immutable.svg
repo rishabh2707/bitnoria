@@ -1,0 +1,58 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="230" viewBox="0 0 1100 230">
+  <defs>
+    <linearGradient id="rddBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#3b82f6"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="230" fill="#ffffff"/>
+
+  <!-- RDD 1 -->
+  <rect x="20" y="72" width="130" height="76" rx="10" fill="url(#rddBlue)" filter="url(#shadow)"/>
+  <text x="85" y="117" font-family="Arial" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">RDD 1</text>
+
+  <!-- Arrow -->
+  <path d="M150 110 H185" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Transformation 1 -->
+  <rect x="198" y="72" width="175" height="76" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="285" y="116" font-family="Arial" font-size="17" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Transformation</text>
+
+  <!-- Arrow -->
+  <path d="M373 110 H408" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- RDD 2 -->
+  <rect x="421" y="72" width="130" height="76" rx="10" fill="url(#rddBlue)" filter="url(#shadow)"/>
+  <text x="486" y="117" font-family="Arial" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">RDD 2</text>
+
+  <!-- Arrow -->
+  <path d="M551 110 H586" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Transformation 2 -->
+  <rect x="599" y="72" width="175" height="76" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="686" y="116" font-family="Arial" font-size="17" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Transformation</text>
+
+  <!-- Arrow -->
+  <path d="M774 110 H809" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- RDD 3 -->
+  <rect x="822" y="72" width="110" height="76" rx="10" fill="url(#rddBlue)" filter="url(#shadow)"/>
+  <text x="877" y="117" font-family="Arial" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">RDD 3</text>
+
+  <!-- Arrow -->
+  <path d="M932 110 H953" stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Action and Execution -->
+  <rect x="966" y="72" width="115" height="76" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="1023" y="116" font-family="Arial" font-size="18" font-weight="bold" fill="#065f46" text-anchor="middle">Action</text>
+
+  <text x="550" y="195" font-family="Arial" font-size="13" fill="#64748b" text-anchor="middle">Transformations create new RDDs; an action triggers execution.</text>
+</svg>

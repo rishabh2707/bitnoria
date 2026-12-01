@@ -1,0 +1,138 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="850" height="760"
+     viewBox="0 0 850 760">
+
+  <rect width="850" height="760" rx="14" fill="#f8fafc"/>
+
+  <!-- Main File Container -->
+  <rect x="170" y="25" width="510" height="710"
+        rx="10" fill="#ffffff"
+        stroke="#16499d" stroke-width="2.5"/>
+
+  <!-- Header PAR1 -->
+  <rect x="170" y="25" width="510" height="65"
+        rx="8" fill="#16499d"/>
+  <text x="425" y="66"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="23" font-weight="bold"
+        fill="#ffffff">PAR1</text>
+
+  <!-- Row Group 1 -->
+  <rect x="195" y="110" width="460" height="255"
+        rx="10" fill="#eff6ff"
+        stroke="#3b82f6" stroke-width="2"/>
+
+  <text x="425" y="148"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="21" font-weight="bold"
+        fill="#16499d">Row Group 1</text>
+
+  <!-- Column Chunks Group 1 -->
+  <rect x="250" y="170" width="350" height="165"
+        rx="8" fill="#ffffff"
+        stroke="#93c5fd" stroke-width="1.5"/>
+
+  <rect x="275" y="183" width="300" height="40"
+        rx="6" fill="#dbeafe"/>
+  <text x="425" y="209" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="16" fill="#1e40af">
+    Column Chunk: ID
+  </text>
+
+  <rect x="275" y="232" width="300" height="40"
+        rx="6" fill="#dbeafe"/>
+  <text x="425" y="258" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="16" fill="#1e40af">
+    Column Chunk: Name
+  </text>
+
+  <rect x="275" y="281" width="300" height="40"
+        rx="6" fill="#dbeafe"/>
+  <text x="425" y="307" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="16" fill="#1e40af">
+    Column Chunk: Salary
+  </text>
+
+  <!-- Row Group 2 -->
+  <rect x="195" y="380" width="460" height="255"
+        rx="10" fill="#f0fdf4"
+        stroke="#16a34a" stroke-width="2"/>
+
+  <text x="425" y="418"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="21" font-weight="bold"
+        fill="#166534">Row Group 2</text>
+
+  <!-- Column Chunks Group 2 -->
+  <rect x="250" y="440" width="350" height="165"
+        rx="8" fill="#ffffff"
+        stroke="#86efac" stroke-width="1.5"/>
+
+  <rect x="275" y="453" width="300" height="40"
+        rx="6" fill="#dcfce7"/>
+  <text x="425" y="479" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="16" fill="#166534">
+    Column Chunk: ID
+  </text>
+
+  <rect x="275" y="502" width="300" height="40"
+        rx="6" fill="#dcfce7"/>
+  <text x="425" y="528" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="16" fill="#166534">
+    Column Chunk: Name
+  </text>
+
+  <rect x="275" y="551" width="300" height="40"
+        rx="6" fill="#dcfce7"/>
+  <text x="425" y="577" text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="16" fill="#166534">
+    Column Chunk: Salary
+  </text>
+
+  <!-- File Metadata -->
+  <rect x="170" y="645" width="510" height="42"
+        fill="#fef3c7"
+        stroke="#d97706" stroke-width="1.5"/>
+
+  <text x="425" y="672"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="18" font-weight="bold"
+        fill="#92400e">
+    File Metadata
+  </text>
+
+  <!-- Metadata Length -->
+  <rect x="170" y="687" width="510" height="25"
+        fill="#ffedd5"
+        stroke="#d97706" stroke-width="1.5"/>
+
+  <text x="425" y="705"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="14"
+        fill="#9a3412">
+    Metadata Length
+  </text>
+
+  <!-- Footer PAR1 -->
+  <rect x="170" y="712" width="510" height="23"
+        rx="2" fill="#16499d"/>
+
+  <text x="425" y="729"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="14" font-weight="bold"
+        fill="#ffffff">PAR1</text>
+
+</svg>

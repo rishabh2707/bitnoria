@@ -1,0 +1,103 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1100 230"
+     width="100%"
+     role="img"
+     aria-label="Spark lazy evaluation and query execution flow">
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6"
+            fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="230" rx="14" fill="#FFFFFF"/>
+
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+
+    <!-- Connectors -->
+    <g stroke="#94A3B8" stroke-width="2"
+       fill="none" marker-end="url(#arrow)">
+      <path d="M145 108 H162"/>
+      <path d="M291 108 H308"/>
+      <path d="M437 108 H454"/>
+      <path d="M583 108 H600"/>
+      <path d="M729 108 H746"/>
+      <path d="M875 108 H892"/>
+    </g>
+
+    <!-- Read Dataset -->
+    <rect x="16" y="65" width="129" height="86"
+          rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="80.5" y="100" font-size="12"
+          font-weight="bold" fill="#0F172A">Read Employee</text>
+    <text x="80.5" y="118" font-size="12"
+          font-weight="bold" fill="#0F172A">Dataset</text>
+    <text x="80.5" y="137" font-size="10" fill="#64748B">Input</text>
+
+    <!-- Filter -->
+    <rect x="162" y="65" width="129" height="86"
+          rx="10" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="226.5" y="101" font-size="13"
+          font-weight="bold" fill="#1D4ED8">Filter</text>
+    <text x="226.5" y="122" font-size="11" fill="#475569">
+      salary &gt; 70000
+    </text>
+
+    <!-- Select -->
+    <rect x="308" y="65" width="129" height="86"
+          rx="10" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="372.5" y="101" font-size="13"
+          font-weight="bold" fill="#1D4ED8">Select</text>
+    <text x="372.5" y="122" font-size="11" fill="#475569">
+      name, salary
+    </text>
+
+    <!-- Order By -->
+    <rect x="454" y="65" width="129" height="86"
+          rx="10" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="518.5" y="101" font-size="13"
+          font-weight="bold" fill="#1D4ED8">Order By</text>
+    <text x="518.5" y="122" font-size="11" fill="#475569">
+      salary DESC
+    </text>
+
+    <!-- Action -->
+    <rect x="600" y="65" width="129" height="86"
+          rx="10" fill="#EEF2FF" stroke="#6366F1"
+          stroke-width="1.5"/>
+    <text x="664.5" y="105" font-size="14"
+          font-weight="bold" fill="#4338CA">show()</text>
+    <text x="664.5" y="126" font-size="10" fill="#6366F1">
+      Action
+    </text>
+
+    <!-- Execution Triggered -->
+    <rect x="746" y="65" width="129" height="86"
+          rx="10" fill="#F5F3FF" stroke="#8B5CF6"/>
+    <text x="810.5" y="101" font-size="12"
+          font-weight="bold" fill="#6D28D9">Execution</text>
+    <text x="810.5" y="118" font-size="12"
+          font-weight="bold" fill="#6D28D9">Triggered</text>
+
+    <!-- Query Optimization -->
+    <rect x="892" y="65" width="129" height="86"
+          rx="10" fill="#FFF7ED" stroke="#F59E0B"/>
+    <text x="956.5" y="101" font-size="12"
+          font-weight="bold" fill="#B45309">Query</text>
+    <text x="956.5" y="118" font-size="12"
+          font-weight="bold" fill="#B45309">Optimization</text>
+
+    <!-- Physical execution continuation -->
+    <path d="M1021 108 H1040 V183 H1070"
+          fill="none" stroke="#94A3B8" stroke-width="2"
+          marker-end="url(#arrow)"/>
+    <rect x="890" y="175" width="180" height="40"
+          rx="9" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="980" y="200" font-size="12"
+          font-weight="bold" fill="#047857">Physical Execution</text>
+
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1500 510">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="none" stroke="#64748b" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="510" rx="14" fill="#ffffff"/>
+
+  <rect x="610" y="25" width="280" height="55" rx="10" fill="#172554"/>
+  <text x="750" y="59" font-family="Arial" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">Spark Application</text>
+
+  <path d="M750 80 V110 H375 V135 M750 110 H1125 V135" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="245" y="140" width="260" height="55" rx="9" fill="#2563eb"/>
+  <text x="375" y="174" font-family="Arial" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">Job 1</text>
+
+  <rect x="995" y="140" width="260" height="55" rx="9" fill="#2563eb"/>
+  <text x="1125" y="174" font-family="Arial" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">Job 2</text>
+
+  <path d="M375 195 V230 M1125 195 V230" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="245" y="235" width="260" height="55" rx="9" fill="#7c3aed"/>
+  <text x="375" y="269" font-family="Arial" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">DAG 1</text>
+
+  <rect x="995" y="235" width="260" height="55" rx="9" fill="#7c3aed"/>
+  <text x="1125" y="269" font-family="Arial" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">DAG 2</text>
+
+  <path d="M375 290 V315 H245 V340 M375 315 H505 V340 M1125 290 V315 H995 V340 M1125 315 H1255 V340" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">
+    <rect x="165" y="345" width="160" height="48" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="245" y="375" fill="#1e3a8a">Stage 1</text>
+    <rect x="425" y="345" width="160" height="48" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="505" y="375" fill="#1e3a8a">Stage 2</text>
+    <rect x="915" y="345" width="160" height="48" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="995" y="375" fill="#1e3a8a">Stage 1</text>
+    <rect x="1175" y="345" width="160" height="48" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="1255" y="375" fill="#1e3a8a">Stage 2</text>
+  </g>
+
+  <path d="M245 393 V425 M505 393 V425 M995 393 V425 M1255 393 V425" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g font-family="Arial" font-size="15" font-weight="bold" text-anchor="middle">
+    <rect x="165" y="430" width="160" height="45" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="245" y="458" fill="#166534">Tasks</text>
+    <rect x="425" y="430" width="160" height="45" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="505" y="458" fill="#166534">Tasks</text>
+    <rect x="915" y="430" width="160" height="45" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="995" y="458" fill="#166534">Tasks</text>
+    <rect x="1175" y="430" width="160" height="45" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="1255" y="458" fill="#166534">Tasks</text>
+  </g>
+</svg>
