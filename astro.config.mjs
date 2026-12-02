@@ -14,6 +14,17 @@ export default defineConfig({
 
       favicon: '/favicon.svg',
 
+      head: [
+        {
+          tag: 'script',
+          attrs: {
+            async: true,
+            src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4666959242671495',
+            crossorigin: 'anonymous',
+          },
+        },
+      ],
+
       customCss: ['./src/styles/global.css', './src/styles/docs.css',],
 
       pagination: false,
