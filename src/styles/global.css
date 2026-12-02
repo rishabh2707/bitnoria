@@ -1106,3 +1106,140 @@ table {
   border-color: #3a4a6b;
   color: #8291b1;
 }
+
+/* Auth (Google sign-in) */
+
+.bn-auth {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bn-auth [hidden] {
+  display: none !important;
+}
+
+.bn-auth-btn {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 30px;
+  border: 1px solid #3a4a6b;
+  background: transparent;
+  color: #e6edff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.bn-auth-btn:hover:not(:disabled) {
+  background: #172139;
+  border-color: #399dff;
+}
+
+.bn-auth-btn:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.bn-auth-user {
+  position: relative;
+}
+
+.bn-auth-avatar {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid #3a4a6b;
+  background: #399dff;
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bn-auth-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bn-auth-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 200;
+  min-width: 220px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #283653;
+  background: #151e33;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+
+.bn-auth-name {
+  color: #e6edff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bn-auth-email {
+  margin-bottom: 12px;
+  color: #8291b1;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.bn-auth-out {
+  width: 100%;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #3a4a6b;
+  background: transparent;
+  color: #e6edff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bn-auth-out:hover {
+  border-color: #399dff;
+}
+
+.bn-light .bn-auth-btn,
+.bn-light .bn-auth-out {
+  color: #14213b;
+  border-color: #c3cfe6;
+}
+
+.bn-light .bn-auth-btn:hover:not(:disabled) {
+  background: #eef2fa;
+}
+
+.bn-light .bn-auth-menu {
+  background: white;
+  border-color: #d5deee;
+  box-shadow: 0 12px 30px rgba(20, 33, 59, .15);
+}
+
+.bn-light .bn-auth-name {
+  color: #14213b;
+}
+
+.bn-light .bn-auth-email {
+  color: #596984;
+}
+
+@media (max-width: 700px) {
+  .bn-auth-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}

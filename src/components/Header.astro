@@ -1,6 +1,7 @@
 ---
 import Search from '@astrojs/starlight/components/Search.astro';
 import AdPlaceholder from "../components/AdPlaceholder.astro";
+import AuthButton from "./AuthButton.astro";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
@@ -22,6 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   <div class="bn-header-right">
     <Search />
+    <AuthButton />
     <button id="theme-toggle" class="bn-theme" type="button" aria-label="Toggle theme">☾</button>
   </div>
 </div>

@@ -1,0 +1,78 @@
+<div class="bn-auth" id="bn-auth">
+  <button type="button" class="bn-auth-btn" id="bn-signin">Sign in</button>
+
+  <div class="bn-auth-user" id="bn-user" hidden>
+    <button type="button" class="bn-auth-avatar" id="bn-avatar" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">
+      <img id="bn-avatar-img" alt="" referrerpolicy="no-referrer" hidden />
+      <span id="bn-avatar-initial"></span>
+    </button>
+    <div class="bn-auth-menu" id="bn-menu" hidden>
+      <div class="bn-auth-name" id="bn-name"></div>
+      <div class="bn-auth-email" id="bn-email"></div>
+      <button type="button" class="bn-auth-out" id="bn-signout">Sign out</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { signInWithGoogle, logOut, onUserChange } from '../lib/firebase';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  const signInBtn = $<HTMLButtonElement>('bn-signin');
+  const userBox = $('bn-user');
+  const avatarBtn = $<HTMLButtonElement>('bn-avatar');
+  const avatarImg = $<HTMLImageElement>('bn-avatar-img');
+  const avatarInitial = $('bn-avatar-initial');
+  const menu = $('bn-menu');
+
+  const setMenu = (open: boolean) => {
+    menu.hidden = !open;
+    avatarBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  signInBtn.addEventListener('click', async () => {
+    signInBtn.disabled = true;
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      const code = (err as { code?: string }).code;
+      if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+        console.error('Sign-in failed:', err);
+      }
+    } finally {
+      signInBtn.disabled = false;
+    }
+  });
+
+  avatarBtn.addEventListener('click', () => setMenu(menu.hidden));
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Node) || !userBox.contains(e.target as Node)) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  $('bn-signout').addEventListener('click', async () => {
+    setMenu(false);
+    await logOut();
+  });
+
+  onUserChange((user) => {
+    signInBtn.hidden = !!user;
+    userBox.hidden = !user;
+    if (!user) return;
+
+    $('bn-name').textContent = user.displayName ?? '';
+    $('bn-email').textContent = user.email ?? '';
+
+    if (user.photoURL) {
+      avatarImg.src = user.photoURL;
+      avatarImg.hidden = false;
+      avatarInitial.textContent = '';
+    } else {
+      avatarImg.hidden = true;
+      avatarInitial.textContent = (user.displayName || user.email || '?').charAt(0).toUpperCase();
+    }
+  });
+</script>

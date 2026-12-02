@@ -1,6 +1,7 @@
 
 ---
 import '../styles/global.css';
+import AuthButton from '../components/AuthButton.astro';
 
 const topics = [
   {
@@ -72,6 +73,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           placeholder="Search engineering knowledge..."
         />
       </label>
+
+      <AuthButton />
 
       <button id="theme-toggle" class="bn-theme" aria-label="Toggle theme">
         ☾
