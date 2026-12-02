@@ -1,0 +1,33 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import AdPlaceholder from './AdPlaceholder.astro';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<Default><slot /></Default>
+
+{hasSidebar && (
+  <template id="bn-inline-ad-template">
+    <div class="bn-inline-ad">
+      <AdPlaceholder variant="inline" />
+    </div>
+  </template>
+)}
+
+{hasSidebar && (
+  <script>
+    const template = document.querySelector<HTMLTemplateElement>('#bn-inline-ad-template');
+    const content = document.querySelector('.sl-markdown-content');
+
+    if (template && content) {
+      const ad = template.content.firstElementChild?.cloneNode(true);
+      const headings = content.querySelectorAll('.sl-heading-wrapper.level-h2');
+
+      if (ad) {
+        if (headings.length >= 2) headings[1].before(ad);
+        else content.append(ad);
+      }
+    }
+  </script>
+)}

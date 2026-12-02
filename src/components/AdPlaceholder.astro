@@ -1,0 +1,75 @@
+
+---
+interface Props {
+  variant?: "banner" | "rectangle" | "inline";
+}
+
+const { variant = "inline" } = Astro.props;
+---
+
+<div class={`ad-placeholder ${variant}`} aria-label="Advertisement placeholder">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <span class="ad-title">Google Ad Space</span>
+  <span class="ad-size">
+    {variant === "banner" ? "750 × 50" :
+     variant === "rectangle" ? "300 × 250" :
+     "Responsive Ad"}
+  </span>
+</div>
+
+<style>
+  .ad-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+    background: #f8fafc;
+    color: #64748b;
+    text-align: center;
+    margin: 24px auto;
+  }
+
+  .ad-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+
+  .ad-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .ad-size {
+    font-size: 12px;
+  }
+
+  .banner {
+    max-width: 750px;
+    min-height: 50px;
+  }
+
+  .rectangle {
+    max-width: 300px;
+    min-height: 250px;
+  }
+
+  .inline {
+    min-height: 180px;
+  }
+
+  @media (max-width: 600px) {
+    .banner {
+      min-height: 100px;
+    }
+
+    .inline {
+      min-height: 150px;
+    }
+  }
+</style>

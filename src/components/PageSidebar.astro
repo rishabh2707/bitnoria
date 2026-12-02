@@ -1,0 +1,14 @@
+---
+import Default from '@astrojs/starlight/components/PageSidebar.astro';
+import AdPlaceholder from './AdPlaceholder.astro';
+
+const { toc } = Astro.locals.starlightRoute;
+---
+
+{toc && (
+  <div class="bn-right-ad">
+    <AdPlaceholder variant="rectangle" />
+  </div>
+)}
+
+<Default />
