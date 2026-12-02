@@ -12,11 +12,13 @@ export default defineConfig({
       description:
         'Explore software engineering, AI, distributed systems and computer science.',
 
-      favicon: '/bitnoria/favicon.svg',
+      favicon: '/favicon.svg',
 
       customCss: ['./src/styles/global.css', './src/styles/docs.css',],
 
       pagination: false,
+
+      routeMiddleware: './src/starlightRouteData.ts',
 
       components: {
         Header: './src/components/Header.astro',

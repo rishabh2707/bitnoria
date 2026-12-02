@@ -1,7 +1,7 @@
 ---
 title: Coming Soon
 description: Something exciting is coming to Bitnoria.
-template: splash
+tableOfContents: false
 ---
 ## Something exciting is coming to Bitnoria.
 
