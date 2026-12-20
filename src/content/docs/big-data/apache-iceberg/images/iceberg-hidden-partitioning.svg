@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Hidden Partitioning in Iceberg</title>
+  <desc id="desc">Applications filter on the source column; Iceberg derives and uses partition values to prune files.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101b35"/>
+      <stop offset="100%" stop-color="#172b4d"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f9cf9"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity=".28"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#93c5fd"/>
+    </marker>
+    <style>
+      .heading {font:700 31px Inter,Segoe UI,Arial,sans-serif;fill:#f8fafc}
+      .sub {font:400 16px Inter,Segoe UI,Arial,sans-serif;fill:#cbd5e1}
+      .label {font:700 19px Inter,Segoe UI,Arial,sans-serif;fill:#f8fafc}
+      .small {font:400 14px Inter,Segoe UI,Arial,sans-serif;fill:#dbeafe}
+      .tiny {font:400 12px Inter,Segoe UI,Arial,sans-serif;fill:#cbd5e1}
+      .node {fill:#203858;stroke:#5b8fc9;stroke-width:1.5}
+      .node2 {fill:#123b50;stroke:#38bdf8;stroke-width:1.5}
+      .line {stroke:#93c5fd;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .dash {stroke:#67e8f9;stroke-width:2.5;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="680" rx="24" fill="url(#bg)"/>
+  <text x="58" y="65" class="heading">Hidden Partitioning in Iceberg</text>
+  <text x="60" y="96" class="sub">Applications filter on the source column; Iceberg derives and uses partition values to prune files.</text>
+  
+  <rect x="70" y="180" width="285" height="150" rx="16" class="node" filter="url(#shadow)"/>
+  <text x="212" y="220" text-anchor="middle" class="label">SQL query</text>
+  <text x="212" y="255" text-anchor="middle" class="small">WHERE event_time</text>
+  <text x="212" y="280" text-anchor="middle" class="small">is in a date range</text>
+  <path d="M355 255 H445" class="line"/>
+  <rect x="455" y="180" width="290" height="150" rx="16" fill="url(#blue)" filter="url(#shadow)"/>
+  <text x="600" y="220" text-anchor="middle" class="label">Iceberg planner</text>
+  <text x="600" y="255" text-anchor="middle" class="small">Applies days(event_time)</text>
+  <text x="600" y="280" text-anchor="middle" class="small">and metadata statistics</text>
+  <path d="M745 255 H835" class="line"/>
+  <rect x="845" y="180" width="285" height="150" rx="16" class="node2"/>
+  <text x="987" y="220" text-anchor="middle" class="label">File pruning</text>
+  <text x="987" y="255" text-anchor="middle" class="small">Skip irrelevant</text>
+  <text x="987" y="280" text-anchor="middle" class="small">partitions and files</text>
+  <path d="M987 330 V410 H600 V455" class="line"/>
+  <rect x="340" y="465" width="520" height="105" rx="16" class="node"/>
+  <text x="600" y="505" text-anchor="middle" class="label">Read only candidate data files</text>
+  <text x="600" y="536" text-anchor="middle" class="small">No manually maintained event_date predicate required</text>
+
+  <text x="60" y="642" class="tiny">BITNORIA  •  APACHE ICEBERG</text>
+</svg>

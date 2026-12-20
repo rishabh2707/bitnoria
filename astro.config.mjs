@@ -53,6 +53,10 @@ export default defineConfig({
           label: 'Apache Spark',
           items: [{ autogenerate: { directory: 'big-data/apache-spark' } }],
         },
+        {
+          label: 'Apache Iceberg',
+          items: [{ autogenerate: { directory: 'big-data/apache-iceberg' } }],
+        },
       ],
     }),
   ],
