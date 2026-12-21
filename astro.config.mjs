@@ -57,6 +57,35 @@ export default defineConfig({
           label: 'Apache Iceberg',
           items: [{ autogenerate: { directory: 'big-data/apache-iceberg' } }],
         },
+        {
+          label: 'Elasticsearch',
+          items: [
+            {
+              label: 'Phase 1 – Fundamentals',
+              items: [{ autogenerate: { directory: 'big-data/elasticsearch/phase-1-fundamentals' } }],
+            },
+            {
+              label: 'Phase 2 – Search Fundamentals',
+              items: [{ autogenerate: { directory: 'big-data/elasticsearch/phase-2-search-fundamentals' } }],
+            },
+            {
+              label: 'Phase 3 – Advanced Querying',
+              items: [{ autogenerate: { directory: 'big-data/elasticsearch/phase-3-advanced-querying' } }],
+            },
+            {
+              label: 'Phase 4 – Distributed Architecture',
+              items: [{ autogenerate: { directory: 'big-data/elasticsearch/phase-4-distributed-architecture' } }],
+            },
+            {
+              label: 'Phase 5 – Production Engineering',
+              items: [{ autogenerate: { directory: 'big-data/elasticsearch/phase-5-production-engineering' } }],
+            },
+            {
+              label: 'Phase 6 – Modern Search',
+              items: [{ autogenerate: { directory: 'big-data/elasticsearch/phase-6-modern-search' } }],
+            },
+          ],
+        },
       ],
     }),
   ],
