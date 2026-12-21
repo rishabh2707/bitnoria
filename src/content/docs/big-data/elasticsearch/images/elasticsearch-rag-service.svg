@@ -1,0 +1,180 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1400" height="850"
+     viewBox="0 0 1400 850"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">RAG Service Sequence Diagram</title>
+  <desc id="desc">Sequence diagram showing a user question flowing through a RAG service, Elasticsearch hybrid search, an LLM, and a grounded answer with citations.</desc>
+
+  <defs>
+    <linearGradient id="headerGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2563EB"/>
+    </marker>
+
+    <marker id="arrowGray" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .title {
+        font: 700 27px Arial, sans-serif;
+        fill: #172554;
+      }
+      .subtitle {
+        font: 14px Arial, sans-serif;
+        fill: #64748B;
+      }
+      .participant {
+        fill: url(#headerGradient);
+        stroke: #1D4ED8;
+        stroke-width: 1.5;
+      }
+      .participant-text {
+        font: 600 17px Arial, sans-serif;
+        fill: #FFFFFF;
+        text-anchor: middle;
+      }
+      .lifeline {
+        stroke: #94A3B8;
+        stroke-width: 1.6;
+        stroke-dasharray: 7 6;
+      }
+      .request {
+        stroke: #2563EB;
+        stroke-width: 2;
+        fill: none;
+        marker-end: url(#arrowBlue);
+      }
+      .response {
+        stroke: #64748B;
+        stroke-width: 2;
+        stroke-dasharray: 7 5;
+        fill: none;
+        marker-end: url(#arrowGray);
+      }
+      .self {
+        stroke: #7C3AED;
+        stroke-width: 2;
+        fill: none;
+        marker-end: url(#arrowBlue);
+      }
+      .message {
+        font: 14px Arial, sans-serif;
+        fill: #334155;
+        text-anchor: middle;
+      }
+      .step {
+        fill: #EFF6FF;
+        stroke: #BFDBFE;
+        stroke-width: 1;
+        rx: 6;
+      }
+      .step-text {
+        font: 12px Arial, sans-serif;
+        fill: #1E40AF;
+        text-anchor: middle;
+      }
+      .footer {
+        font: 13px Arial, sans-serif;
+        fill: #64748B;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="850" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="700" y="48" class="title" text-anchor="middle">
+    RAG Service – Answer Generation with Citations
+  </text>
+  <text x="700" y="75" class="subtitle" text-anchor="middle">
+    Sequence of interactions between User, RAG Service, Elasticsearch and LLM
+  </text>
+
+  <!-- Participants -->
+  <rect x="85" y="115" width="170" height="65" rx="10" class="participant"/>
+  <text x="170" y="154" class="participant-text">User</text>
+
+  <rect x="355" y="115" width="190" height="65" rx="10" class="participant"/>
+  <text x="450" y="154" class="participant-text">RAG Service</text>
+
+  <rect x="665" y="115" width="190" height="65" rx="10" class="participant"/>
+  <text x="760" y="154" class="participant-text">Elasticsearch</text>
+
+  <rect x="1055" y="115" width="190" height="65" rx="10" class="participant"/>
+  <text x="1150" y="154" class="participant-text">LLM</text>
+
+  <!-- Lifelines -->
+  <line x1="170" y1="180" x2="170" y2="765" class="lifeline"/>
+  <line x1="450" y1="180" x2="450" y2="765" class="lifeline"/>
+  <line x1="760" y1="180" x2="760" y2="765" class="lifeline"/>
+  <line x1="1150" y1="180" x2="1150" y2="765" class="lifeline"/>
+
+  <!-- 1. User question -->
+  <rect x="80" y="205" width="180" height="28" class="step"/>
+  <text x="170" y="224" class="step-text">1. User query</text>
+
+  <path d="M170 260 L450 260" class="request"/>
+  <text x="310" y="247" class="message">Question</text>
+
+  <!-- 2. Hybrid search -->
+  <rect x="360" y="290" width="180" height="28" class="step"/>
+  <text x="450" y="309" class="step-text">2. Retrieval</text>
+
+  <path d="M450 350 L760 350" class="request"/>
+  <text x="605" y="337" class="message">
+    Hybrid search with user's API key
+  </text>
+
+  <!-- 3. Search results -->
+  <path d="M760 415 L450 415" class="response"/>
+  <text x="605" y="402" class="message">
+    Top chunks + metadata
+  </text>
+
+  <!-- 4. Prompt construction -->
+  <rect x="350" y="450" width="200" height="28" class="step"/>
+  <text x="450" y="469" class="step-text">4. Prompt construction</text>
+
+  <path d="M450 505 L505 505 L505 540 L450 540" class="self"/>
+  <text x="575" y="498" class="message">
+    Build prompt with
+  </text>
+  <text x="575" y="516" class="message">
+    numbered sources
+  </text>
+
+  <!-- 5. LLM prompt -->
+  <path d="M450 580 L1150 580" class="request"/>
+  <text x="800" y="567" class="message">
+    Prompt with context and numbered sources
+  </text>
+
+  <!-- 6. LLM response -->
+  <path d="M1150 655 L450 655" class="response"/>
+  <text x="800" y="642" class="message">
+    Grounded answer with [n] citations
+  </text>
+
+  <!-- 7. Final response -->
+  <path d="M450 725 L170 725" class="response"/>
+  <text x="310" y="712" class="message">
+    Answer + source links
+  </text>
+
+  <!-- Footer -->
+  <text x="700" y="810" class="footer" text-anchor="middle">
+    Retrieval → Context Assembly → LLM Generation → Cited Response
+  </text>
+
+</svg>

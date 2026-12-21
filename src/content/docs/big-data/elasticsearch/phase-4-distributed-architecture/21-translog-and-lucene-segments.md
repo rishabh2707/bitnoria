@@ -14,19 +14,7 @@ Each shard is one Lucene index. A Lucene index is made of:
 
 A search runs on every searchable segment of the shard and combines their results.
 
-```mermaid
-flowchart TB
-  subgraph Shard["products shard 0 (Lucene index)"]
-    CP["Commit point (segments_N)"]
-    S1["Segment _a (committed)"]
-    S2["Segment _b (committed)"]
-    S3["Segment _c (refreshed, not committed)"]
-    CP --> S1
-    CP --> S2
-  end
-  TL["Translog generation(s)"]
-  Shard --- TL
-```
+![Lucene commit point, committed segments](../images/elasticsearch-lucene-segment.svg)
 
 ## What is inside a segment
 
@@ -100,18 +88,7 @@ With `async` durability, a crash can lose operations that were **already acknowl
 
 ## Crash recovery on a single shard
 
-```mermaid
-sequenceDiagram
-  participant N as Node restarts
-  participant L as Lucene store
-  participant T as Translog
-  N->>L: Open last commit point (segments_N)
-  L-->>N: Segments durable at last flush
-  N->>T: Read operations after the commit
-  T-->>N: Ops with seq_no > commit's max seq_no
-  N->>N: Replay ops into Lucene
-  N->>N: Shard ready (existing_store recovery complete)
-```
+![Elasticsearch Translog Recovery After Node Restart](../images/elasticsearch-translog-recovery-after-node-restart.svg)
 
 When a shard starts from its own data directory (an **existing store** recovery), it opens the last Lucene commit and replays newer operations from the translog. A huge translog means a slow restart, and that is why flushes are triggered by translog size.
 

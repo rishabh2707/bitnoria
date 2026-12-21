@@ -1,0 +1,254 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="650"
+     viewBox="0 0 1200 650"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Cluster and Node Distribution</title>
+  <desc id="desc">An Elasticsearch production cluster named shop-prod containing three nodes, each hosting two shards of the products index.</desc>
+
+  <defs>
+    <linearGradient id="clusterGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+
+    <linearGradient id="nodeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6"
+                    flood-color="#64748B" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="650" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="600" y="48" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="29"
+        font-weight="700" fill="#0F172A">
+    Elasticsearch Cluster Architecture
+  </text>
+
+  <text x="600" y="78" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        fill="#64748B">
+    Distribution of products index shards across three nodes
+  </text>
+
+  <!-- Cluster boundary -->
+  <rect x="75" y="110" width="1050" height="475" rx="22"
+        fill="url(#clusterGrad)"
+        stroke="#3B82F6" stroke-width="2.5"
+        stroke-dasharray="9 5"/>
+
+  <!-- Cluster header -->
+  <rect x="405" y="92" width="390" height="65" rx="14"
+        fill="#1D4ED8" filter="url(#shadow)"/>
+
+  <text x="600" y="119" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="600" fill="#BFDBFE">
+    ELASTICSEARCH CLUSTER
+  </text>
+
+  <text x="600" y="143" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="21"
+        font-weight="700" fill="#FFFFFF">
+    shop-prod
+  </text>
+
+  <!-- Node 1 -->
+  <rect x="115" y="195" width="290" height="325" rx="17"
+        fill="url(#nodeGrad)" stroke="#60A5FA"
+        stroke-width="2" filter="url(#shadow)"/>
+
+  <rect x="115" y="195" width="290" height="65" rx="17"
+        fill="#DBEAFE"/>
+
+  <path d="M115 240 V260 H405 V240" fill="#DBEAFE"/>
+
+  <text x="260" y="235" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="22"
+        font-weight="700" fill="#1E40AF">
+    Node 1
+  </text>
+
+  <!-- Node 1 shards -->
+  <rect x="155" y="290" width="210" height="75" rx="12"
+        fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+
+  <circle cx="185" cy="327" r="17" fill="#2563EB"/>
+
+  <text x="185" y="333" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="700" fill="#FFFFFF">P0</text>
+
+  <text x="272" y="322" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#1E40AF">
+    products
+  </text>
+
+  <text x="272" y="345" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">
+    Primary shard
+  </text>
+
+  <rect x="155" y="395" width="210" height="75" rx="12"
+        fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+
+  <circle cx="185" cy="432" r="17" fill="#7C3AED"/>
+
+  <text x="185" y="438" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="700" fill="#FFFFFF">R1</text>
+
+  <text x="272" y="427" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#6D28D9">
+    products
+  </text>
+
+  <text x="272" y="450" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">
+    Replica shard
+  </text>
+
+  <!-- Node 2 -->
+  <rect x="455" y="195" width="290" height="325" rx="17"
+        fill="url(#nodeGrad)" stroke="#60A5FA"
+        stroke-width="2" filter="url(#shadow)"/>
+
+  <rect x="455" y="195" width="290" height="65" rx="17"
+        fill="#DBEAFE"/>
+
+  <path d="M455 240 V260 H745 V240" fill="#DBEAFE"/>
+
+  <text x="600" y="235" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="22"
+        font-weight="700" fill="#1E40AF">
+    Node 2
+  </text>
+
+  <!-- Node 2 shards -->
+  <rect x="495" y="290" width="210" height="75" rx="12"
+        fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+
+  <circle cx="525" cy="327" r="17" fill="#2563EB"/>
+
+  <text x="525" y="333" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="700" fill="#FFFFFF">P1</text>
+
+  <text x="612" y="322" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#1E40AF">
+    products
+  </text>
+
+  <text x="612" y="345" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">
+    Primary shard
+  </text>
+
+  <rect x="495" y="395" width="210" height="75" rx="12"
+        fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+
+  <circle cx="525" cy="432" r="17" fill="#7C3AED"/>
+
+  <text x="525" y="438" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="700" fill="#FFFFFF">R2</text>
+
+  <text x="612" y="427" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#6D28D9">
+    products
+  </text>
+
+  <text x="612" y="450" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">
+    Replica shard
+  </text>
+
+  <!-- Node 3 -->
+  <rect x="795" y="195" width="290" height="325" rx="17"
+        fill="url(#nodeGrad)" stroke="#60A5FA"
+        stroke-width="2" filter="url(#shadow)"/>
+
+  <rect x="795" y="195" width="290" height="65" rx="17"
+        fill="#DBEAFE"/>
+
+  <path d="M795 240 V260 H1085 V240" fill="#DBEAFE"/>
+
+  <text x="940" y="235" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="22"
+        font-weight="700" fill="#1E40AF">
+    Node 3
+  </text>
+
+  <!-- Node 3 shards -->
+  <rect x="835" y="290" width="210" height="75" rx="12"
+        fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+
+  <circle cx="865" cy="327" r="17" fill="#2563EB"/>
+
+  <text x="865" y="333" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="700" fill="#FFFFFF">P2</text>
+
+  <text x="952" y="322" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#1E40AF">
+    products
+  </text>
+
+  <text x="952" y="345" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">
+    Primary shard
+  </text>
+
+  <rect x="835" y="395" width="210" height="75" rx="12"
+        fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+
+  <circle cx="865" cy="432" r="17" fill="#7C3AED"/>
+
+  <text x="865" y="438" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="700" fill="#FFFFFF">R0</text>
+
+  <text x="952" y="427" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#6D28D9">
+    products
+  </text>
+
+  <text x="952" y="450" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">
+    Replica shard
+  </text>
+
+  <!-- Legend -->
+  <circle cx="440" cy="555" r="9" fill="#2563EB"/>
+  <text x="458" y="561"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#334155">Primary shard</text>
+
+  <circle cx="640" cy="555" r="9" fill="#7C3AED"/>
+  <text x="658" y="561"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#334155">Replica shard</text>
+
+</svg>

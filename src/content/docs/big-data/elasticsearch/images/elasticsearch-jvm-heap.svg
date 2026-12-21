@@ -1,0 +1,197 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1300" height="720"
+     viewBox="0 0 1300 720"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Memory Architecture</title>
+  <desc id="desc">Data node RAM contains JVM heap and OS page cache. Disk stores raw float vectors, quantized copies and other index segments. Memory-mapped reads connect page cache and disk.</desc>
+
+  <defs>
+    <linearGradient id="blueGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <linearGradient id="purpleGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+
+    <linearGradient id="greenGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <marker id="arrowReverse" markerWidth="10" markerHeight="10"
+            refX="1" refY="5" orient="auto">
+      <path d="M10 0 L0 5 L10 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading {
+        font: 700 27px Arial, sans-serif;
+        fill: #172554;
+      }
+      .subtitle {
+        font: 14px Arial, sans-serif;
+        fill: #64748B;
+      }
+      .section {
+        font: 700 18px Arial, sans-serif;
+        fill: #1E3A8A;
+      }
+      .box-title {
+        font: 700 19px Arial, sans-serif;
+        fill: #FFFFFF;
+      }
+      .box-text {
+        font: 14px Arial, sans-serif;
+        fill: #FFFFFF;
+      }
+      .disk-title {
+        font: 700 20px Arial, sans-serif;
+        fill: #FFFFFF;
+      }
+      .disk-text {
+        font: 15px Arial, sans-serif;
+        fill: #FFFFFF;
+      }
+      .annotation {
+        font: 600 14px Arial, sans-serif;
+        fill: #475569;
+      }
+      .footer {
+        font: 13px Arial, sans-serif;
+        fill: #64748B;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1300" height="720" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="650" y="52" text-anchor="middle" class="heading">
+    Elasticsearch – Memory and Disk Architecture
+  </text>
+  <text x="650" y="80" text-anchor="middle" class="subtitle">
+    How JVM heap, OS page cache and disk work together on a data node
+  </text>
+
+  <!-- RAM container -->
+  <rect x="65" y="130" width="730" height="460"
+        rx="18" fill="#F8FAFC"
+        stroke="#2563EB" stroke-width="2.5"/>
+
+  <rect x="65" y="130" width="730" height="58"
+        rx="16" fill="#DBEAFE"/>
+
+  <text x="430" y="167" text-anchor="middle" class="section">
+    DATA NODE RAM
+  </text>
+
+  <!-- JVM Heap -->
+  <rect x="115" y="225" width="630" height="125"
+        rx="12" fill="url(#blueGradient)"/>
+
+  <text x="430" y="263" text-anchor="middle" class="box-title">
+    JVM Heap
+  </text>
+
+  <text x="430" y="295" text-anchor="middle" class="box-text">
+    Elasticsearch objects, metadata and query execution
+  </text>
+
+  <text x="430" y="322" text-anchor="middle" class="box-text">
+    Recommended: ≤ ~50% of RAM, capped near 31 GB
+  </text>
+
+  <!-- OS Page Cache -->
+  <rect x="115" y="395" width="630" height="145"
+        rx="12" fill="url(#purpleGradient)"/>
+
+  <text x="430" y="435" text-anchor="middle" class="box-title">
+    OS Page Cache
+  </text>
+
+  <text x="430" y="470" text-anchor="middle" class="box-text">
+    Quantized vectors + HNSW graph
+  </text>
+
+  <text x="430" y="498" text-anchor="middle" class="box-text">
+    Other index files accessed through memory mapping
+  </text>
+
+  <!-- Disk -->
+  <rect x="925" y="225" width="305" height="315"
+        rx="16" fill="url(#greenGradient)"/>
+
+  <text x="1077" y="270" text-anchor="middle" class="disk-title">
+    DISK STORAGE
+  </text>
+
+  <line x1="965" y1="290" x2="1190" y2="290"
+        stroke="#A7F3D0" stroke-width="1.5"/>
+
+  <text x="1077" y="335" text-anchor="middle" class="disk-text">
+    Raw float vectors
+  </text>
+
+  <text x="1077" y="380" text-anchor="middle" class="disk-text">
+    Quantized vector copies
+  </text>
+
+  <text x="1077" y="425" text-anchor="middle" class="disk-text">
+    HNSW graph files
+  </text>
+
+  <text x="1077" y="470" text-anchor="middle" class="disk-text">
+    Other Lucene segments
+  </text>
+
+  <!-- Bidirectional memory mapping -->
+  <path d="M795 465 L915 465"
+        stroke="#64748B" stroke-width="2.5"
+        fill="none" marker-end="url(#arrow)"
+        marker-start="url(#arrowReverse)"/>
+
+  <rect x="800" y="395" width="110" height="48"
+        rx="8" fill="#FFFFFF"
+        stroke="#CBD5E1"/>
+
+  <text x="855" y="414" text-anchor="middle"
+        class="annotation">Memory-</text>
+  <text x="855" y="431" text-anchor="middle"
+        class="annotation">mapped reads</text>
+
+  <!-- Memory explanation -->
+  <rect x="925" y="565" width="305" height="55"
+        rx="10" fill="#ECFDF5"
+        stroke="#A7F3D0"/>
+
+  <text x="1077" y="588" text-anchor="middle"
+        font-size="13" font-weight="600" fill="#047857">
+    Frequently accessed pages
+  </text>
+  <text x="1077" y="606" text-anchor="middle"
+        font-size="13" fill="#047857">
+    can remain cached in RAM
+  </text>
+
+  <!-- Footer -->
+  <text x="650" y="665" text-anchor="middle" class="footer">
+    JVM heap and OS page cache serve different purposes in Elasticsearch.
+  </text>
+
+  <text x="650" y="687" text-anchor="middle" class="footer">
+    Memory-mapped index files allow the operating system to manage file caching.
+  </text>
+
+</svg>

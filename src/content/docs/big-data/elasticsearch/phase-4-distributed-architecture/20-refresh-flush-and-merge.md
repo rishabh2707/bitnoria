@@ -17,14 +17,7 @@ When the primary or a replica indexes a document, the document goes into an in-m
 
 A **refresh** turns the buffer into a new Lucene **segment** and opens it for search. The new segment goes to the filesystem cache. It is not fsynced to disk, which keeps a refresh cheap compared with a full commit.
 
-```mermaid
-flowchart LR
-  W["Index request"] --> B["In-memory buffer"]
-  W --> T["Translog (on disk)"]
-  B -- "refresh (~1s)" --> S["New segment in filesystem cache (searchable)"]
-  S -- "flush (Lucene commit)" --> D["Segments fsynced to disk"]
-  D -. "translog trimmed" .-> T
-```
+![Elasticsearch Refresh, Flush and Translog Flow](../images/elasticsearch-refresh-flush-translog-flow.svg)
 
 This is why Elasticsearch is called **near real-time**. By default, a document becomes searchable within about one second of being indexed.
 
@@ -95,13 +88,7 @@ Segments are **immutable**. That has several consequences:
 
 Every search has to visit every segment, so a growing segment count slows searches and uses more file handles and memory. **Merging** fixes this in the background. It selects several similar-sized segments, writes one larger segment that contains only their live documents, and deletes the originals once the new segment is in use.
 
-```mermaid
-flowchart LR
-  A["seg_1 (2 MB)"] --> M["Merge"]
-  B["seg_2 (3 MB, 20% deleted)"] --> M
-  C["seg_3 (2 MB)"] --> M
-  M --> N["seg_4 (≈6.4 MB, 0 deleted)"]
-```
+![Elasticsearch Segment Merge Process](../images/elasticsearch-segment-merge-process.svg)
 
 Elasticsearch uses a **tiered merge policy**. It merges segments of similar size and avoids rewriting very large segments again and again. Merges use CPU and disk I/O, and they are throttled automatically so that they don't starve indexing and search. In most cases the defaults are the right choice.
 

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="460" viewBox="0 0 1400 460" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Refresh, Flush and Translog Flow</title>
+  <desc id="desc">An index request is written to the in-memory buffer and appended to the on-disk translog. A refresh roughly every second turns the buffer into a searchable segment in the filesystem cache, and a flush (Lucene commit) fsyncs segments to disk, after which the translog is trimmed.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#D97706"/>
+    </marker>
+    <style>
+      .heading { font: bold 27px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .node { font: bold 17px Arial, sans-serif; fill: #1E293B; }
+      .sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .storeTitle { font: bold 17px Arial, sans-serif; fill: #9A3412; }
+      .storeSub { font: 14px Arial, sans-serif; fill: #9A3412; }
+      .okTitle { font: bold 17px Arial, sans-serif; fill: #166534; }
+      .okSub { font: 14px Arial, sans-serif; fill: #166534; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; }
+      .edge { font: 14px Arial, sans-serif; fill: #334155; }
+      .edgeBold { font: bold 14px Arial, sans-serif; fill: #334155; }
+      .edgeOrange { font: bold 14px Arial, sans-serif; fill: #B45309; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dotted { stroke: #D97706; stroke-width: 2.5; fill: none; stroke-dasharray: 7 6; marker-end: url(#arrowOrange); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="460" fill="#FFFFFF"/>
+
+  <text x="700" y="48" text-anchor="middle" class="heading">Elasticsearch: Refresh, Flush and Translog</text>
+  <text x="700" y="74" text-anchor="middle" class="subtitle">Refresh makes documents searchable; flush makes them durable and trims the translog</text>
+
+  <!-- Index request -->
+  <rect x="40" y="195" width="200" height="100" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="140" y="252" text-anchor="middle" class="white" font-size="18">Index request</text>
+
+  <!-- Request branches -->
+  <path d="M240 245 H285 V155 H335" class="line"/>
+  <path d="M240 245 H285 V385 H335" class="line"/>
+
+  <!-- In-memory buffer -->
+  <rect x="340" y="110" width="240" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="460" y="150" text-anchor="middle" class="node">In-memory buffer</text>
+  <text x="460" y="176" text-anchor="middle" class="sub">not yet searchable</text>
+
+  <!-- Translog -->
+  <rect x="340" y="340" width="240" height="90" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="460" y="380" text-anchor="middle" class="storeTitle">Translog (on disk)</text>
+  <text x="460" y="406" text-anchor="middle" class="storeSub">operation appended</text>
+
+  <!-- Buffer -> segment (refresh) -->
+  <path d="M580 155 H745" class="line"/>
+  <text x="662" y="141" text-anchor="middle" class="edgeBold">refresh (~1s)</text>
+
+  <!-- Segment in FS cache -->
+  <rect x="750" y="95" width="290" height="120" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text x="895" y="132" text-anchor="middle" class="okTitle">New segment in</text>
+  <text x="895" y="156" text-anchor="middle" class="okTitle">filesystem cache</text>
+  <text x="895" y="190" text-anchor="middle" class="okSub">(searchable)</text>
+
+  <!-- Segment -> disk (flush) -->
+  <path d="M1040 155 H1155" class="line"/>
+  <text x="1097" y="125" text-anchor="middle" class="edgeBold">flush</text>
+  <text x="1097" y="143" text-anchor="middle" class="edge">(Lucene commit)</text>
+
+  <!-- Disk segments -->
+  <rect x="1160" y="110" width="200" height="90" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="1260" y="147" text-anchor="middle" class="storeTitle">Segments fsynced</text>
+  <text x="1260" y="171" text-anchor="middle" class="storeTitle">to disk</text>
+
+  <!-- Dotted: disk -> translog trimmed -->
+  <path d="M1260 200 V385 H580" class="dotted"/>
+  <text x="920" y="373" text-anchor="middle" class="edgeOrange">translog trimmed</text>
+</svg>

@@ -13,18 +13,7 @@ Indexing documents one at a time with `PUT /products/_doc/1` adds overhead to ev
 
 The Bulk API (`POST /_bulk`) sends many index, create, update and delete operations in one request. The coordinating node splits the request by target shard and forwards each group to the right primary, so many documents share one round trip.
 
-```mermaid
-flowchart LR
-  A["Client: batch of N actions"] --> B["Coordinating node"]
-  B -->|"shard 0 items"| P0["Primary shard 0"]
-  B -->|"shard 1 items"| P1["Primary shard 1"]
-  B -->|"shard 2 items"| P2["Primary shard 2"]
-  P0 --> R0["Replica 0"]
-  P1 --> R1["Replica 1"]
-  P2 --> R2["Replica 2"]
-  P0 & P1 & P2 --> B
-  B -->|"per-item results"| A
-```
+![Elasticsearch Bulk API – Distributed Batch Processing](../images/elasticsearch-bulk-api–distributed-batch-processing.svg)
 
 ## The NDJSON format
 

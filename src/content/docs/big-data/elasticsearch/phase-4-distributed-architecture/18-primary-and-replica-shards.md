@@ -29,24 +29,7 @@ The master assigns copies to nodes under a few rules:
 - The master tries to balance shard counts and disk usage across nodes.
 - Allocation filtering, data tiers, awareness attributes and disk watermarks can restrict which nodes are allowed. Lesson 22 covers these.
 
-```mermaid
-flowchart LR
-  subgraph A["Node A"]
-    P0["P0"]
-    R1["R1"]
-  end
-  subgraph B["Node B"]
-    P1["P1"]
-    R2["R2"]
-  end
-  subgraph C["Node C"]
-    P2["P2"]
-    R0["R0"]
-  end
-  P0 -. replicates to .-> R0
-  P1 -. replicates to .-> R1
-  P2 -. replicates to .-> R2
-```
+![Elasticsearch Primary and Replica Shard Distribution Across Nodes](../images/elasticsearch-primary-replica-sharding.svg)
 
 If a copy cannot be placed, it stays **unassigned**. One unassigned replica is enough to turn cluster health **yellow**.
 
@@ -92,18 +75,7 @@ If a replica fails to apply a write, the primary reports it to the master. The m
 
 ## Replica promotion
 
-```mermaid
-sequenceDiagram
-  participant M as Master
-  participant A as Node A (P0)
-  participant C as Node C (R0, in-sync)
-  Note over A: Node A crashes
-  M->>M: Detect node A has left
-  M->>C: Promote R0 to primary (primary term + 1)
-  C->>C: R0 becomes P0
-  M->>M: Allocate a new replica of shard 0 elsewhere
-  Note over M: Health is yellow until the new replica is started
-```
+![Elasticsearch Primary Shard Failover and Replica Promotion](../images/elasticsearch-primary-shard-failover.svg)
 
 Promotion is fast because the replica already holds the data. Cluster health stays **yellow**, not red, because every primary is still assigned. It returns to green once the replacement replica has finished recovering.
 

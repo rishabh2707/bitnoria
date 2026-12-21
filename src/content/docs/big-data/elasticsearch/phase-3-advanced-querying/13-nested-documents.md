@@ -69,17 +69,7 @@ GET /products-flat-reviews/_search
 
 This **matches** document 1, even though Alice gave 5 stars. Each condition matched a different review. This is called **cross-object matching**.
 
-```mermaid
-flowchart LR
-  subgraph "Object type (flattened)"
-    A["reviews.author: alice, bob"]
-    R["reviews.rating: 5, 1"]
-  end
-  Q["author = alice AND rating = 1"] --> A
-  Q --> R
-  A --> M["Match (wrong)"]
-  R --> M
-```
+![Elasticsearch object field cross matching](../images/elasticsearch-objectfield-cross-matching.svg)
 
 ## The `nested` field type
 
@@ -156,10 +146,7 @@ This returns **no hits**, which is the correct answer.
 
 Each nested object becomes a separate Lucene document, stored in the same block as its parent. The parent is written last in the block. This contiguous "block join" layout is what lets Elasticsearch move from a matching review to its product cheaply.
 
-```mermaid
-flowchart LR
-  N1["Hidden doc: alice, 5, Great sound"] --> N2["Hidden doc: bob, 1, Battery died"] --> P["Root doc: HP-100 Sonora Wireless Headphones"]
-```
+![Elasticsearch nested document](../images/elasticsearch-nested-document.svg)
 
 Consequences of this layout:
 

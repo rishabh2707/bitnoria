@@ -1,0 +1,116 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="520"
+     viewBox="0 0 1200 520"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Database and Elasticsearch Architecture</title>
+  <desc id="desc">Users write data to the primary database and search through Elasticsearch. CDC or a synchronization job copies data from the database to Elasticsearch.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading {
+        font: bold 28px Arial, sans-serif;
+        fill: #0F172A;
+      }
+      .node {
+        font: bold 20px Arial, sans-serif;
+        fill: #1E293B;
+      }
+      .sub {
+        font: 15px Arial, sans-serif;
+        fill: #475569;
+      }
+      .white { fill: #FFFFFF; }
+      .line {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="520" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="600" y="55" text-anchor="middle" class="heading">
+    Database and Elasticsearch Architecture
+  </text>
+
+  <!-- User -->
+  <rect x="80" y="205" width="200" height="100"
+        rx="14" fill="#EFF6FF"
+        stroke="#93C5FD" stroke-width="2"/>
+
+  <text x="180" y="247" text-anchor="middle" class="node">
+    User
+  </text>
+  <text x="180" y="275" text-anchor="middle" class="sub">
+    Application client
+  </text>
+
+  <!-- Primary Database -->
+  <rect x="480" y="115" width="280" height="120"
+        rx="16" fill="url(#blue)"
+        stroke="#1D4ED8" stroke-width="2"/>
+
+  <text x="620" y="162" text-anchor="middle"
+        class="white" font-family="Arial"
+        font-size="21" font-weight="bold">
+    Primary Database
+  </text>
+  <text x="620" y="193" text-anchor="middle"
+        class="white" font-family="Arial" font-size="16">
+    Source of truth
+  </text>
+
+  <!-- Elasticsearch -->
+  <rect x="850" y="315" width="280" height="120"
+        rx="16" fill="url(#blue)"
+        stroke="#1D4ED8" stroke-width="2"/>
+
+  <text x="990" y="362" text-anchor="middle"
+        class="white" font-family="Arial"
+        font-size="21" font-weight="bold">
+    Elasticsearch
+  </text>
+  <text x="990" y="393" text-anchor="middle"
+        class="white" font-family="Arial" font-size="16">
+    Search index
+  </text>
+
+  <!-- User writes to Database -->
+  <path d="M280 225 H365 V175 H475" class="line"/>
+
+  <text x="365" y="155" text-anchor="middle" class="sub">
+    Writes
+  </text>
+
+  <!-- Database sync to Elasticsearch -->
+  <path d="M760 175 H990 V305" class="line"/>
+
+  <text x="875" y="155" text-anchor="middle" class="sub">
+    CDC / sync job
+  </text>
+
+  <!-- User searches Elasticsearch -->
+  <path d="M280 285 H390 V375 H840" class="line"/>
+
+  <text x="555" y="355" text-anchor="middle" class="sub">
+    Search
+  </text>
+
+</svg>

@@ -19,13 +19,7 @@ There are three families:
 
 Bucket aggregations can contain other aggregations, so you can build a tree: buckets inside buckets, with metrics at the leaves.
 
-```mermaid
-flowchart LR
-  Q["Query: in_stock = true"] --> B1["terms: category"]
-  B1 --> B2["terms: brand"]
-  B1 --> M1["avg: price"]
-  B2 --> M2["max: rating"]
-```
+![Elasticsearch Aggragation](../images/elasticsearch-aggregation.svg)
 
 Aggregations work on fields that have **doc values**: `keyword`, numeric, `date`, `boolean`, and similar types. A `text` field cannot be aggregated by default, which is one reason the `products` mapping keeps `name.raw` as a `keyword` sub-field.
 
@@ -270,13 +264,7 @@ GET /products/_search
 
 A `terms` aggregation is computed on every shard first. Each shard returns its local top `shard_size` terms, and the coordinating node merges them. A term that is popular overall but just outside one shard's local top list can be undercounted or missing.
 
-```mermaid
-flowchart TB
-  C["Coordinating node: merge and keep top size"] 
-  S1["Shard 1: local top shard_size"] --> C
-  S2["Shard 2: local top shard_size"] --> C
-  S3["Shard 3: local top shard_size"] --> C
-```
+![Elasticsearch Distributed Aggregation](../images/elasticsearch-distributed-aggregation.svg)
 
 - `shard_size` defaults to a value larger than `size` (`size * 1.5 + 10`). Raising it improves accuracy at the cost of memory and network.
 - The response's `doc_count_error_upper_bound` reports the worst-case error. Set `show_term_doc_count_error: true` to get it per bucket.

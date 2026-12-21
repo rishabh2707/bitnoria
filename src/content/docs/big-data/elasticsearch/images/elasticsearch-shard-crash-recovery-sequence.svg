@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Shard Crash Recovery Sequence</title>
+  <desc id="desc">A sequence diagram showing a restarted node opening the last Lucene commit point, reading the translog operations with a sequence number above the commit's maximum, replaying them into Lucene, and marking the shard ready when the existing store recovery completes.</desc>
+
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#16A34A"/>
+    </marker>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill: #0F172A; text-anchor: middle; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; text-anchor: middle; }
+      .actorText { font: bold 17px Arial, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .actorTextOrange { font: bold 17px Arial, sans-serif; fill: #9A3412; text-anchor: middle; }
+      .life { stroke: #94A3B8; stroke-width: 1.5; stroke-dasharray: 6 6; }
+      .request { stroke: #2563EB; stroke-width: 2.5; fill: none; marker-end: url(#arrowBlue); }
+      .ok { stroke: #16A34A; stroke-width: 2.5; fill: none; marker-end: url(#arrowGreen); }
+      .label { font: 14px Arial, sans-serif; fill: #334155; text-anchor: middle; }
+      .labelLeft { font: 14px Arial, sans-serif; fill: #334155; }
+      .mono { font: 14px monospace; fill: #334155; }
+      .noteText { font: 13px Arial, sans-serif; fill: #9A3412; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="550" fill="#FFFFFF"/>
+
+  <text class="heading" x="600" y="40">Crash Recovery on a Single Shard</text>
+  <text class="subtitle" x="600" y="64">Existing-store recovery: open the last commit, then replay newer translog operations</text>
+
+  <!-- Actors -->
+  <rect x="100" y="90" width="220" height="52" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="actorText" x="210" y="122">Node restarts</text>
+  <rect x="490" y="90" width="220" height="52" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text class="actorTextOrange" x="600" y="122">Lucene store</text>
+  <rect x="880" y="90" width="220" height="52" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text class="actorTextOrange" x="990" y="122">Translog</text>
+
+  <!-- Lifelines -->
+  <path class="life" d="M210 142 V535"/>
+  <path class="life" d="M600 142 V535"/>
+  <path class="life" d="M990 142 V535"/>
+
+  <!-- N -> L -->
+  <path class="request" d="M210 195 H595"/>
+  <text class="label" x="405" y="185">Open last commit point (<tspan class="mono">segments_N</tspan>)</text>
+
+  <!-- L to N reply -->
+  <path class="ok" d="M600 245 H215"/>
+  <text class="label" x="408" y="235">Segments durable at last flush</text>
+
+  <!-- N -> T -->
+  <path class="request" d="M210 305 H985"/>
+  <text class="label" x="795" y="295">Read operations after the commit</text>
+
+  <!-- T to N reply -->
+  <path class="ok" d="M990 355 H215"/>
+  <text class="label" x="795" y="345">Ops with <tspan class="mono">seq_no</tspan> &gt; commit's max <tspan class="mono">seq_no</tspan></text>
+
+  <!-- N -> N replay -->
+  <path class="request" d="M210 410 H250 V440 H215"/>
+  <text class="labelLeft" x="262" y="430">Replay ops into Lucene</text>
+
+  <!-- N -> N ready -->
+  <path class="request" d="M210 480 H250 V510 H215"/>
+  <text class="labelLeft" x="262" y="500">Shard ready (<tspan class="mono">existing_store</tspan> recovery complete)</text>
+
+</svg>

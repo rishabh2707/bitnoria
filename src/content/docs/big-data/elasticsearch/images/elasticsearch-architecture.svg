@@ -1,0 +1,124 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="720"
+     viewBox="0 0 1200 720"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Architecture</title>
+  <desc id="desc">Application connects to Elasticsearch, which manages indices and Lucene shards.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 20px Arial; fill: #1E293B; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .white { fill: white; }
+      .line {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+
+  <text x="600" y="55" text-anchor="middle" class="heading">
+    Elasticsearch Architecture
+  </text>
+
+  <!-- Application -->
+  <rect x="65" y="230" width="220" height="100"
+        rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+
+  <text x="175" y="273" text-anchor="middle" class="node">
+    Application / Kibana
+  </text>
+  <text x="175" y="300" text-anchor="middle" class="sub">
+    Client application
+  </text>
+
+  <!-- HTTP Connection -->
+  <path d="M285 280 H420" class="line"/>
+  <text x="352" y="258" text-anchor="middle" class="sub">
+    HTTP + JSON
+  </text>
+
+  <!-- Elasticsearch Cluster -->
+  <rect x="425" y="210" width="300" height="140"
+        rx="16" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+
+  <text x="575" y="270" text-anchor="middle"
+        class="white" font-family="Arial" font-size="23" font-weight="bold">
+    Elasticsearch
+  </text>
+  <text x="575" y="305" text-anchor="middle"
+        class="white" font-family="Arial" font-size="18">
+    Cluster
+  </text>
+
+  <!-- Cluster to Indices -->
+  <path d="M575 350 V390 H355 V435" class="line"/>
+  <path d="M575 350 V390 H845 V435" class="line"/>
+
+  <!-- Products Index -->
+  <rect x="230" y="435" width="250" height="85"
+        rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+
+  <text x="355" y="472" text-anchor="middle" class="node">
+    Index: products
+  </text>
+  <text x="355" y="498" text-anchor="middle" class="sub">
+    Product documents
+  </text>
+
+  <!-- App Logs Index -->
+  <rect x="720" y="435" width="250" height="85"
+        rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+
+  <text x="845" y="472" text-anchor="middle" class="node">
+    Index: app-logs
+  </text>
+  <text x="845" y="498" text-anchor="middle" class="sub">
+    Application log documents
+  </text>
+
+  <!-- Products Index to Shards -->
+  <path d="M355 520 V565 H240 V600" class="line"/>
+  <path d="M355 565 H470 V600" class="line"/>
+
+  <!-- Shard 0 -->
+  <rect x="125" y="605" width="230" height="85"
+        rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+
+  <text x="240" y="642" text-anchor="middle" class="node">
+    Shard 0
+  </text>
+  <text x="240" y="668" text-anchor="middle" class="sub">
+    Lucene index
+  </text>
+
+  <!-- Shard 1 -->
+  <rect x="355" y="605" width="230" height="85"
+        rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+
+  <text x="470" y="642" text-anchor="middle" class="node">
+    Shard 1
+  </text>
+  <text x="470" y="668" text-anchor="middle" class="sub">
+    Lucene index
+  </text>
+
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Shard Rebalancing When a New Node Joins</title>
+  <desc id="desc">Before a new node D joins, nodes A, B and C hold four shards each and D holds none. After rebalancing, shards are relocated by peer recovery so that all four nodes hold three shards each.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 27px Arial, sans-serif; fill: #0F172A; text-anchor: middle; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; text-anchor: middle; }
+      .group { font: bold 15px Arial, sans-serif; fill: #475569; }
+      .node { font: bold 18px Arial, sans-serif; fill: #1E293B; text-anchor: middle; }
+      .sub { font: 14px Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .newNode { font: bold 18px Arial, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .newSub { font: 14px Arial, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .okNode { font: bold 18px Arial, sans-serif; fill: #166534; text-anchor: middle; }
+      .okSub { font: 14px Arial, sans-serif; fill: #166534; text-anchor: middle; }
+      .label { font: 14px Arial, sans-serif; fill: #334155; text-anchor: middle; }
+      .labelMono { font: 13px Arial, sans-serif; fill: #64748B; text-anchor: middle; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="470" fill="#FFFFFF"/>
+
+  <text class="heading" x="600" y="46">Elasticsearch: Shard Rebalancing When a New Node Joins</text>
+  <text class="subtitle" x="600" y="72">The master relocates shards to the empty node until every node holds an even share (12 shards across 4 nodes)</text>
+
+  <!-- Before group -->
+  <rect x="40" y="100" width="450" height="330" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text class="group" x="65" y="130">Before: new node D joins</text>
+
+  <rect x="70" y="150" width="180" height="120" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text class="node" x="160" y="200">A</text>
+  <text class="sub" x="160" y="228">4 shards</text>
+
+  <rect x="280" y="150" width="180" height="120" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text class="node" x="370" y="200">B</text>
+  <text class="sub" x="370" y="228">4 shards</text>
+
+  <rect x="70" y="290" width="180" height="120" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text class="node" x="160" y="340">C</text>
+  <text class="sub" x="160" y="368">4 shards</text>
+
+  <rect x="280" y="290" width="180" height="120" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="newNode" x="370" y="340">D (new)</text>
+  <text class="newSub" x="370" y="368">0 shards</text>
+
+  <!-- Relocate arrow -->
+  <path class="line" d="M490 265 H710"/>
+  <text class="label" x="600" y="224">relocate</text>
+  <text class="label" x="600" y="246">(peer recovery)</text>
+
+  <!-- After group -->
+  <rect x="710" y="100" width="450" height="330" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text class="group" x="735" y="130">After rebalancing</text>
+
+  <rect x="740" y="150" width="180" height="120" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text class="okNode" x="830" y="200">A</text>
+  <text class="okSub" x="830" y="228">3 shards</text>
+
+  <rect x="950" y="150" width="180" height="120" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text class="okNode" x="1040" y="200">B</text>
+  <text class="okSub" x="1040" y="228">3 shards</text>
+
+  <rect x="740" y="290" width="180" height="120" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text class="okNode" x="830" y="340">C</text>
+  <text class="okSub" x="830" y="368">3 shards</text>
+
+  <rect x="950" y="290" width="180" height="120" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+  <text class="okNode" x="1040" y="340">D</text>
+  <text class="okSub" x="1040" y="368">3 shards</text>
+</svg>

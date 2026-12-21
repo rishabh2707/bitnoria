@@ -12,15 +12,7 @@ Give too little heap and you get `OutOfMemoryError`s and circuit-breaker trips. 
 
 ## Where a node's memory goes
 
-```mermaid
-flowchart LR
-  RAM["Node RAM, e.g. 64 GB"] --> HEAP["JVM heap: at most 50%, below compressed-oops limit"]
-  RAM --> FS["Filesystem cache: Lucene segments (the rest)"]
-  RAM --> OFF["Other off-heap: direct buffers, threads, OS"]
-  HEAP --> H1["Query and aggregation memory"]
-  HEAP --> H2["Caches: query, request, fielddata"]
-  HEAP --> H3["Indexing buffers, cluster state"]
-```
+![Elasticsearch Memory Architecture](../images/elasticsearch-node-memory-architecture.svg)
 
 Lucene segments are immutable files. Lucene reads them through memory-mapped I/O, so **frequently accessed index data is served from the OS page cache, not from the heap**. That is why the filesystem cache matters so much for search speed.
 

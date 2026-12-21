@@ -25,15 +25,7 @@ The real strength of Elasticsearch is that it is a **single engine for lexical, 
 
 Vector search performance depends on the **OS page cache**, not the JVM heap. Lucene memory-maps vector files, and HNSW traversal performs random reads. If those files are not cached in RAM, every hop becomes a disk read and latency spikes.
 
-```mermaid
-flowchart TB
-  subgraph Node["Data node RAM"]
-    H["JVM heap (≤ ~50% of RAM, capped near 31 GB)"]
-    PC["OS page cache: quantized vectors + HNSW graph + other index files"]
-  end
-  D[("Disk: raw float vectors + quantized copies + other segments")]
-  PC <-->|"memory-mapped reads"| D
-```
+![Elasticsearch JVM Heap](../images/elasticsearch-jvm-heap.svg)
 
 This is one more reason to keep heap well below total RAM. The rest is needed for the page cache.
 

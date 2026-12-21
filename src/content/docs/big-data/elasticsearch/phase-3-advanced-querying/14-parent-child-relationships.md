@@ -9,12 +9,7 @@ Nested documents keep children inside the parent, so changing one child rewrites
 
 A product page has customer questions, and each question has several answers. Answers arrive continuously and are edited often, while questions rarely change. Re-indexing a question every time someone answers it would be wasteful, which makes this a good case for a join field.
 
-```mermaid
-flowchart TB
-  Q1["question: Does it support Bluetooth 5.3?"] --> A1["answer: Yes, 5.3 with multipoint"]
-  Q1 --> A2["answer: Works with my laptop and phone"]
-  Q2["question: Is the case included?"] --> A3["answer: Yes, a hard-shell case"]
-```
+![Elasticsearch Parent Child Relationship](../images/elasticsearch-parent-child-relationship.svg)
 
 ## Mapping the join field
 
@@ -92,13 +87,7 @@ PUT /product-qa/_doc/a2?routing=HP-100
 
 In this example every document is routed by `sku`, so a whole product's Q&A thread sits on one shard. Routing by the parent ID works just as well. What matters is using the same routing value for a parent and its children, and passing it again on `GET`, update and delete calls for those documents.
 
-```mermaid
-flowchart LR
-  R["routing = HP-100"] --> H["hash(routing) mod shards"] --> S["Shard 2"]
-  S --> P["q1 question"]
-  S --> C1["a1 answer"]
-  S --> C2["a2 answer"]
-```
+![Elasticsearch Custom Routing](../images/elastic-search-custom-routing.svg)
 
 ## Query: parents that have matching children (`has_child`)
 

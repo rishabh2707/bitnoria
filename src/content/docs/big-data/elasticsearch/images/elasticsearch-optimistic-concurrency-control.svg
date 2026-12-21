@@ -1,0 +1,186 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1400" height="850"
+     viewBox="0 0 1400 850"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Optimistic Concurrency Control</title>
+  <desc id="desc">
+    Sequence diagram showing two clients reading the same document version.
+    Client A successfully updates it, while Client B receives a version conflict.
+  </desc>
+
+  <defs>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#16A34A"/>
+    </marker>
+    <marker id="redArrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .participant {
+        fill: #EFF6FF;
+        stroke: #2563EB;
+        stroke-width: 2;
+      }
+      .participant-text {
+        font: bold 19px Arial, sans-serif;
+        fill: #1E3A8A;
+        text-anchor: middle;
+      }
+      .lifeline {
+        stroke: #94A3B8;
+        stroke-width: 2;
+        stroke-dasharray: 7 7;
+      }
+      .request {
+        stroke: #2563EB;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#blueArrow);
+      }
+      .response {
+        stroke: #64748B;
+        stroke-width: 2;
+        stroke-dasharray: 7 5;
+        fill: none;
+      }
+      .success {
+        stroke: #16A34A;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#greenArrow);
+      }
+      .failure {
+        stroke: #DC2626;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#redArrow);
+      }
+      .message {
+        font: 16px Arial, sans-serif;
+        fill: #334155;
+        text-anchor: middle;
+      }
+      .success-text {
+        font: bold 16px Arial, sans-serif;
+        fill: #15803D;
+        text-anchor: middle;
+      }
+      .failure-text {
+        font: bold 16px Arial, sans-serif;
+        fill: #B91C1C;
+        text-anchor: middle;
+      }
+      .section {
+        font: bold 17px Arial, sans-serif;
+        fill: #475569;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="850" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="700" y="45"
+        font-family="Arial"
+        font-size="27"
+        font-weight="bold"
+        fill="#0F172A"
+        text-anchor="middle">
+    Elasticsearch Optimistic Concurrency Control
+  </text>
+
+  <text x="700" y="76"
+        font-family="Arial"
+        font-size="16"
+        fill="#64748B"
+        text-anchor="middle">
+    Preventing lost updates using _seq_no and _primary_term
+  </text>
+
+  <!-- Participants -->
+  <rect class="participant" x="90" y="110" width="190" height="65" rx="9"/>
+  <rect class="participant" x="490" y="110" width="190" height="65" rx="9"/>
+  <rect class="participant" x="1010" y="110" width="270" height="65" rx="9"/>
+
+  <text class="participant-text" x="185" y="150">Client A</text>
+  <text class="participant-text" x="585" y="150">Client B</text>
+  <text class="participant-text" x="1145" y="150">Elasticsearch</text>
+
+  <!-- Lifelines -->
+  <line class="lifeline" x1="185" y1="175" x2="185" y2="790"/>
+  <line class="lifeline" x1="585" y1="175" x2="585" y2="790"/>
+  <line class="lifeline" x1="1145" y1="175" x2="1145" y2="790"/>
+
+  <!-- Step 1 -->
+  <text class="section" x="55" y="220">1. Read document</text>
+
+  <line class="request" x1="185" y1="250" x2="1135" y2="250"/>
+  <text class="message" x="660" y="238">GET /products/_doc/1</text>
+
+  <line class="response" x1="1135" y1="295" x2="195" y2="295"/>
+  <text class="message" x="665" y="283">
+    _seq_no: 5, _primary_term: 1
+  </text>
+
+  <!-- Step 2 -->
+  <line class="request" x1="585" y1="355" x2="1135" y2="355"/>
+  <text class="message" x="860" y="343">GET /products/_doc/1</text>
+
+  <line class="response" x1="1135" y1="400" x2="595" y2="400"/>
+  <text class="message" x="865" y="388">
+    _seq_no: 5, _primary_term: 1
+  </text>
+
+  <!-- Step 3 -->
+  <text class="section" x="55" y="460">2. Concurrent updates</text>
+
+  <line class="success" x1="185" y1="495" x2="1135" y2="495"/>
+  <text class="message" x="660" y="480">
+    PUT /products/_doc/1?if_seq_no=5&amp;if_primary_term=1
+  </text>
+
+  <line class="response" x1="1135" y1="540" x2="195" y2="540"/>
+  <text class="success-text" x="665" y="528">
+    200 OK — Updated (_seq_no: 6)
+  </text>
+
+  <!-- Step 4 -->
+  <line class="failure" x1="585" y1="625" x2="1135" y2="625"/>
+  <text class="message" x="860" y="610">
+    PUT /products/_doc/1?if_seq_no=5&amp;if_primary_term=1
+  </text>
+
+  <line class="response" x1="1135" y1="670" x2="595" y2="670"/>
+  <text class="failure-text" x="865" y="658">
+    409 version_conflict_engine_exception
+  </text>
+
+  <!-- Explanation -->
+  <rect x="220" y="720" width="960" height="85"
+        rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+
+  <text x="700" y="751"
+        font-family="Arial" font-size="17"
+        font-weight="bold" fill="#0F172A"
+        text-anchor="middle">
+    Why did Client B fail?
+  </text>
+
+  <text x="700" y="780"
+        font-family="Arial" font-size="15"
+        fill="#475569" text-anchor="middle">
+    Client A changed the document version. Client B's stale sequence number
+    no longer matches the current version.
+  </text>
+
+</svg>

@@ -1,0 +1,90 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Lucene Segments and Translog</title>
+  <desc id="desc">A products shard contains a Lucene commit point referencing two committed segments, while a third refreshed segment is searchable but not yet committed. The shard is associated with translog generations.</desc>
+
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font:bold 25px Arial,sans-serif; fill:#0f172a; }
+      .subtitle { font:14px Arial,sans-serif; fill:#64748b; }
+      .sectionTitle { font:bold 18px Arial,sans-serif; fill:#1e293b; }
+      .nodeTitle { font:bold 16px Arial,sans-serif; text-anchor:middle; }
+      .nodeSub { font:13px Arial,sans-serif; text-anchor:middle; }
+      .label { font:13px Arial,sans-serif; fill:#475569; }
+      .noteTitle { font:bold 14px Arial,sans-serif; }
+      .noteText { font:12px Arial,sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="700" fill="#ffffff"/>
+
+  <text class="heading" x="550" y="42" text-anchor="middle">Lucene Segments and Translog</text>
+  <text class="subtitle" x="550" y="68" text-anchor="middle">Inside an Elasticsearch shard</text>
+
+  <!-- Shard boundary -->
+  <rect x="55" y="105" width="990" height="390" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="75" y="90" width="390" height="38" rx="8" fill="#334155"/>
+  <text x="270" y="115" font-family="Arial" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">products shard 0 (Lucene index)</text>
+
+  <!-- Commit point -->
+  <rect x="390" y="155" width="320" height="75" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text class="nodeTitle" x="550" y="185" fill="#1e40af">Commit Point</text>
+  <text class="nodeSub" x="550" y="208" fill="#1e40af">segments_N</text>
+
+  <!-- Committed segment A -->
+  <rect x="145" y="325" width="220" height="95" rx="11" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text class="nodeTitle" x="255" y="360" fill="#166534">Segment _a</text>
+  <text class="nodeSub" x="255" y="386" fill="#166534">Committed</text>
+  <rect x="204" y="395" width="102" height="20" rx="10" fill="#dcfce7"/>
+  <text x="255" y="409" font-family="Arial" font-size="10" font-weight="bold" fill="#166534" text-anchor="middle">IN COMMIT</text>
+
+  <!-- Committed segment B -->
+  <rect x="440" y="325" width="220" height="95" rx="11" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text class="nodeTitle" x="550" y="360" fill="#166534">Segment _b</text>
+  <text class="nodeSub" x="550" y="386" fill="#166534">Committed</text>
+  <rect x="499" y="395" width="102" height="20" rx="10" fill="#dcfce7"/>
+  <text x="550" y="409" font-family="Arial" font-size="10" font-weight="bold" fill="#166534" text-anchor="middle">IN COMMIT</text>
+
+  <!-- Uncommitted segment -->
+  <rect x="735" y="325" width="220" height="95" rx="11" fill="#fff7ed" stroke="#d97706" stroke-width="2" stroke-dasharray="7 4"/>
+  <text class="nodeTitle" x="845" y="360" fill="#9a3412">Segment _c</text>
+  <text class="nodeSub" x="845" y="386" fill="#9a3412">Refreshed, not committed</text>
+  <rect x="794" y="395" width="102" height="20" rx="10" fill="#ffedd5"/>
+  <text x="845" y="409" font-family="Arial" font-size="10" font-weight="bold" fill="#9a3412" text-anchor="middle">NOT IN COMMIT</text>
+
+  <!-- Commit point references -->
+  <path d="M480 230 L255 325" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <path d="M550 230 L550 325" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <text class="label" x="325" y="275" text-anchor="middle">References</text>
+  <text class="label" x="565" y="275" text-anchor="middle">References</text>
+
+  <!-- Segment C annotation -->
+  <path d="M845 325 V270" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <rect x="745" y="175" width="200" height="75" rx="9" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="845" y="200" class="noteTitle" fill="#9a3412" text-anchor="middle">Refresh created</text>
+  <text x="845" y="221" class="noteText" fill="#9a3412" text-anchor="middle">Searchable segment</text>
+  <text x="845" y="238" class="noteText" fill="#9a3412" text-anchor="middle">Not yet in commit point</text>
+
+  <!-- Translog relationship -->
+  <path d="M550 495 V535" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrowGray)"/>
+  <rect x="325" y="540" width="450" height="85" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+  <text class="nodeTitle" x="550" y="575" fill="#9a3412">Translog Generations</text>
+  <text class="nodeSub" x="550" y="600" fill="#9a3412">Stores operations for durability and recovery</text>
+
+  <!-- Bottom notes -->
+  <rect x="55" y="645" width="310" height="40" rx="8" fill="#ecfdf5" stroke="#bbf7d0"/>
+  <text x="210" y="670" font-family="Arial" font-size="12" fill="#166534" text-anchor="middle">Committed segments → durable Lucene state</text>
+
+  <rect x="395" y="645" width="310" height="40" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="550" y="670" font-family="Arial" font-size="12" fill="#9a3412" text-anchor="middle">Uncommitted changes → protected by translog</text>
+
+  <rect x="735" y="645" width="310" height="40" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="890" y="670" font-family="Arial" font-size="12" fill="#1e40af" text-anchor="middle">Flush → new Lucene commit point</text>
+</svg>

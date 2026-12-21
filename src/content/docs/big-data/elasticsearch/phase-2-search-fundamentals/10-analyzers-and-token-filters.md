@@ -9,13 +9,7 @@ Every full-text query you have written so far depends on **analysis**: the proce
 
 An analyzer is a pipeline of three stages:
 
-```mermaid
-flowchart LR
-  T["Raw text"] --> C["Character filters<br/>(0 or more)"]
-  C --> K["Tokenizer<br/>(exactly 1)"]
-  K --> F["Token filters<br/>(0 or more)"]
-  F --> O["Tokens → inverted index"]
-```
+![Elasticsearch Text Analysis Pipeline](../images/elasticsearch-text-analysis-pipeline.svg)
 
 | Stage | Count | What it does | Examples |
 | --- | --- | --- | --- |
@@ -247,12 +241,7 @@ By default a `text` field uses the same analyzer for indexing and searching, and
 - Adding synonyms at search time.
 - Avoiding n-gram expansion of the query, as in autocomplete.
 
-```mermaid
-flowchart TB
-  D["Document: 'Notebooks'"] -->|"analyzer: product_text"| I[("Index: notebook")]
-  Q["Query: 'laptops'"] -->|"search_analyzer: product_search"| S["laptop, notebook"]
-  S --> I
-```
+![Elasticsearch Indextime vs Searchtime](../images/elasticsearch-indextime-vs-searchtime.svg)
 
 ## Changing analyzers requires a reindex
 

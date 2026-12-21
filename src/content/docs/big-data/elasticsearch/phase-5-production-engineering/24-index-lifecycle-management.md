@@ -26,13 +26,7 @@ A data stream is a named write target, such as `app-logs`, backed by hidden indi
 - Documents must have an `@timestamp` field, and writes must use `create` (append-only).
 - A data stream needs a matching **index template** with `"data_stream": {}`.
 
-```mermaid
-flowchart LR
-  W["Writes to app-logs"] --> WI[".ds-app-logs-...-000003 (write index)"]
-  S["Searches on app-logs"] --> I1[".ds-app-logs-...-000001"]
-  S --> I2[".ds-app-logs-...-000002"]
-  S --> WI
-```
+![Elasticsearch Data Streams – Write Index vs Search Across Backing Indices](../images/elasticsearch-datastream.svg)
 
 ## ILM phases
 
@@ -46,13 +40,7 @@ An ILM policy has up to five phases. An index moves through them in order, based
 | **frozen** | Very rarely queried, kept for compliance | `searchable_snapshot` (required) |
 | **delete** | Data past retention | `wait_for_snapshot`, `delete` |
 
-```mermaid
-flowchart LR
-  H["Hot: write + search, rollover"] -->|"min_age 7d"| W["Warm: shrink, forcemerge"]
-  W -->|"min_age 30d"| C["Cold: searchable snapshot"]
-  C -->|"min_age 90d"| F["Frozen: partially mounted snapshot"]
-  F -->|"min_age 365d"| D["Delete"]
-```
+![Elasticsearch ILM (Index Lifecycle Management) – Data Lifecycle Phases](../images/elasticsearch-index-lifecycle-management.svg)
 
 Key actions:
 

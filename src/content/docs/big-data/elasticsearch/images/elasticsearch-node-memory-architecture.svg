@@ -1,0 +1,88 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="850" viewBox="0 0 1450 850" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Node Memory Architecture</title>
+  <desc id="desc">Node RAM is divided between JVM heap, filesystem cache and other off-heap memory. JVM heap supports query and aggregation memory, caches, indexing buffers and cluster state.</desc>
+
+  <defs>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10" fill="none" stroke="#2563EB" stroke-width="1.6"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10" fill="none" stroke="#059669" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .title { font: bold 27px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 15px Arial, sans-serif; fill: #64748B; }
+      .ram { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2.5; }
+      .heap { fill: #DBEAFE; stroke: #2563EB; stroke-width: 2.5; }
+      .fs { fill: #D1FAE5; stroke: #059669; stroke-width: 2; }
+      .off { fill: #FEF3C7; stroke: #D97706; stroke-width: 2; }
+      .detail { fill: #F8FAFC; stroke: #64748B; stroke-width: 1.5; }
+      .node-title { font: bold 19px Arial, sans-serif; fill: #1E293B; }
+      .node-sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .arrow { stroke: #2563EB; stroke-width: 2.2; fill: none; marker-end: url(#blueArrow); }
+      .green-arrow { stroke: #059669; stroke-width: 2.2; fill: none; marker-end: url(#greenArrow); }
+      .label { font: bold 14px Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1450" height="850" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="725" y="48" text-anchor="middle" class="title">Elasticsearch Node Memory Architecture</text>
+  <text x="725" y="77" text-anchor="middle" class="subtitle">How Elasticsearch utilizes RAM for JVM heap, Lucene filesystem cache and off-heap memory</text>
+
+  <!-- Total RAM -->
+  <rect x="45" y="320" width="230" height="150" rx="15" class="ram"/>
+  <text x="160" y="370" text-anchor="middle" class="node-title">Node RAM</text>
+  <text x="160" y="415" text-anchor="middle" font-size="30" font-weight="bold" fill="#1D4ED8">64 GB</text>
+  <text x="160" y="445" text-anchor="middle" class="node-sub">Example total memory</text>
+
+  <!-- Main RAM allocation branches -->
+  <path d="M275 395 L340 395 L340 190 L420 190" class="arrow"/>
+  <path d="M275 395 L420 395" class="green-arrow"/>
+  <path d="M275 395 L340 395 L340 610 L420 610" class="arrow"/>
+
+  <!-- JVM Heap -->
+  <rect x="420" y="125" width="380" height="130" rx="14" class="heap"/>
+  <text x="610" y="163" text-anchor="middle" class="node-title">JVM Heap</text>
+  <text x="610" y="195" text-anchor="middle" font-size="25" font-weight="bold" fill="#1D4ED8">Up to 50%</text>
+  <text x="610" y="225" text-anchor="middle" class="node-sub">Below compressed-oops threshold</text>
+
+  <!-- Filesystem cache -->
+  <rect x="420" y="330" width="380" height="130" rx="14" class="fs"/>
+  <text x="610" y="370" text-anchor="middle" class="node-title">Filesystem Cache</text>
+  <text x="610" y="402" text-anchor="middle" font-size="20" font-weight="bold" fill="#047857">Remaining RAM</text>
+  <text x="610" y="432" text-anchor="middle" class="node-sub">Caches Lucene index segments</text>
+
+  <!-- Off-heap -->
+  <rect x="420" y="545" width="380" height="130" rx="14" class="off"/>
+  <text x="610" y="585" text-anchor="middle" class="node-title">Other Off-Heap Memory</text>
+  <text x="610" y="617" text-anchor="middle" font-size="17" font-weight="bold" fill="#B45309">Additional RAM usage</text>
+  <text x="610" y="647" text-anchor="middle" class="node-sub">Direct buffers, threads, OS memory</text>
+
+  <!-- Heap detail branching -->
+  <path d="M800 190 L900 190 L900 150 L1000 150" class="arrow"/>
+  <path d="M800 190 L930 190 L930 335 L1000 335" class="arrow"/>
+  <path d="M800 190 L900 190 L900 520 L1000 520" class="arrow"/>
+
+  <!-- Query and aggregation memory -->
+  <rect x="1000" y="100" width="390" height="105" rx="12" class="detail"/>
+  <text x="1195" y="140" text-anchor="middle" class="node-title">Query &amp; Aggregation Memory</text>
+  <text x="1195" y="172" text-anchor="middle" class="node-sub">Search execution and aggregation data structures</text>
+
+  <!-- Caches -->
+  <rect x="1000" y="285" width="390" height="105" rx="12" class="detail"/>
+  <text x="1195" y="325" text-anchor="middle" class="node-title">Elasticsearch Caches</text>
+  <text x="1195" y="352" text-anchor="middle" class="node-sub">Query cache · Request cache · Fielddata</text>
+
+  <!-- Indexing buffers -->
+  <rect x="1000" y="470" width="390" height="105" rx="12" class="detail"/>
+  <text x="1195" y="510" text-anchor="middle" class="node-title">Indexing &amp; Cluster State</text>
+  <text x="1195" y="540" text-anchor="middle" class="node-sub">Indexing buffers · Cluster metadata</text>
+
+  <!-- Footer note -->
+  <rect x="180" y="730" width="1090" height="75" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="725" y="760" text-anchor="middle" font-size="17" font-weight="bold" fill="#1E293B">Important memory allocation principle</text>
+  <text x="725" y="785" text-anchor="middle" font-size="14" fill="#475569">Avoid assigning all RAM to JVM heap. Leave sufficient memory for filesystem cache, native memory and the operating system.</text>
+</svg>

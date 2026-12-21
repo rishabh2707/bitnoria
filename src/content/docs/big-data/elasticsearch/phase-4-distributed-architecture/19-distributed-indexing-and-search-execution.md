@@ -45,26 +45,7 @@ A search that carries `routing` only runs on the matching shard, which cuts down
 
 ## The write path
 
-```mermaid
-sequenceDiagram
-  participant Cl as Client
-  participant Co as Coordinating node
-  participant P as Primary (node A)
-  participant R1 as Replica (node B)
-  participant R2 as Replica (node C)
-  Cl->>Co: PUT /products/_doc/sku-1001
-  Co->>Co: Route: shard = hash(_routing) mod ...
-  Co->>P: Forward to primary of shard 1
-  P->>P: Validate, assign seq_no, index into Lucene buffer + translog
-  par Replicate to in-sync copies
-    P->>R1: Operation (seq_no, primary term)
-    P->>R2: Operation (seq_no, primary term)
-  end
-  R1-->>P: Ack
-  R2-->>P: Ack
-  P-->>Co: Success
-  Co-->>Cl: 201 Created
-```
+![Elasticsearch document indexing flow](../images/elasticsearch-document-indexing-flow.svg)
 
 Step by step:
 
@@ -93,31 +74,7 @@ It is not a quorum write and it does not guarantee how many copies the write rea
 
 A search on `products` with three primaries and one replica needs to query **one copy of each shard**, so three shards in total, not six.
 
-```mermaid
-sequenceDiagram
-  participant Cl as Client
-  participant Co as Coordinating node
-  participant S0 as Shard 0 copy
-  participant S1 as Shard 1 copy
-  participant S2 as Shard 2 copy
-  Cl->>Co: GET /products/_search (size=10)
-  Note over Co,S2: Query phase
-  par
-    Co->>S0: Run query, return top 10 (doc id, score/sort)
-    Co->>S1: Run query, return top 10
-    Co->>S2: Run query, return top 10
-  end
-  S0-->>Co: 10 ids + scores (+ partial aggs)
-  S1-->>Co: 10 ids + scores (+ partial aggs)
-  S2-->>Co: 10 ids + scores (+ partial aggs)
-  Co->>Co: Merge to global top 10, reduce aggregations
-  Note over Co,S2: Fetch phase
-  Co->>S0: Fetch _source for 4 docs
-  Co->>S2: Fetch _source for 6 docs
-  S0-->>Co: Documents
-  S2-->>Co: Documents
-  Co-->>Cl: Final hits + aggregations
-```
+![Elasticsearch's distributed search execution](../images/elasticsearch-distributed-search-execution.svg)
 
 **Query phase.** Each shard runs the query on its local data and returns only lightweight results: document IDs plus their sort values or scores, `from + size` per shard, and partial aggregation results. The coordinating node merges these into a global ordering and **reduces** the aggregations. Reducing large aggregation results can use a lot of memory on the coordinating node.
 

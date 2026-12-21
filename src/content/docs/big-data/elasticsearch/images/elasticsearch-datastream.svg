@@ -1,0 +1,95 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Data Streams: Write and Search Routing</title>
+  <desc id="desc">Writes to the app-logs data stream go to its current write index, while searches are distributed across all backing indices.</desc>
+
+  <defs>
+    <marker id="blueArrow" markerWidth="11" markerHeight="11" refX="10" refY="5" orient="auto">
+      <path d="M1 1 L10 5 L1 9" fill="none" stroke="#2563EB" stroke-width="1.5"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="11" markerHeight="11" refX="10" refY="5" orient="auto">
+      <path d="M1 1 L10 5 L1 9" fill="none" stroke="#059669" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .title { font: bold 27px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 15px Arial, sans-serif; fill: #64748B; }
+      .source { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2; }
+      .write { fill: #DCFCE7; stroke: #16A34A; stroke-width: 2.5; }
+      .backing { fill: #F1F5F9; stroke: #64748B; stroke-width: 2; }
+      .node-title { font: bold 19px Arial, sans-serif; fill: #1E293B; }
+      .node-sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .write-arrow { fill: none; stroke: #2563EB; stroke-width: 2.5; marker-end: url(#blueArrow); }
+      .search-arrow { fill: none; stroke: #059669; stroke-width: 2.2; marker-end: url(#greenArrow); }
+      .label { font: bold 14px Arial, sans-serif; fill: #334155; }
+      .badge { font: bold 12px Arial, sans-serif; fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="700" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="700" y="48" text-anchor="middle" class="title">Elasticsearch Data Streams: Write vs Search</text>
+  <text x="700" y="77" text-anchor="middle" class="subtitle">Writes target the current write index; searches cover all backing indices</text>
+
+  <!-- Data stream -->
+  <rect x="530" y="110" width="340" height="75" rx="13" class="source"/>
+  <text x="700" y="143" text-anchor="middle" class="node-title">Data Stream: app-logs</text>
+  <text x="700" y="165" text-anchor="middle" class="node-sub">Logical entry point</text>
+
+  <!-- Write source -->
+  <rect x="55" y="255" width="230" height="105" rx="13" class="source"/>
+  <text x="170" y="295" text-anchor="middle" class="node-title">Writes</text>
+  <text x="170" y="322" text-anchor="middle" class="node-sub">Application log events</text>
+
+  <!-- Search source -->
+  <rect x="55" y="465" width="230" height="105" rx="13" class="source"/>
+  <text x="170" y="505" text-anchor="middle" class="node-title">Searches</text>
+  <text x="170" y="532" text-anchor="middle" class="node-sub">Query app-logs</text>
+
+  <!-- Write index -->
+  <rect x="985" y="235" width="355" height="125" rx="14" class="write"/>
+  <rect x="1220" y="247" width="100" height="25" rx="12" fill="#16A34A"/>
+  <text x="1270" y="264" text-anchor="middle" class="badge">WRITE</text>
+  <text x="1162" y="290" text-anchor="middle" class="node-title">Backing Index 000003</text>
+  <text x="1162" y="320" text-anchor="middle" font-size="15" fill="#166534">.ds-app-logs-...-000003</text>
+  <text x="1162" y="342" text-anchor="middle" class="node-sub">Current write index</text>
+
+  <!-- Older backing indices -->
+  <rect x="985" y="425" width="355" height="85" rx="12" class="backing"/>
+  <text x="1162" y="460" text-anchor="middle" class="node-title">Backing Index 000001</text>
+  <text x="1162" y="487" text-anchor="middle" class="node-sub">.ds-app-logs-...-000001</text>
+
+  <rect x="985" y="545" width="355" height="85" rx="12" class="backing"/>
+  <text x="1162" y="580" text-anchor="middle" class="node-title">Backing Index 000002</text>
+  <text x="1162" y="607" text-anchor="middle" class="node-sub">.ds-app-logs-...-000002</text>
+
+  <!-- Write flow -->
+  <path d="M285 305 L430 305 L430 148 L530 148" class="write-arrow"/>
+  <text x="410" y="287" text-anchor="middle" class="label">Write request</text>
+
+  <path d="M870 148 L930 148 L930 295 L985 295" class="write-arrow"/>
+  <text x="940" y="215" text-anchor="middle" class="label">Write routing</text>
+
+  <!-- Search flow -->
+  <path d="M285 500 L400 500 L400 205 L530 165" class="search-arrow"/>
+  <text x="410" y="480" text-anchor="middle" class="label">Search request</text>
+
+  <path d="M870 165 L925 165 L925 467 L985 467" class="search-arrow"/>
+  <path d="M870 165 L945 165 L945 587 L985 587" class="search-arrow"/>
+  <path d="M870 165 L965 165 L965 340 L985 340" class="search-arrow"/>
+
+  <!-- Search coverage note -->
+  <rect x="490" y="435" width="390" height="145" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="685" y="468" text-anchor="middle" font-size="18" font-weight="bold" fill="#166534">Search across all backing indices</text>
+  <text x="685" y="498" text-anchor="middle" class="node-sub">000001 + 000002 + 000003</text>
+  <text x="685" y="530" text-anchor="middle" class="node-sub">Historical and current log data</text>
+  <text x="685" y="555" text-anchor="middle" class="node-sub">Results are combined into one response</text>
+
+  <!-- Legend -->
+  <line x1="90" y1="655" x2="140" y2="655" class="write-arrow"/>
+  <text x="155" y="660" font-size="14" fill="#475569">Write routing</text>
+  <line x1="300" y1="655" x2="350" y2="655" class="search-arrow"/>
+  <text x="365" y="660" font-size="14" fill="#475569">Search routing</text>
+
+  <text x="700" y="660" text-anchor="middle" font-size="13" fill="#64748B">Rollover creates a new write index; older backing indices remain searchable.</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Data Node Failure and Recovery Sequence</title>
+  <desc id="desc">A sequence diagram showing the master removing a failed Node A, promoting an in-sync replica to primary, waiting for the delayed allocation timeout, then either reassigning copies if Node A returns or allocating new replicas on Nodes B and C if the timeout expires, ending in green health.</desc>
+
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#D97706"/>
+    </marker>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill: #0F172A; text-anchor: middle; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; text-anchor: middle; }
+      .actorText { font: bold 17px Arial, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .actorTextDark { font: bold 17px Arial, sans-serif; fill: #1E3A8A; text-anchor: middle; }
+      .life { stroke: #94A3B8; stroke-width: 1.5; stroke-dasharray: 6 6; }
+      .request { stroke: #2563EB; stroke-width: 2.5; fill: none; marker-end: url(#arrowBlue); }
+      .promote { stroke: #D97706; stroke-width: 2.5; fill: none; marker-end: url(#arrowOrange); }
+      .ok { stroke: #16A34A; stroke-width: 2.5; fill: none; marker-end: url(#arrowGreen); }
+      .label { font: 14px Arial, sans-serif; fill: #334155; }
+      .mono { font: 14px monospace; fill: #334155; }
+      .noteText { font: 13px Arial, sans-serif; fill: #9A3412; text-anchor: middle; }
+      .noteMono { font: 13px monospace; fill: #9A3412; text-anchor: middle; }
+      .frameTitle { font: bold 14px Arial, sans-serif; fill: #475569; }
+      .frameCond { font: bold 14px Arial, sans-serif; fill: #475569; }
+      .small { font: 13px Arial, sans-serif; fill: #64748B; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="860" fill="#FFFFFF"/>
+
+  <text class="heading" x="600" y="40">Data Node Failure: Detection, Promotion and Recovery</text>
+  <text class="subtitle" x="600" y="64">Three-node cluster, products with three primaries and one replica each</text>
+
+  <!-- Actors -->
+  <rect x="85" y="90" width="170" height="52" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="actorText" x="170" y="122">Master</text>
+  <rect x="385" y="90" width="170" height="52" rx="12" fill="#FEF2F2" stroke="#F87171" stroke-width="2"/>
+  <text class="actorText" x="470" y="122" style="fill:#991B1B">Node A</text>
+  <rect x="685" y="90" width="170" height="52" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text class="actorTextDark" x="770" y="122">Node B</text>
+  <rect x="985" y="90" width="170" height="52" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text class="actorTextDark" x="1070" y="122">Node C</text>
+
+  <!-- Lifelines -->
+  <path class="life" d="M170 142 V835"/>
+  <path class="life" d="M470 142 V835"/>
+  <path class="life" d="M770 142 V835"/>
+  <path class="life" d="M1070 142 V835"/>
+
+  <!-- Note over A -->
+  <rect x="330" y="165" width="280" height="40" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text class="noteText" x="470" y="190">Node A (P0, R1) disappears</text>
+
+  <!-- M->>M remove A -->
+  <path class="request" d="M170 242 H240 V272 H175"/>
+  <text class="label" x="252" y="262">Remove A from cluster, health → yellow</text>
+
+  <!-- M->>C promote -->
+  <path class="promote" d="M170 310 H1070"/>
+  <text class="label" x="620" y="300" text-anchor="middle">Promote R0 → P0 (in-sync copy)</text>
+
+  <!-- Note over M -->
+  <rect x="50" y="333" width="480" height="40" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text class="noteText" x="290" y="358">R1's primary P1 is still on B, so R1 just becomes unassigned</text>
+
+  <!-- M->>M wait -->
+  <path class="request" d="M170 410 H240 V440 H175"/>
+  <text class="label" x="252" y="430">Wait <tspan class="mono" font-family="monospace">index.unassigned.node_left.delayed_timeout</tspan> (default 1m)</text>
+
+  <!-- Alt frame -->
+  <rect x="30" y="470" width="1140" height="300" rx="6" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <path d="M30 470 H100 V490 L90 500 H30 Z" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>
+  <text class="frameTitle" x="45" y="490">alt</text>
+  <text class="frameCond" x="115" y="490">[Node A returns within the timeout]</text>
+
+  <!-- Branch 1 -->
+  <path class="request" d="M470 538 H175" />
+  <text class="label" x="322" y="528" text-anchor="middle">Rejoin</text>
+  <path class="ok" d="M170 585 H465"/>
+  <text class="label" x="318" y="575" text-anchor="middle">Reassign its old copies,</text>
+  <text class="label" x="318" y="603" text-anchor="middle">catch up via ops-based recovery</text>
+
+  <!-- Divider -->
+  <path d="M30 628 H1170" stroke="#475569" stroke-width="1.8" stroke-dasharray="8 6"/>
+  <text class="frameCond" x="45" y="648">[else Timeout expires]</text>
+
+  <!-- Branch 2 -->
+  <path class="ok" d="M170 690 H765"/>
+  <text class="label" x="468" y="680" text-anchor="middle">Allocate new R0 (peer recovery from C)</text>
+  <path class="ok" d="M170 740 H1065"/>
+  <text class="label" x="618" y="730" text-anchor="middle">Allocate new R1 (peer recovery from B)</text>
+
+  <!-- Final note -->
+  <rect x="50" y="788" width="480" height="40" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text class="noteText" x="290" y="813" style="fill:#166534">All copies started → health green</text>
+</svg>

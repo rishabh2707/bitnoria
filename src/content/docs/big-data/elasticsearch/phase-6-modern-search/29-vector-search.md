@@ -15,17 +15,7 @@ Vector search takes a different approach:
 2. The model is trained so that content with similar meaning produces vectors that are close together in vector space.
 3. At query time, the query is embedded with **the same model**. Elasticsearch then finds the stored vectors nearest to it. This is **k-nearest neighbour (kNN)** search.
 
-```mermaid
-flowchart LR
-  D["Product text"] --> M1["Embedding model"]
-  M1 --> V1["[0.12, -0.40, 0.88, ...]"]
-  V1 --> ES[("dense_vector field")]
-  Q["User query"] --> M2["Same embedding model"]
-  M2 --> V2["Query vector"]
-  V2 --> KNN{"kNN search"}
-  ES --> KNN
-  KNN --> R["Top-k nearest documents"]
-```
+![Vector Search](../images/elasticsearch-vector-embedding-knn.svg)
 
 Typical text embedding models produce 384, 768, 1024, or more dimensions. The examples below use 3 dimensions so they stay readable.
 
@@ -94,20 +84,7 @@ Comparing the query with every stored vector is exact, but it costs `O(n)` per q
 - Upper layers are sparse "express lanes". Lower layers are dense.
 - A search enters at the top and greedily moves toward the query vector. It then descends layer by layer and explores a candidate list in the bottom layer.
 
-```mermaid
-flowchart TB
-  subgraph L2["Layer 2 (sparse)"]
-    A2((A)) --- E2((E))
-  end
-  subgraph L1["Layer 1"]
-    A1((A)) --- C1((C)) --- E1((E))
-  end
-  subgraph L0["Layer 0 (all vectors)"]
-    A0((A)) --- B0((B)) --- C0((C)) --- D0((D)) --- E0((E)) --- F0((F))
-  end
-  E2 -.descend.-> E1
-  C1 -.descend.-> C0
-```
+![Hierarchical Navigable Small World](../images/elasticsearch-hnsw-hierarchical-graph.svg)
 
 The result is *approximate*: it is very fast, but it can occasionally miss a true nearest neighbour. `ef_construction` (default 100) controls how thoroughly the graph is built. Higher values give better graphs and slower indexing.
 

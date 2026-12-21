@@ -1,0 +1,244 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="650"
+     viewBox="0 0 1200 650"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Primary and Replica Shard Distribution</title>
+  <desc id="desc">Three Elasticsearch nodes, each containing one primary shard and one replica shard. Dashed arrows show replication from primary shards to their corresponding replica shards on different nodes.</desc>
+
+  <defs>
+    <linearGradient id="nodeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <marker id="replicaArrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8B5CF6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="650" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="600" y="48" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="28"
+        font-weight="700" fill="#0F172A">
+    Primary &amp; Replica Shard Distribution
+  </text>
+
+  <text x="600" y="78" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        fill="#64748B">
+    Replication across three Elasticsearch nodes
+  </text>
+
+  <!-- Node A -->
+  <rect x="65" y="145" width="300" height="350" rx="17"
+        fill="url(#nodeGrad)" stroke="#60A5FA"
+        stroke-width="2" filter="url(#shadow)"/>
+
+  <rect x="65" y="145" width="300" height="65" rx="17"
+        fill="#DBEAFE"/>
+
+  <path d="M65 190 V210 H365 V190" fill="#DBEAFE"/>
+
+  <text x="215" y="185" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="23"
+        font-weight="700" fill="#1E40AF">
+    Node A
+  </text>
+
+  <!-- P0 -->
+  <rect x="110" y="245" width="210" height="85" rx="12"
+        fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+
+  <circle cx="145" cy="287" r="21" fill="#2563EB"/>
+
+  <text x="145" y="293" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#FFFFFF">P0</text>
+
+  <text x="230" y="281" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#1E40AF">Primary</text>
+
+  <text x="230" y="303" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">Shard 0</text>
+
+  <!-- R1 -->
+  <rect x="110" y="375" width="210" height="85" rx="12"
+        fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+
+  <circle cx="145" cy="417" r="21" fill="#7C3AED"/>
+
+  <text x="145" y="423" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#FFFFFF">R1</text>
+
+  <text x="230" y="411" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#6D28D9">Replica</text>
+
+  <text x="230" y="433" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">Shard 1</text>
+
+  <!-- Node B -->
+  <rect x="450" y="145" width="300" height="350" rx="17"
+        fill="url(#nodeGrad)" stroke="#60A5FA"
+        stroke-width="2" filter="url(#shadow)"/>
+
+  <rect x="450" y="145" width="300" height="65" rx="17"
+        fill="#DBEAFE"/>
+
+  <path d="M450 190 V210 H750 V190" fill="#DBEAFE"/>
+
+  <text x="600" y="185" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="23"
+        font-weight="700" fill="#1E40AF">
+    Node B
+  </text>
+
+  <!-- P1 -->
+  <rect x="495" y="245" width="210" height="85" rx="12"
+        fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+
+  <circle cx="530" cy="287" r="21" fill="#2563EB"/>
+
+  <text x="530" y="293" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#FFFFFF">P1</text>
+
+  <text x="615" y="281" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#1E40AF">Primary</text>
+
+  <text x="615" y="303" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">Shard 1</text>
+
+  <!-- R2 -->
+  <rect x="495" y="375" width="210" height="85" rx="12"
+        fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+
+  <circle cx="530" cy="417" r="21" fill="#7C3AED"/>
+
+  <text x="530" y="423" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#FFFFFF">R2</text>
+
+  <text x="615" y="411" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#6D28D9">Replica</text>
+
+  <text x="615" y="433" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">Shard 2</text>
+
+  <!-- Node C -->
+  <rect x="835" y="145" width="300" height="350" rx="17"
+        fill="url(#nodeGrad)" stroke="#60A5FA"
+        stroke-width="2" filter="url(#shadow)"/>
+
+  <rect x="835" y="145" width="300" height="65" rx="17"
+        fill="#DBEAFE"/>
+
+  <path d="M835 190 V210 H1135 V190" fill="#DBEAFE"/>
+
+  <text x="985" y="185" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="23"
+        font-weight="700" fill="#1E40AF">
+    Node C
+  </text>
+
+  <!-- P2 -->
+  <rect x="880" y="245" width="210" height="85" rx="12"
+        fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+
+  <circle cx="915" cy="287" r="21" fill="#2563EB"/>
+
+  <text x="915" y="293" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#FFFFFF">P2</text>
+
+  <text x="1000" y="281" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#1E40AF">Primary</text>
+
+  <text x="1000" y="303" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">Shard 2</text>
+
+  <!-- R0 -->
+  <rect x="880" y="375" width="210" height="85" rx="12"
+        fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+
+  <circle cx="915" cy="417" r="21" fill="#7C3AED"/>
+
+  <text x="915" y="423" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#FFFFFF">R0</text>
+
+  <text x="1000" y="411" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#6D28D9">Replica</text>
+
+  <text x="1000" y="433" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="13"
+        fill="#64748B">Shard 0</text>
+
+  <!-- Replication arrows -->
+  <path d="M320 287 C520 100, 780 100, 880 417"
+        fill="none" stroke="#8B5CF6" stroke-width="2.5"
+        stroke-dasharray="8 6" marker-end="url(#replicaArrow)"/>
+
+  <path d="M705 287 C780 310, 810 350, 880 417"
+        fill="none" stroke="#8B5CF6" stroke-width="2.5"
+        stroke-dasharray="8 6" marker-end="url(#replicaArrow)"/>
+
+  <path d="M1090 287 C1160 310, 1160 365, 320 417"
+        fill="none" stroke="#8B5CF6" stroke-width="2.5"
+        stroke-dasharray="8 6" marker-end="url(#replicaArrow)"/>
+
+  <!-- Legend -->
+  <rect x="290" y="535" width="620" height="65" rx="13"
+        fill="#F8FAFC" stroke="#E2E8F0"/>
+
+  <circle cx="360" cy="567" r="11" fill="#2563EB"/>
+
+  <text x="382" y="573"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="600" fill="#1E40AF">
+    Primary shard
+  </text>
+
+  <circle cx="570" cy="567" r="11" fill="#7C3AED"/>
+
+  <text x="592" y="573"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="600" fill="#6D28D9">
+    Replica shard
+  </text>
+
+  <line x1="755" y1="567" x2="800" y2="567"
+        stroke="#8B5CF6" stroke-width="2.5"
+        stroke-dasharray="6 4"
+        marker-end="url(#replicaArrow)"/>
+
+  <text x="810" y="573"
+        font-family="Arial, sans-serif" font-size="14"
+        fill="#475569">
+    Replication
+  </text>
+
+</svg>

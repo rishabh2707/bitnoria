@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="560"
+     viewBox="0 0 1200 560"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch HNSW Graph Layers</title>
+  <desc id="desc">Three stacked HNSW layers. Layer 2 is sparse and links vectors A and E. Layer 1 links A, C and E. Layer 0 holds all vectors A through F in a chain. A search descends from E in layer 2 to E in layer 1, and from C in layer 1 to C in layer 0.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#D97706"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .group { font: bold 15px Arial, sans-serif; fill: #475569; }
+      .sub { font: 13px Arial, sans-serif; fill: #64748B; }
+      .letter { font: bold 18px Arial, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .edge { stroke: #64748B; stroke-width: 2.5; fill: none; }
+      .descend { stroke: #D97706; stroke-width: 2.5; fill: none; stroke-dasharray: 8 5; marker-end: url(#arrow); }
+      .dlabel { font: bold 14px Arial, sans-serif; fill: #9A3412; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+
+  <text x="600" y="40" text-anchor="middle" class="heading">HNSW Graph Layers</text>
+  <text x="600" y="64" text-anchor="middle" class="subtitle">A search enters at the sparse top layer and descends toward the dense bottom layer</text>
+
+  <!-- Layer 2 band -->
+  <rect x="30" y="90" width="1140" height="120" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="114" class="group">Layer 2 (sparse)</text>
+
+  <!-- Layer 1 band -->
+  <rect x="30" y="250" width="1140" height="120" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="274" class="group">Layer 1</text>
+
+  <!-- Layer 0 band -->
+  <rect x="30" y="410" width="1140" height="120" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="434" class="group">Layer 0 (all vectors)</text>
+
+  <!-- Layer 2 edges (A=330, E=930) y=160 -->
+  <path class="edge" d="M352 160 H908"/>
+
+  <!-- Layer 1 edges y=320 -->
+  <path class="edge" d="M352 320 H608"/>
+  <path class="edge" d="M652 320 H908"/>
+
+  <!-- Layer 0 edges y=480 -->
+  <path class="edge" d="M352 480 H458"/>
+  <path class="edge" d="M502 480 H608"/>
+  <path class="edge" d="M652 480 H758"/>
+  <path class="edge" d="M802 480 H908"/>
+  <path class="edge" d="M952 480 H1058"/>
+
+  <!-- Descend arrows (between bands, vertical at same x) -->
+  <path class="descend" d="M930 184 V292"/>
+  <text class="dlabel" x="946" y="244">descend</text>
+  <path class="descend" d="M630 344 V452"/>
+  <text class="dlabel" x="646" y="404">descend</text>
+
+  <!-- Layer 2 nodes -->
+  <circle cx="330" cy="160" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="330" y="166">A</text>
+  <circle cx="930" cy="160" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="930" y="166">E</text>
+
+  <!-- Layer 1 nodes -->
+  <circle cx="330" cy="320" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="330" y="326">A</text>
+  <circle cx="630" cy="320" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="630" y="326">C</text>
+  <circle cx="930" cy="320" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="930" y="326">E</text>
+
+  <!-- Layer 0 nodes -->
+  <circle cx="330" cy="480" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="330" y="486">A</text>
+  <circle cx="480" cy="480" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="480" y="486">B</text>
+  <circle cx="630" cy="480" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="630" y="486">C</text>
+  <circle cx="780" cy="480" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="780" y="486">D</text>
+  <circle cx="930" cy="480" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="930" y="486">E</text>
+  <circle cx="1080" cy="480" r="22" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="letter" x="1080" y="486">F</text>
+</svg>

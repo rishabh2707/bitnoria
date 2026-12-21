@@ -12,15 +12,7 @@ This lesson covers the tools you reach for during a performance incident.
 
 ## A troubleshooting flow
 
-```mermaid
-flowchart TD
-  A["Symptom: high latency or high CPU"] --> B["GET _cat/nodes: which node is hot?"]
-  B --> C["GET _nodes/NODE/hot_threads: what code is running?"]
-  B --> D["GET _cat/thread_pool: queues and rejections?"]
-  C --> E["GET _tasks?detailed: which requests?"]
-  E --> F["Slow logs: which queries and docs are slow over time?"]
-  F --> G["Profile API: why is this query slow?"]
-```
+![Elasticsearch Troubleshooting – Performance Investigation Workflow](../images/elasticsearch-troubleshooting.svg)
 
 Start broad by finding the busy node, then narrow down to threads, then tasks, then individual requests.
 

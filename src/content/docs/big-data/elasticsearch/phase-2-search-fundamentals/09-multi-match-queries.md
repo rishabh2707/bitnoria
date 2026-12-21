@@ -123,18 +123,7 @@ GET /products/_search
 }
 ```
 
-```mermaid
-flowchart LR
-  subgraph FC["best_fields: field-centric"]
-    A1["name: all 3 terms?"] --> X1["no"]
-    A2["description: all 3 terms?"] --> X2["no"]
-  end
-  subgraph TC["cross_fields: term-centric"]
-    B1["'backlit' in name or description?"] --> Y1["yes"]
-    B2["'mechanical' in name or description?"] --> Y2["yes"]
-    B3["'keyboard' in name or description?"] --> Y3["yes"]
-  end
-```
+![Elasticsearch Best fields vs cross fields](../images/elasticsearch-bestfields-vs-crossfields.svg)
 
 `cross_fields` also blends term statistics across the fields so that a term common in one field but rare in another does not get an inflated score.
 

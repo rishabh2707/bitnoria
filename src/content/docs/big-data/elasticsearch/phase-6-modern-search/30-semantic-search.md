@@ -25,15 +25,7 @@ Semantic search in Elasticsearch uses one of two kinds of model.
 
 **Learned sparse embeddings** (`sparse_embedding` task) produce a weighted bag of terms, many of which do not appear in the original text. Elastic's **ELSER** (Elastic Learned Sparse EncodeR) is the main example. ELSER might expand "laptop bag" into terms like `laptop`, `bag`, `notebook`, `case`, `sleeve`, each with a weight. The output is stored in a `sparse_vector` field and searched with the `sparse_vector` query, using inverted-index machinery.
 
-```mermaid
-flowchart LR
-  T["'waterproof hiking jacket'"] --> DM["Dense model"]
-  T --> SM["Sparse model (ELSER)"]
-  DM --> DV["[0.03, -0.71, 0.22, ... 384 dims]"]
-  SM --> SV["{jacket: 1.9, rain: 1.2, hiking: 1.7, coat: 0.8, ...}"]
-  DV --> DF[("dense_vector")]
-  SV --> SF[("sparse_vector")]
-```
+![Elasticsearch Dense vs Sparse Embeddings](../images/elasticsearch-dense-vs-sparse-embeddings.svg)
 
 Sparse models are often more explainable, because you can see the expanded terms, and they work well out of the box for English. Dense models offer many multilingual and multimodal options. Benchmark both on your own data.
 

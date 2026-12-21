@@ -18,11 +18,7 @@ String data in Elasticsearch is almost always mapped as either `text` or `keywor
 
 Given the value `"Wireless Noise Cancelling Headphones"`:
 
-```mermaid
-flowchart LR
-    V["'Wireless Noise Cancelling Headphones'"] -->|"text (standard analyzer)"| T["wireless | noise | cancelling | headphones"]
-    V -->|"keyword"| K["'Wireless Noise Cancelling Headphones'"]
-```
+![Elasticsearch Text vs Keyword Analysis](../images/elasticsearch-text-vs-keyword-analysis.svg)
 
 You can confirm this with `_analyze` and the `keyword` analyzer, which is effectively what a `keyword` field does:
 

@@ -11,23 +11,7 @@ In a RAG system, Elasticsearch is the **retrieval layer**. The quality of that r
 
 A RAG system has an offline **ingestion** pipeline and an online **query** pipeline.
 
-```mermaid
-flowchart LR
-  subgraph Ingestion
-    S["Sources: docs, wikis, tickets, PDFs"] --> X["Extract and clean text"]
-    X --> C["Chunk"]
-    C --> E["Embed (inference endpoint)"]
-    E --> I[("docs-kb index")]
-  end
-  subgraph Query
-    U["User question"] --> R["Hybrid retrieval"]
-    I --> R
-    R --> RR["Rerank top N"]
-    RR --> P["Build prompt with context"]
-    P --> L["LLM"]
-    L --> A["Answer with citations"]
-  end
-```
+![Retrieval-Augmented Generation](../images/elasticsearch-rag-ingestion-retrieval.svg)
 
 1. **Ingest:** extract text, split it into chunks, embed each chunk, and store it with metadata (title, URL, timestamp, access groups).
 2. **Retrieve:** run hybrid search (BM25 plus semantic) over the chunks, optionally reranked.
@@ -140,20 +124,7 @@ The semantic highlighter returns the best-matching **chunks** rather than the fu
 
 ## Request flow
 
-```mermaid
-sequenceDiagram
-  participant U as User
-  participant App as RAG service
-  participant ES as Elasticsearch
-  participant LLM as LLM
-  U->>App: Question
-  App->>ES: Hybrid search with user's API key
-  ES-->>App: Top chunks plus metadata
-  App->>App: Build prompt with numbered sources
-  App->>LLM: Prompt
-  LLM-->>App: Grounded answer with [n] citations
-  App-->>U: Answer plus source links
-```
+![Elasticsearch Rag service](../images/elasticsearch-rag-service.svg)
 
 ## Design concerns
 

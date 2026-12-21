@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Bulk Request Routing</title>
+  <desc id="desc">A client sends a batch of N actions to the coordinating node, which splits the items by target shard and forwards them to primary shards 0, 1 and 2. Each primary replicates to its replica. The primaries report back to the coordinating node, which returns per-item results to the client along a separate green return path.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#16A34A"/>
+    </marker>
+    <style>
+      .heading { font: bold 27px Arial, sans-serif; fill: #0F172A; text-anchor: middle; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; text-anchor: middle; }
+      .node { font: bold 18px Arial, sans-serif; fill: #1E293B; text-anchor: middle; }
+      .sub { font: 14px Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; text-anchor: middle; }
+      .whiteSub { fill: #FFFFFF; font-family: Arial, sans-serif; font-size: 14px; text-anchor: middle; }
+      .storeTitle { font: bold 18px Arial, sans-serif; fill: #9A3412; text-anchor: middle; }
+      .label { font: 14px Arial, sans-serif; fill: #334155; }
+      .labelGreen { font: bold 14px Arial, sans-serif; fill: #166534; text-anchor: middle; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .join { stroke: #16A34A; stroke-width: 2.5; fill: none; }
+      .ret { stroke: #16A34A; stroke-width: 2.5; fill: none; marker-end: url(#arrowGreen); }
+    </style>
+  </defs>
+
+  <rect width="1300" height="600" fill="#FFFFFF"/>
+
+  <text class="heading" x="650" y="46">Elasticsearch: Bulk Request Routing</text>
+  <text class="subtitle" x="650" y="72">The coordinating node splits one bulk request by shard; primaries replicate, then results flow back to the client</text>
+
+  <!-- Client -->
+  <rect x="40" y="180" width="210" height="100" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="white" x="145" y="223" font-size="18">Client</text>
+  <text class="whiteSub" x="145" y="251">batch of N actions</text>
+
+  <!-- Client -> Coordinating (forward) -->
+  <path class="line" d="M250 215 H325"/>
+
+  <!-- Coordinating node -->
+  <rect x="330" y="180" width="220" height="100" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text class="node" x="440" y="223">Coordinating node</text>
+  <text class="sub" x="440" y="251">splits by target shard</text>
+
+  <!-- Forward fan-out to primaries (grey) -->
+  <path class="line" d="M550 205 H605 V130 H700"/>
+  <path class="line" d="M550 205 H605 V290 H700"/>
+  <path class="line" d="M550 205 H605 V450 H700"/>
+  <text class="label" x="612" y="120">shard 0 items</text>
+  <text class="label" x="612" y="280">shard 1 items</text>
+  <text class="label" x="612" y="440">shard 2 items</text>
+
+  <!-- Primaries -->
+  <rect x="705" y="90" width="230" height="80" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="white" x="820" y="138" font-size="18">Primary shard 0</text>
+  <rect x="705" y="250" width="230" height="80" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="white" x="820" y="298" font-size="18">Primary shard 1</text>
+  <rect x="705" y="410" width="230" height="80" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="white" x="820" y="458" font-size="18">Primary shard 2</text>
+
+  <!-- Primary -> Replica (grey) -->
+  <path class="line" d="M935 130 H1020"/>
+  <path class="line" d="M935 290 H1020"/>
+  <path class="line" d="M935 450 H1020"/>
+
+  <!-- Replicas -->
+  <rect x="1025" y="90" width="230" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text class="storeTitle" x="1140" y="138">Replica 0</text>
+  <rect x="1025" y="250" width="230" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text class="storeTitle" x="1140" y="298">Replica 1</text>
+  <rect x="1025" y="410" width="230" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text class="storeTitle" x="1140" y="458">Replica 2</text>
+
+  <!-- Green return path: each primary reports to the coordinating node -->
+  <path class="join" d="M705 155 H665 V255"/>
+  <path class="join" d="M705 315 H665 V255"/>
+  <path class="join" d="M705 475 H665 V255"/>
+  <path class="ret" d="M665 255 H555"/>
+  <text class="labelGreen" x="610" y="300" style="display:none">results</text>
+
+  <!-- Green return: coordinating node -> client (per-item results) -->
+  <path class="ret" d="M440 280 V540 H145 V285"/>
+  <text class="labelGreen" x="292" y="530">per-item results</text>
+</svg>

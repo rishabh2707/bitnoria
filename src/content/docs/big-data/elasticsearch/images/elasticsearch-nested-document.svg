@@ -1,0 +1,192 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="480"
+     viewBox="0 0 1200 480"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Nested Documents</title>
+  <desc id="desc">
+    Two hidden nested documents represent individual reviews.
+    The first contains alice, rating 5, and Great sound.
+    The second contains bob, rating 1, and Battery died.
+    Both are associated with the root product document
+    HP-100 Sonora Wireless Headphones.
+  </desc>
+
+  <defs>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #1E293B;
+      }
+      .heading {
+        font-size: 27px;
+        font-weight: 700;
+      }
+      .node-title {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .node-sub {
+        font-size: 16px;
+        fill: #64748B;
+      }
+      .arrow {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="480" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="600" y="48" text-anchor="middle" class="heading">
+    Elasticsearch Nested Documents
+  </text>
+
+  <text x="600" y="78" text-anchor="middle"
+        font-size="15" fill="#64748B">
+    Hidden nested documents linked to a root document
+  </text>
+
+  <!-- Hidden document 1 -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="160" width="300" height="145"
+          rx="14" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+
+  <text x="185" y="195" text-anchor="middle" class="node-title">
+    Hidden Document 1
+  </text>
+
+  <text x="185" y="230" text-anchor="middle" class="node-sub">
+    author: alice
+  </text>
+  <text x="185" y="255" text-anchor="middle" class="node-sub">
+    rating: 5
+  </text>
+  <text x="185" y="280" text-anchor="middle" class="node-sub">
+    Great sound
+  </text>
+
+  <!-- Hidden label -->
+  <rect x="105" y="322" width="160" height="30"
+        rx="8" fill="#F5F3FF"/>
+  <text x="185" y="342" text-anchor="middle"
+        font-size="13" font-weight="600" fill="#6D28D9">
+    Nested / Hidden
+  </text>
+
+  <!-- Arrow 1 -->
+  <path d="M335 232 H445" class="arrow"/>
+
+  <!-- Hidden document 2 -->
+  <g filter="url(#shadow)">
+    <rect x="455" y="160" width="300" height="145"
+          rx="14" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+
+  <text x="605" y="195" text-anchor="middle" class="node-title">
+    Hidden Document 2
+  </text>
+
+  <text x="605" y="230" text-anchor="middle" class="node-sub">
+    author: bob
+  </text>
+  <text x="605" y="255" text-anchor="middle" class="node-sub">
+    rating: 1
+  </text>
+  <text x="605" y="280" text-anchor="middle" class="node-sub">
+    Battery died
+  </text>
+
+  <!-- Hidden label -->
+  <rect x="525" y="322" width="160" height="30"
+        rx="8" fill="#F5F3FF"/>
+  <text x="605" y="342" text-anchor="middle"
+        font-size="13" font-weight="600" fill="#6D28D9">
+    Nested / Hidden
+  </text>
+
+  <!-- Arrow 2 -->
+  <path d="M755 232 H865" class="arrow"/>
+
+  <!-- Root document -->
+  <g filter="url(#shadow)">
+    <rect x="875" y="145" width="290" height="175"
+          rx="14" fill="url(#green)"
+          stroke="#6EE7B7" stroke-width="2"/>
+  </g>
+
+  <text x="1020" y="183" text-anchor="middle" class="node-title">
+    Root Document
+  </text>
+
+  <text x="1020" y="222" text-anchor="middle"
+        font-size="17" font-weight="700" fill="#047857">
+    HP-100
+  </text>
+
+  <text x="1020" y="252" text-anchor="middle"
+        font-size="15" fill="#475569">
+    Sonora Wireless
+  </text>
+
+  <text x="1020" y="276" text-anchor="middle"
+        font-size="15" fill="#475569">
+    Headphones
+  </text>
+
+  <rect x="957" y="335" width="126" height="30"
+        rx="8" fill="#ECFDF5"/>
+  <text x="1020" y="355" text-anchor="middle"
+        font-size="13" font-weight="600" fill="#047857">
+    Parent Document
+  </text>
+
+  <!-- Bottom explanation -->
+  <rect x="145" y="390" width="910" height="55"
+        rx="11" fill="#F8FAFC" stroke="#E2E8F0"/>
+
+  <text x="600" y="414" text-anchor="middle"
+        font-size="16" font-weight="700" fill="#334155">
+    Each nested object becomes a separate hidden Lucene document.
+  </text>
+
+  <text x="600" y="434" text-anchor="middle"
+        font-size="14" fill="#64748B">
+    Nested documents preserve relationships between fields within each object.
+  </text>
+
+</svg>

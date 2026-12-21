@@ -1,0 +1,205 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="600"
+     viewBox="0 0 1200 600"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Indexed Fields vs Runtime Fields</title>
+  <desc id="desc">Comparison of indexed fields, which are computed and stored at index time, and runtime fields, which execute scripts during queries.</desc>
+
+  <defs>
+    <linearGradient id="indexedGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#BFDBFE"/>
+    </linearGradient>
+
+    <linearGradient id="runtimeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#DDD6FE"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6"
+                    flood-color="#64748B" flood-opacity="0.13"/>
+    </filter>
+
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3B82F6"/>
+    </marker>
+
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8B5CF6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="#F8FAFC"/>
+
+  <!-- Heading -->
+  <text x="600" y="55" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="29"
+        font-weight="700" fill="#0F172A">
+    Indexed Fields vs Runtime Fields
+  </text>
+
+  <text x="600" y="85" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        fill="#64748B">
+    When is a field computed and how is it accessed during search?
+  </text>
+
+  <!-- Indexed Field Panel -->
+  <rect x="55" y="120" width="525" height="400" rx="18"
+        fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"
+        filter="url(#shadow)"/>
+
+  <rect x="55" y="120" width="525" height="65" rx="18"
+        fill="url(#indexedGrad)"/>
+
+  <path d="M55 165 V185 H580 V165"
+        fill="url(#indexedGrad)"/>
+
+  <text x="317" y="160" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="23"
+        font-weight="700" fill="#1E40AF">
+    Indexed Field
+  </text>
+
+  <text x="317" y="215" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#64748B">
+    Computed and stored during indexing
+  </text>
+
+  <!-- Indexed step 1 -->
+  <rect x="115" y="250" width="405" height="85" rx="13"
+        fill="#EFF6FF" stroke="#60A5FA" stroke-width="2"/>
+
+  <circle cx="145" cy="292" r="17" fill="#2563EB"/>
+
+  <text x="145" y="298" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#FFFFFF">1</text>
+
+  <text x="325" y="283" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#1E3A8A">
+    Index time
+  </text>
+
+  <text x="325" y="310" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#334155">
+    Compute and store field value
+  </text>
+
+  <!-- Indexed arrow -->
+  <path d="M317 335 V385"
+        fill="none" stroke="#3B82F6" stroke-width="3"
+        marker-end="url(#arrowBlue)"/>
+
+  <!-- Indexed step 2 -->
+  <rect x="115" y="395" width="405" height="85" rx="13"
+        fill="#ECFDF5" stroke="#34D399" stroke-width="2"/>
+
+  <circle cx="145" cy="437" r="17" fill="#059669"/>
+
+  <text x="145" y="443" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#FFFFFF">2</text>
+
+  <text x="325" y="428" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#065F46">
+    Query time
+  </text>
+
+  <text x="325" y="455" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#334155">
+    Read directly from index (fast)
+  </text>
+
+  <!-- Runtime Field Panel -->
+  <rect x="620" y="120" width="525" height="400" rx="18"
+        fill="#FFFFFF" stroke="#DDD6FE" stroke-width="2"
+        filter="url(#shadow)"/>
+
+  <rect x="620" y="120" width="525" height="65" rx="18"
+        fill="url(#runtimeGrad)"/>
+
+  <path d="M620 165 V185 H1145 V165"
+        fill="url(#runtimeGrad)"/>
+
+  <text x="882" y="160" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="23"
+        font-weight="700" fill="#6D28D9">
+    Runtime Field
+  </text>
+
+  <text x="882" y="215" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#64748B">
+    Computed dynamically during queries
+  </text>
+
+  <!-- Runtime step 1 -->
+  <rect x="680" y="250" width="405" height="85" rx="13"
+        fill="#F5F3FF" stroke="#A78BFA" stroke-width="2"/>
+
+  <circle cx="710" cy="292" r="17" fill="#7C3AED"/>
+
+  <text x="710" y="298" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#FFFFFF">1</text>
+
+  <text x="890" y="283" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#5B21B6">
+    Define script
+  </text>
+
+  <text x="890" y="310" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#334155">
+    Mapping or search request
+  </text>
+
+  <!-- Runtime arrow -->
+  <path d="M882 335 V385"
+        fill="none" stroke="#8B5CF6" stroke-width="3"
+        marker-end="url(#arrowPurple)"/>
+
+  <!-- Runtime step 2 -->
+  <rect x="680" y="395" width="405" height="85" rx="13"
+        fill="#FFF7ED" stroke="#FB923C" stroke-width="2"/>
+
+  <circle cx="710" cy="437" r="17" fill="#EA580C"/>
+
+  <text x="710" y="443" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="700" fill="#FFFFFF">2</text>
+
+  <text x="890" y="428" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="17"
+        font-weight="700" fill="#9A3412">
+    Query time
+  </text>
+
+  <text x="890" y="455" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#334155">
+    Run script per matching document
+  </text>
+
+  <!-- Bottom takeaway -->
+  <text x="600" y="558" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        font-weight="600" fill="#475569">
+    Indexed: Faster queries  |  Runtime: More flexibility
+  </text>
+
+</svg>

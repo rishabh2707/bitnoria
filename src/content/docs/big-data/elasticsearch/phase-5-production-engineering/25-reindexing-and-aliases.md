@@ -145,21 +145,7 @@ Filtered aliases help with scoping and convenience. **They are not a security bo
 
 This is the standard pattern. It works because applications only ever use the alias `products`.
 
-```mermaid
-sequenceDiagram
-  participant App
-  participant Alias as products (alias)
-  participant V1 as products_v1
-  participant V2 as products_v2
-  App->>Alias: reads and writes
-  Alias->>V1: points to v1
-  Note over V2: 1. Create v2 with new mapping
-  V1-->>V2: 2. _reindex (background task)
-  Note over Alias: 3. Atomic swap remove v1, add v2
-  App->>Alias: reads and writes
-  Alias->>V2: points to v2
-  Note over V1: 4. Verify, then delete v1
-```
+![Elasticsearch Zero-Downtime Reindex with Alias Swap](../images/elasticsearch-zero-downtime-reindex-alias-swap.svg)
 
 **Step 1. Create the new index with the corrected mapping:**
 

@@ -15,23 +15,7 @@ This phase covers what happens under the hood. By the end of it you should be ab
 
 An index is a logical name. Physically, its documents are split across one or more **primary shards**, and each primary can have **replica** copies. Elasticsearch decides which node holds each shard copy and moves copies around as nodes join or leave.
 
-```mermaid
-flowchart TB
-  subgraph Cluster["Cluster: shop-prod"]
-    subgraph N1["Node 1"]
-      P0["products P0"]
-      R1["products R1"]
-    end
-    subgraph N2["Node 2"]
-      P1["products P1"]
-      R2["products R2"]
-    end
-    subgraph N3["Node 3"]
-      P2["products P2"]
-      R0["products R0"]
-    end
-  end
-```
+![Elasticsearch Cluster Architecture](../images/elasticsearch-cluster-architecture.svg)
 
 In this example `products` has three primaries (P0–P2) and one replica of each (R0–R2). No node holds both a primary and its own replica.
 
@@ -92,24 +76,7 @@ Only the elected master changes the cluster state. It publishes each new version
 - `discovery.seed_hosts` tells a node where to look for other nodes.
 - `cluster.initial_master_nodes` is used **only once**, to bootstrap a brand-new cluster. Remove it after the cluster has formed.
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant M as Elected master
-  participant D1 as Data node 1
-  participant D2 as Data node 2
-  C->>M: PUT /products (create index)
-  M->>M: Build new cluster state (metadata + routing table)
-  M->>D1: Publish cluster state vN
-  M->>D2: Publish cluster state vN
-  D1-->>M: Ack
-  D2-->>M: Ack
-  M->>D1: Commit vN
-  M->>D2: Commit vN
-  D1->>D1: Create assigned shard copies
-  D2->>D2: Create assigned shard copies
-  M-->>C: acknowledged: true
-```
+![Elasticsearch Cluster state publication](../images/elasticsearch-cluster-state-publication.svg)
 
 A cluster state that changes too often, or grows too large, slows the whole cluster. Common causes are mapping explosions and tens of thousands of indices. Keep both under control.
 

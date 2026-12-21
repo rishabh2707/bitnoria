@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Segment Merge Process</title>
+  <desc id="desc">Three small segments, seg_1 (2 MB), seg_2 (3 MB with 20 percent deleted documents) and seg_3 (2 MB), are merged in the background into one larger segment, seg_4 (about 6.4 MB), that contains no deleted documents.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 27px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .codeBold { font: bold 18px monospace; fill: #9A3412; }
+      .storeSub { font: 14px Arial, sans-serif; fill: #9A3412; }
+      .okTitle { font: bold 18px monospace; fill: #166534; }
+      .okSub { font: 14px Arial, sans-serif; fill: #166534; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; }
+      .whiteSub { fill: #FFFFFF; font-family: Arial, sans-serif; font-size: 14px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="500" fill="#FFFFFF"/>
+
+  <text x="600" y="48" text-anchor="middle" class="heading">Elasticsearch: Segment Merge</text>
+  <text x="600" y="74" text-anchor="middle" class="subtitle">Similar-sized segments are rewritten as one larger segment containing only live documents</text>
+
+  <!-- Input segments -->
+  <rect x="50" y="110" width="270" height="90" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="185" y="148" text-anchor="middle" class="codeBold">seg_1</text>
+  <text x="185" y="174" text-anchor="middle" class="storeSub">2 MB</text>
+
+  <rect x="50" y="260" width="270" height="90" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="185" y="298" text-anchor="middle" class="codeBold">seg_2</text>
+  <text x="185" y="324" text-anchor="middle" class="storeSub">3 MB, 20% deleted</text>
+
+  <rect x="50" y="390" width="270" height="90" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="185" y="428" text-anchor="middle" class="codeBold">seg_3</text>
+  <text x="185" y="454" text-anchor="middle" class="storeSub">2 MB</text>
+
+  <!-- Arrows to merge -->
+  <path d="M320 155 H400 V280 H455" class="line"/>
+  <path d="M320 305 H455" class="line"/>
+  <path d="M320 435 H400 V330 H455" class="line"/>
+
+  <!-- Merge -->
+  <rect x="460" y="250" width="220" height="110" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="570" y="298" text-anchor="middle" class="white" font-size="20">Merge</text>
+  <text x="570" y="326" text-anchor="middle" class="whiteSub">background, throttled</text>
+
+  <!-- Merge -> seg_4 -->
+  <path d="M680 305 H775" class="line"/>
+
+  <!-- Output segment -->
+  <rect x="780" y="245" width="370" height="120" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text x="965" y="288" text-anchor="middle" class="okTitle">seg_4</text>
+  <text x="965" y="318" text-anchor="middle" class="okSub">≈6.4 MB</text>
+  <text x="965" y="342" text-anchor="middle" class="okSub">0 deleted documents</text>
+</svg>

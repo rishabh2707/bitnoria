@@ -1,0 +1,165 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="850"
+     viewBox="0 0 1100 850"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Bool Query Execution Flow</title>
+  <desc id="desc">
+    Documents pass through filter and must_not conditions,
+    then must conditions, followed by should scoring,
+    producing ranked search results.
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2563EB"/>
+    </marker>
+
+    <style>
+      .node {
+        fill: #EFF6FF;
+        stroke: #2563EB;
+        stroke-width: 2.5;
+      }
+      .filter-node {
+        fill: #F0FDF4;
+        stroke: #16A34A;
+        stroke-width: 2.5;
+      }
+      .must-node {
+        fill: #EFF6FF;
+        stroke: #2563EB;
+        stroke-width: 2.5;
+      }
+      .should-node {
+        fill: #FFF7ED;
+        stroke: #EA580C;
+        stroke-width: 2.5;
+      }
+      .result-node {
+        fill: #ECFDF5;
+        stroke: #16A34A;
+        stroke-width: 2.5;
+      }
+      .heading {
+        font: bold 27px Arial, sans-serif;
+        fill: #0F172A;
+        text-anchor: middle;
+      }
+      .label {
+        font: bold 21px Arial, sans-serif;
+        fill: #1E3A8A;
+        text-anchor: middle;
+      }
+      .filter-label {
+        font: bold 21px Arial, sans-serif;
+        fill: #166534;
+        text-anchor: middle;
+      }
+      .should-label {
+        font: bold 21px Arial, sans-serif;
+        fill: #9A3412;
+        text-anchor: middle;
+      }
+      .result-label {
+        font: bold 21px Arial, sans-serif;
+        fill: #166534;
+        text-anchor: middle;
+      }
+      .description {
+        font: 16px Arial, sans-serif;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .arrow {
+        stroke: #2563EB;
+        stroke-width: 3;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="850" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text class="heading" x="550" y="55">
+    Elasticsearch Bool Query Execution Flow
+  </text>
+
+  <text class="description" x="550" y="85">
+    How documents are filtered, matched and scored
+  </text>
+
+  <!-- All Documents -->
+  <rect class="node" x="375" y="125"
+        width="350" height="85" rx="12"/>
+
+  <text class="label" x="550" y="160">
+    All Documents
+  </text>
+  <text class="description" x="550" y="187">
+    Initial document set
+  </text>
+
+  <!-- Arrow 1 -->
+  <path class="arrow" d="M550 210 V270"/>
+
+  <!-- Filter and Must Not -->
+  <rect class="filter-node" x="300" y="270"
+        width="500" height="115" rx="12"/>
+
+  <text class="filter-label" x="550" y="315">
+    filter + must_not
+  </text>
+  <text class="description" x="550" y="347">
+    Yes / No conditions
+  </text>
+  <text class="description" x="550" y="370">
+    Non-scoring · Cacheable where eligible
+  </text>
+
+  <!-- Arrow 2 -->
+  <path class="arrow" d="M550 385 V445"/>
+
+  <!-- Must -->
+  <rect class="must-node" x="300" y="445"
+        width="500" height="105" rx="12"/>
+
+  <text class="label" x="550" y="487">
+    must
+  </text>
+  <text class="description" x="550" y="520">
+    Required conditions · Contributes to score
+  </text>
+
+  <!-- Arrow 3 -->
+  <path class="arrow" d="M550 550 V610"/>
+
+  <!-- Should -->
+  <rect class="should-node" x="300" y="610"
+        width="500" height="105" rx="12"/>
+
+  <text class="should-label" x="550" y="652">
+    should
+  </text>
+  <text class="description" x="550" y="685">
+    Optional conditions · Can increase score
+  </text>
+
+  <!-- Arrow 4 -->
+  <path class="arrow" d="M550 715 V765"/>
+
+  <!-- Ranked Results -->
+  <rect class="result-node" x="375" y="765"
+        width="350" height="65" rx="12"/>
+
+  <text class="result-label" x="550" y="805">
+    Ranked Results
+  </text>
+
+</svg>

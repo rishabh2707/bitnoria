@@ -1,0 +1,128 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="700"
+     viewBox="0 0 1100 700"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Index Structure</title>
+  <desc id="desc">A products index contains a primary shard, its replica, mapping definitions, and index settings.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading {
+        font: bold 28px Arial, sans-serif;
+        fill: #0F172A;
+      }
+      .node {
+        font: bold 20px Arial, sans-serif;
+        fill: #1E293B;
+      }
+      .sub {
+        font: 15px Arial, sans-serif;
+        fill: #475569;
+      }
+      .white { fill: #FFFFFF; }
+      .line {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="700" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="550" y="55" text-anchor="middle" class="heading">
+    Elasticsearch Index Structure
+  </text>
+
+  <!-- Index -->
+  <rect x="390" y="100" width="320" height="100"
+        rx="16" fill="url(#blue)"
+        stroke="#1D4ED8" stroke-width="2"/>
+
+  <text x="550" y="143" text-anchor="middle"
+        class="white" font-family="Arial"
+        font-size="23" font-weight="bold">
+    Index: products
+  </text>
+
+  <text x="550" y="172" text-anchor="middle"
+        class="white" font-family="Arial" font-size="16">
+    Elasticsearch index
+  </text>
+
+  <!-- Branch connections -->
+  <path d="M550 200 V250 H180 V320" class="line"/>
+  <path d="M550 200 V250 H550 V320" class="line"/>
+  <path d="M550 200 V250 H920 V320" class="line"/>
+
+  <!-- Primary Shard -->
+  <rect x="45" y="320" width="270" height="120"
+        rx="14" fill="#EFF6FF"
+        stroke="#93C5FD" stroke-width="2"/>
+
+  <text x="180" y="365" text-anchor="middle" class="node">
+    Primary Shard 0
+  </text>
+
+  <text x="180" y="397" text-anchor="middle" class="sub">
+    Stores primary documents
+  </text>
+
+  <!-- Replica Shard -->
+  <rect x="415" y="320" width="270" height="120"
+        rx="14" fill="#F0FDF4"
+        stroke="#86EFAC" stroke-width="2"/>
+
+  <text x="550" y="365" text-anchor="middle" class="node">
+    Replica of Shard 0
+  </text>
+
+  <text x="550" y="397" text-anchor="middle" class="sub">
+    Copy of primary shard
+  </text>
+
+  <!-- Mapping -->
+  <rect x="785" y="320" width="270" height="120"
+        rx="14" fill="#FFF7ED"
+        stroke="#FDBA74" stroke-width="2"/>
+
+  <text x="920" y="365" text-anchor="middle" class="node">
+    Mapping
+  </text>
+
+  <text x="920" y="397" text-anchor="middle" class="sub">
+    Field types and definitions
+  </text>
+
+  <!-- Settings -->
+  <path d="M550 200 V485 H550 V525" class="line"/>
+
+  <rect x="375" y="525" width="350" height="120"
+        rx="14" fill="#F5F3FF"
+        stroke="#C4B5FD" stroke-width="2"/>
+
+  <text x="550" y="570" text-anchor="middle" class="node">
+    Index Settings
+  </text>
+
+  <text x="550" y="601" text-anchor="middle" class="sub">
+    Shards, replicas and analyzers
+  </text>
+
+</svg>

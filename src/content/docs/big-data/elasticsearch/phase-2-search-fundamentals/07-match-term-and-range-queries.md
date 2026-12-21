@@ -18,14 +18,7 @@ The Query DSL groups leaf queries into two broad families:
 
 The distinction follows directly from the previous phase. A `text` field stores analyzed tokens in the inverted index, so the query must be analyzed the same way to match. A `keyword` field stores the whole value as a single term, so the query should be the exact value.
 
-```mermaid
-flowchart LR
-  Q["Query string: 'Wireless Headphones'"] --> M{"Query type"}
-  M -->|match| A["Analyze → wireless, headphones"]
-  M -->|term| T["Use as-is → 'Wireless Headphones'"]
-  A --> I[("Inverted index")]
-  T --> I
-```
+![Elasticsearch Match query vs Term query](../images/elasticsearch-match-query-vs-termquery.svg)
 
 ## The `match` query
 

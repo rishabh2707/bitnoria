@@ -33,16 +33,7 @@ When you use `retriever`, top-level `query`, `knn`, `sort`, `rescore`, and `sear
 
 For each document, RRF sums `1 / (rank_constant + rank)` over every child result list it appears in. Documents that rank well in several lists rise to the top.
 
-```mermaid
-flowchart LR
-  Q["Query: Northline waterproof jacket"] --> L["standard retriever (BM25)"]
-  Q --> S["semantic retriever (match on semantic_text)"]
-  L --> R1["1. Doc A  2. Doc C  3. Doc D"]
-  S --> R2["1. Doc B  2. Doc A  3. Doc E"]
-  R1 --> F{"RRF: sum of 1/(60 + rank)"}
-  R2 --> F
-  F --> OUT["1. Doc A  2. Doc B  3. Doc C ..."]
-```
+![Elasticsearch Reciprocal Rank Fusion (RRF)](../images/elasticsearch-rrf-fusion-flow.svg)
 
 Doc A is 1st in one list and 2nd in the other, so it wins even though it topped only one list.
 
@@ -205,13 +196,7 @@ GET /products-semantic/_search
 
 If you omit `inference_id`, the reranker uses the preconfigured `.rerank-v1-elasticsearch` endpoint (Elastic Rerank). You can point it at any `rerank` inference endpoint, such as a Cohere or Jina reranker. Keep `rank_window_size` modest, because reranking latency grows with it.
 
-```mermaid
-flowchart LR
-  A["BM25 top 50"] --> F["RRF fusion"]
-  B["Semantic top 50"] --> F
-  F --> RR["Reranker on top 50"]
-  RR --> T["Final top 10"]
-```
+![Elasticsearch Hybrid Search with Reranking](../images/elasticsearch-hybrid-rerank-pipeline.svg)
 
 ## Evaluating hybrid relevance
 

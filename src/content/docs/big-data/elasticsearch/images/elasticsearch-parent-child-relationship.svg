@@ -1,0 +1,160 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="620"
+     viewBox="0 0 1200 620"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Parent-Child Relationship</title>
+  <desc id="desc">Two question parent documents are connected to their answer child documents. The first question has two answers, while the second has one answer.</desc>
+
+  <defs>
+    <linearGradient id="parentGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <linearGradient id="childGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5"
+                    flood-color="#64748B" flood-opacity="0.15"/>
+    </filter>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <style>
+    .heading {
+      font: 700 25px Arial, sans-serif;
+      fill: #172554;
+    }
+    .subtitle {
+      font: 14px Arial, sans-serif;
+      fill: #64748B;
+    }
+    .parent-title {
+      font: 700 16px Arial, sans-serif;
+      fill: #FFFFFF;
+    }
+    .parent-text {
+      font: 14px Arial, sans-serif;
+      fill: #EFF6FF;
+    }
+    .child-title {
+      font: 700 15px Arial, sans-serif;
+      fill: #FFFFFF;
+    }
+    .child-text {
+      font: 13px Arial, sans-serif;
+      fill: #ECFDF5;
+    }
+    .relationship {
+      fill: none;
+      stroke: #94A3B8;
+      stroke-width: 2.5;
+      marker-end: url(#arrow);
+    }
+    .group-label {
+      font: 700 14px Arial, sans-serif;
+      fill: #475569;
+    }
+  </style>
+
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <text x="600" y="48" text-anchor="middle" class="heading">
+    Elasticsearch Parent-Child Relationship
+  </text>
+  <text x="600" y="76" text-anchor="middle" class="subtitle">
+    One question can have multiple associated answers
+  </text>
+
+  <!-- Group 1 -->
+  <rect x="55" y="120" width="1090" height="270" rx="18"
+        fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="85" y="151" class="group-label">
+    Question 1 — Parent document
+  </text>
+
+  <!-- Parent Q1 -->
+  <rect x="85" y="185" width="410" height="125" rx="14"
+        fill="url(#parentGradient)" filter="url(#shadow)"/>
+
+  <text x="290" y="220" text-anchor="middle" class="parent-title">
+    QUESTION (PARENT)
+  </text>
+  <text x="290" y="252" text-anchor="middle" class="parent-text">
+    Does it support Bluetooth 5.3?
+  </text>
+
+  <!-- Q1 to A1 -->
+  <path d="M495 235 H630 V210 H700" class="relationship"/>
+
+  <!-- Q1 to A2 -->
+  <path d="M495 260 H630 V320 H700" class="relationship"/>
+
+  <!-- Child A1 -->
+  <rect x="710" y="170" width="390" height="85" rx="13"
+        fill="url(#childGradient)" filter="url(#shadow)"/>
+  <text x="905" y="201" text-anchor="middle" class="child-title">
+    ANSWER (CHILD)
+  </text>
+  <text x="905" y="228" text-anchor="middle" class="child-text">
+    Yes, 5.3 with multipoint
+  </text>
+
+  <!-- Child A2 -->
+  <rect x="710" y="280" width="390" height="85" rx="13"
+        fill="url(#childGradient)" filter="url(#shadow)"/>
+  <text x="905" y="311" text-anchor="middle" class="child-title">
+    ANSWER (CHILD)
+  </text>
+  <text x="905" y="338" text-anchor="middle" class="child-text">
+    Works with my laptop and phone
+  </text>
+
+  <!-- Group 2 -->
+  <rect x="55" y="420" width="1090" height="155" rx="18"
+        fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="85" y="451" class="group-label">
+    Question 2 — Parent document
+  </text>
+
+  <!-- Parent Q2 -->
+  <rect x="85" y="470" width="410" height="80" rx="13"
+        fill="url(#parentGradient)" filter="url(#shadow)"/>
+  <text x="290" y="500" text-anchor="middle" class="parent-title">
+    QUESTION (PARENT)
+  </text>
+  <text x="290" y="527" text-anchor="middle" class="parent-text">
+    Is the case included?
+  </text>
+
+  <!-- Q2 to A3 -->
+  <path d="M495 510 H700" class="relationship"/>
+
+  <!-- Child A3 -->
+  <rect x="710" y="470" width="390" height="80" rx="13"
+        fill="url(#childGradient)" filter="url(#shadow)"/>
+  <text x="905" y="500" text-anchor="middle" class="child-title">
+    ANSWER (CHILD)
+  </text>
+  <text x="905" y="527" text-anchor="middle" class="child-text">
+    Yes, a hard-shell case
+  </text>
+
+  <text x="600" y="605" text-anchor="middle"
+        font-family="Arial" font-size="13" fill="#64748B">
+    Parent-child relationships associate documents without embedding all answers in one document
+  </text>
+
+</svg>

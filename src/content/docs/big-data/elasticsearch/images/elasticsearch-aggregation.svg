@@ -1,0 +1,221 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="620"
+     viewBox="0 0 1200 620"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Aggregations</title>
+  <desc id="desc">
+    A query filters documents where in_stock is true.
+    A category terms aggregation creates buckets.
+    Each category bucket has a nested brand terms aggregation
+    and an average price metric. Each brand bucket has a maximum
+    rating metric.
+  </desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #1E293B;
+      }
+      .heading {
+        font-size: 27px;
+        font-weight: 700;
+      }
+      .node-title {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .node-sub {
+        font-size: 15px;
+        fill: #64748B;
+      }
+      .arrow {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+      .branch {
+        stroke: #94A3B8;
+        stroke-width: 2;
+        fill: none;
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="600" y="48" text-anchor="middle" class="heading">
+    Elasticsearch Aggregations
+  </text>
+
+  <text x="600" y="78" text-anchor="middle"
+        font-size="15" fill="#64748B">
+    Bucket aggregations and nested metric aggregations
+  </text>
+
+  <!-- Query -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="245" width="200" height="100"
+          rx="14" fill="url(#blue)"
+          stroke="#93C5FD" stroke-width="2"/>
+  </g>
+
+  <text x="135" y="280" text-anchor="middle" class="node-title">
+    Query
+  </text>
+  <text x="135" y="310" text-anchor="middle" class="node-sub">
+    in_stock = true
+  </text>
+
+  <!-- Query to category -->
+  <path d="M235 295 H315" class="arrow"/>
+
+  <!-- Category aggregation -->
+  <g filter="url(#shadow)">
+    <rect x="325" y="245" width="220" height="100"
+          rx="14" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+
+  <text x="435" y="280" text-anchor="middle" class="node-title">
+    terms: category
+  </text>
+  <text x="435" y="310" text-anchor="middle" class="node-sub">
+    Bucket aggregation
+  </text>
+
+  <!-- Category branches -->
+  <path d="M545 295 H595 V165 H665" class="arrow"/>
+  <path d="M595 295 H665" class="arrow"/>
+
+  <!-- Branch labels -->
+  <text x="605" y="190" font-size="13" fill="#64748B">
+    Nested
+  </text>
+  <text x="605" y="280" font-size="13" fill="#64748B">
+    Metric
+  </text>
+
+  <!-- Brand aggregation -->
+  <g filter="url(#shadow)">
+    <rect x="675" y="115" width="215" height="100"
+          rx="14" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+
+  <text x="782" y="153" text-anchor="middle" class="node-title">
+    terms: brand
+  </text>
+  <text x="782" y="182" text-anchor="middle" class="node-sub">
+    Nested bucket
+  </text>
+
+  <!-- Average price -->
+  <g filter="url(#shadow)">
+    <rect x="675" y="255" width="215" height="100"
+          rx="14" fill="url(#green)"
+          stroke="#6EE7B7" stroke-width="2"/>
+  </g>
+
+  <text x="782" y="293" text-anchor="middle" class="node-title">
+    avg: price
+  </text>
+  <text x="782" y="322" text-anchor="middle" class="node-sub">
+    Metric aggregation
+  </text>
+
+  <!-- Brand to max rating -->
+  <path d="M890 165 H955" class="arrow"/>
+
+  <!-- Maximum rating -->
+  <g filter="url(#shadow)">
+    <rect x="965" y="115" width="205" height="100"
+          rx="14" fill="url(#orange)"
+          stroke="#FDBA74" stroke-width="2"/>
+  </g>
+
+  <text x="1067" y="153" text-anchor="middle" class="node-title">
+    max: rating
+  </text>
+  <text x="1067" y="182" text-anchor="middle" class="node-sub">
+    Metric aggregation
+  </text>
+
+  <!-- Category hierarchy note -->
+  <rect x="325" y="420" width="845" height="105"
+        rx="13" fill="#F8FAFC" stroke="#E2E8F0"/>
+
+  <text x="355" y="455" font-size="17" font-weight="700">
+    Aggregation hierarchy
+  </text>
+
+  <text x="355" y="490" font-size="15" fill="#475569">
+    Category → Brand → Maximum Rating
+  </text>
+
+  <text x="355" y="514" font-size="15" fill="#475569">
+    Category → Average Price
+  </text>
+
+  <!-- Legend -->
+  <rect x="35" y="420" width="250" height="105"
+        rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+
+  <text x="60" y="450" font-size="16" font-weight="700">
+    Aggregation types
+  </text>
+
+  <rect x="60" y="465" width="14" height="14"
+        rx="3" fill="#C4B5FD"/>
+  <text x="85" y="478" font-size="14" fill="#475569">
+    Bucket aggregation
+  </text>
+
+  <rect x="60" y="493" width="14" height="14"
+        rx="3" fill="#6EE7B7"/>
+  <text x="85" y="506" font-size="14" fill="#475569">
+    Metric aggregation
+  </text>
+
+  <!-- Bottom note -->
+  <text x="600" y="575" text-anchor="middle"
+        font-size="15" font-weight="600" fill="#475569">
+    Bucket aggregations group documents; metric aggregations calculate values.
+  </text>
+
+</svg>

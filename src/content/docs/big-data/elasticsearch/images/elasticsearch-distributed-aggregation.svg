@@ -1,0 +1,179 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="570"
+     viewBox="0 0 1100 570"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Distributed Aggregation</title>
+  <desc id="desc">
+    Three shards independently calculate their local top shard_size
+    aggregation buckets and send them to the coordinating node.
+    The coordinating node merges the results and keeps the global
+    top size buckets.
+  </desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #1E293B;
+      }
+      .heading {
+        font-size: 27px;
+        font-weight: 700;
+      }
+      .node-title {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .node-sub {
+        font-size: 16px;
+        fill: #64748B;
+      }
+      .arrow {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <rect width="1100" height="570" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="550" y="48" text-anchor="middle" class="heading">
+    Elasticsearch Distributed Aggregation
+  </text>
+
+  <text x="550" y="78" text-anchor="middle"
+        font-size="15" fill="#64748B">
+    Shard-level bucket collection and coordinating-node reduction
+  </text>
+
+  <!-- Shard 1 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="120" width="275" height="95"
+          rx="14" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+
+  <text x="202" y="158" text-anchor="middle" class="node-title">
+    Shard 1
+  </text>
+  <text x="202" y="188" text-anchor="middle" class="node-sub">
+    Local top shard_size buckets
+  </text>
+
+  <!-- Shard 2 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="255" width="275" height="95"
+          rx="14" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+
+  <text x="202" y="293" text-anchor="middle" class="node-title">
+    Shard 2
+  </text>
+  <text x="202" y="323" text-anchor="middle" class="node-sub">
+    Local top shard_size buckets
+  </text>
+
+  <!-- Shard 3 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="390" width="275" height="95"
+          rx="14" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+
+  <text x="202" y="428" text-anchor="middle" class="node-title">
+    Shard 3
+  </text>
+  <text x="202" y="458" text-anchor="middle" class="node-sub">
+    Local top shard_size buckets
+  </text>
+
+  <!-- Arrows from shards to coordinating node -->
+  <path d="M340 167 L535 275" class="arrow"/>
+  <path d="M340 302 H535" class="arrow"/>
+  <path d="M340 437 L535 330" class="arrow"/>
+
+  <!-- Coordinating node -->
+  <g filter="url(#shadow)">
+    <rect x="545" y="225" width="280" height="155"
+          rx="15" fill="url(#blue)"
+          stroke="#93C5FD" stroke-width="2"/>
+  </g>
+
+  <text x="685" y="266" text-anchor="middle" class="node-title">
+    Coordinating Node
+  </text>
+
+  <text x="685" y="301" text-anchor="middle"
+        font-size="16" font-weight="600" fill="#1D4ED8">
+    Merge shard results
+  </text>
+
+  <text x="685" y="332" text-anchor="middle" class="node-sub">
+    Combine candidate buckets
+  </text>
+
+  <text x="685" y="357" text-anchor="middle" class="node-sub">
+    Keep global top size
+  </text>
+
+  <!-- Arrow to final results -->
+  <path d="M825 302 H885" class="arrow"/>
+
+  <!-- Final result -->
+  <g filter="url(#shadow)">
+    <rect x="895" y="245" width="165" height="115"
+          rx="14" fill="url(#green)"
+          stroke="#6EE7B7" stroke-width="2"/>
+  </g>
+
+  <text x="977" y="284" text-anchor="middle" class="node-title">
+    Final Result
+  </text>
+
+  <text x="977" y="316" text-anchor="middle"
+        font-size="16" font-weight="600" fill="#047857">
+    Top size buckets
+  </text>
+
+  <!-- Bottom explanation -->
+  <rect x="160" y="510" width="780" height="40"
+        rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+
+  <text x="550" y="536" text-anchor="middle"
+        font-size="15" font-weight="600" fill="#475569">
+    Each shard sends local candidates; the coordinator performs the final reduction.
+  </text>
+
+</svg>

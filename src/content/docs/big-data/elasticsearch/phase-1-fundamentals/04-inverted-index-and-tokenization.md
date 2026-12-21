@@ -42,17 +42,7 @@ After analysis, the inverted index for `name` looks like this:
 
 A search for `wireless headphones` looks up two terms, retrieves two short postings lists, and combines them. Document 1 matches both terms, so it scores highest.
 
-```mermaid
-flowchart LR
-    Q["Query: 'wireless headphones'"] --> A["Analyze query"]
-    A --> T1["term: wireless"]
-    A --> T2["term: headphones"]
-    T1 --> P1["docs 1, 3"]
-    T2 --> P2["docs 1, 2"]
-    P1 --> M["Combine and score"]
-    P2 --> M
-    M --> R["1 (both terms), 2, 3"]
-```
+![Elasticsearch Query Analysis and Doc Matching](../images/elasticsearch-query-analysis-doc-matching.svg)
 
 ## What a Lucene inverted index contains
 
@@ -67,13 +57,7 @@ Lucene writes these structures into immutable files called **segments**. Immutab
 
 Before a `text` field is added to the inverted index, it goes through an **analyzer**. An analyzer has three stages:
 
-```mermaid
-flowchart LR
-    In["Raw text"] --> CF["Character filters"]
-    CF --> TK["Tokenizer"]
-    TK --> TF["Token filters"]
-    TF --> Out["Terms in the inverted index"]
-```
+![Elasticsearch Text Analysis Pipeline](../images/elasticsearch-text-analysis.svg)
 
 1. **Character filters** transform the raw string, for example stripping HTML.
 2. A **tokenizer** splits the string into tokens, for example on word boundaries.

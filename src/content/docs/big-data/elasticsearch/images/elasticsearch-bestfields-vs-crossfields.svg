@@ -1,0 +1,181 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="570"
+     viewBox="0 0 1200 570"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">best_fields vs cross_fields</title>
+  <desc id="desc">
+    Comparison of field-centric best_fields and term-centric cross_fields
+    matching across name and description fields.
+  </desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #1E293B;
+      }
+      .heading {
+        font-size: 23px;
+        font-weight: 700;
+      }
+      .subheading {
+        font-size: 15px;
+        fill: #64748B;
+      }
+      .node {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .result {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .arrow {
+        stroke: #64748B;
+        stroke-width: 2;
+        fill: none;
+        marker-end: url(#arrowBlue);
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="570" fill="#FFFFFF"/>
+
+  <text x="600" y="45" text-anchor="middle"
+        font-size="28" font-weight="700">
+    best_fields vs cross_fields
+  </text>
+
+  <!-- LEFT PANEL -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="80" width="535" height="445"
+          rx="16" fill="#F8FAFC" stroke="#BFDBFE" stroke-width="2"/>
+    <rect x="35" y="80" width="535" height="75"
+          rx="16" fill="url(#blue)"/>
+    <path d="M35 139 H570" stroke="#BFDBFE" stroke-width="1"/>
+  </g>
+
+  <text x="302" y="113" text-anchor="middle" class="heading"
+        fill="#1D4ED8">best_fields</text>
+  <text x="302" y="137" text-anchor="middle" class="subheading">
+    Field-centric matching
+  </text>
+
+  <rect x="75" y="190" width="330" height="75" rx="10"
+        fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="240" y="220" text-anchor="middle" class="node">
+    name: all 3 terms?
+  </text>
+  <text x="240" y="245" text-anchor="middle" class="subheading">
+    backlit + mechanical + keyboard
+  </text>
+
+  <path d="M405 227 H470" class="arrow"/>
+
+  <rect x="480" y="200" width="65" height="55"
+        rx="10" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="512" y="235" text-anchor="middle"
+        class="result" fill="#B91C1C">No</text>
+
+  <rect x="75" y="325" width="330" height="75" rx="10"
+        fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="240" y="355" text-anchor="middle" class="node">
+    description: all 3 terms?
+  </text>
+  <text x="240" y="380" text-anchor="middle" class="subheading">
+    backlit + mechanical + keyboard
+  </text>
+
+  <path d="M405 362 H470" class="arrow"/>
+
+  <rect x="480" y="335" width="65" height="55"
+        rx="10" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="512" y="370" text-anchor="middle"
+        class="result" fill="#B91C1C">No</text>
+
+  <rect x="75" y="440" width="450" height="55"
+        rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="300" y="473" text-anchor="middle"
+        font-size="16" font-weight="600" fill="#B91C1C">
+    No single field contains all 3 terms
+  </text>
+
+  <!-- RIGHT PANEL -->
+  <g filter="url(#shadow)">
+    <rect x="630" y="80" width="535" height="445"
+          rx="16" fill="#F8FAFC" stroke="#A7F3D0" stroke-width="2"/>
+    <rect x="630" y="80" width="535" height="75"
+          rx="16" fill="url(#green)"/>
+    <path d="M630 139 H1165" stroke="#A7F3D0" stroke-width="1"/>
+  </g>
+
+  <text x="897" y="113" text-anchor="middle" class="heading"
+        fill="#047857">cross_fields</text>
+  <text x="897" y="137" text-anchor="middle" class="subheading">
+    Term-centric matching
+  </text>
+
+  <rect x="670" y="185" width="350" height="65"
+        rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="845" y="224" text-anchor="middle" class="node">
+    'backlit' in name or description?
+  </text>
+  <path d="M1020 217 H1070" class="arrow"/>
+  <rect x="1080" y="190" width="65" height="55"
+        rx="10" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="1112" y="225" text-anchor="middle"
+        class="result" fill="#15803D">Yes</text>
+
+  <rect x="670" y="280" width="350" height="65"
+        rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="845" y="319" text-anchor="middle" class="node">
+    'mechanical' in name or description?
+  </text>
+  <path d="M1020 312 H1070" class="arrow"/>
+  <rect x="1080" y="285" width="65" height="55"
+        rx="10" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="1112" y="320" text-anchor="middle"
+        class="result" fill="#15803D">Yes</text>
+
+  <rect x="670" y="375" width="350" height="65"
+        rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="845" y="414" text-anchor="middle" class="node">
+    'keyboard' in name or description?
+  </text>
+  <path d="M1020 407 H1070" class="arrow"/>
+  <rect x="1080" y="380" width="65" height="55"
+        rx="10" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="1112" y="415" text-anchor="middle"
+        class="result" fill="#15803D">Yes</text>
+
+  <rect x="670" y="460" width="475" height="40"
+        rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="907" y="486" text-anchor="middle"
+        font-size="16" font-weight="600" fill="#047857">
+    Terms can match across multiple fields
+  </text>
+
+</svg>

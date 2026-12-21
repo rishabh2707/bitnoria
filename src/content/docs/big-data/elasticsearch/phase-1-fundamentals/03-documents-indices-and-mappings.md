@@ -54,13 +54,7 @@ DELETE /my-first-index
 
 An index is a logical namespace. Physically, it is split into one or more **shards**, each of which is a Lucene index. By default, a new index in 9.x has one primary shard and one replica.
 
-```mermaid
-flowchart TB
-    Index["Index: products"] --> P0["Primary shard 0"]
-    P0 --> R0["Replica of shard 0"]
-    Index --> Map["Mapping (field types)"]
-    Index --> Set["Settings (shards, replicas, analyzers)"]
-```
+![Elasticsearch Index Structure](../images/elasticsearch-index-structure.svg)
 
 Unlike older versions, an index in 9.x holds exactly one kind of document: there are no "mapping types". If you have different kinds of data, use different indices.
 
@@ -175,11 +169,7 @@ Notes:
 
 `name` is indexed twice: as `text` for full-text search on `name`, and as `keyword` for exact matching, sorting and aggregations on `name.raw`. This is called a **multi-field**. Both are built from the same value in `_source`; you send `name` once.
 
-```mermaid
-flowchart LR
-    Src["name: 'Wireless Noise Cancelling Headphones'"] --> T["name (text): wireless, noise, cancelling, headphones"]
-    Src --> K["name.raw (keyword): 'Wireless Noise Cancelling Headphones'"]
-```
+![Elasticsearch Text vs Keyword](../images/elasticsearch-text-vs-keyword.svg)
 
 ## Mappings are mostly immutable
 

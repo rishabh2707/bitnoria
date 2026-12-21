@@ -18,13 +18,7 @@ A `bool` query combines other queries using four clause types:
 
 Each clause takes a single query or an array of queries.
 
-```mermaid
-flowchart TD
-  D["All documents"] --> F["filter + must_not<br/>(yes/no, cacheable)"]
-  F --> M["must<br/>(required, scored)"]
-  M --> S["should<br/>(optional, adds score)"]
-  S --> R["Ranked results"]
-```
+![Elasticsearch Bool Query Execution Flow](../images/elasticsearch-bool-query-execution-flow.svg)
 
 This diagram describes the logic, not the execution order. Elasticsearch and Lucene decide internally how to run the clauses efficiently.
 

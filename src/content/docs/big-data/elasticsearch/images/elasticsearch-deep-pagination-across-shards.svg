@@ -1,0 +1,211 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="620"
+     viewBox="0 0 1200 620"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Deep Pagination Across Shards</title>
+  <desc id="desc">
+    The coordinating node requests the top 10010 results from each
+    of three shards for from 10000 and size 10. It merges up to
+    30030 candidates and keeps the final 10 results.
+  </desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #1E293B;
+      }
+      .heading {
+        font-size: 27px;
+        font-weight: 700;
+      }
+      .node-title {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .node-sub {
+        font-size: 16px;
+        fill: #64748B;
+      }
+      .arrow {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+      .flow-label {
+        font-size: 14px;
+        font-weight: 600;
+        fill: #475569;
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="600" y="48" text-anchor="middle" class="heading">
+    Elasticsearch Deep Pagination Across Shards
+  </text>
+
+  <text x="600" y="78" text-anchor="middle"
+        font-size="15" fill="#64748B">
+    Distributed collection, merging and final result selection
+  </text>
+
+  <!-- Coordinating node -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="235" width="240" height="115"
+          rx="14" fill="url(#blue)"
+          stroke="#93C5FD" stroke-width="2"/>
+  </g>
+
+  <text x="155" y="275" text-anchor="middle" class="node-title">
+    Coordinating Node
+  </text>
+  <text x="155" y="307" text-anchor="middle" class="node-sub">
+    from = 10000
+  </text>
+  <text x="155" y="330" text-anchor="middle" class="node-sub">
+    size = 10
+  </text>
+
+  <!-- Arrows to shards -->
+  <path d="M275 270 L405 145" class="arrow"/>
+  <path d="M275 292 H405" class="arrow"/>
+  <path d="M275 320 L405 440" class="arrow"/>
+
+  <text x="325" y="180" class="flow-label">Request</text>
+  <text x="325" y="278" class="flow-label">Request</text>
+  <text x="325" y="405" class="flow-label">Request</text>
+
+  <!-- Shard 1 -->
+  <g filter="url(#shadow)">
+    <rect x="420" y="95" width="240" height="105"
+          rx="13" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+  <text x="540" y="137" text-anchor="middle" class="node-title">
+    Shard 1
+  </text>
+  <text x="540" y="169" text-anchor="middle" class="node-sub">
+    Top 10,010 results
+  </text>
+
+  <!-- Shard 2 -->
+  <g filter="url(#shadow)">
+    <rect x="420" y="240" width="240" height="105"
+          rx="13" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+  <text x="540" y="282" text-anchor="middle" class="node-title">
+    Shard 2
+  </text>
+  <text x="540" y="314" text-anchor="middle" class="node-sub">
+    Top 10,010 results
+  </text>
+
+  <!-- Shard 3 -->
+  <g filter="url(#shadow)">
+    <rect x="420" y="385" width="240" height="105"
+          rx="13" fill="url(#purple)"
+          stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+  <text x="540" y="427" text-anchor="middle" class="node-title">
+    Shard 3
+  </text>
+  <text x="540" y="459" text-anchor="middle" class="node-sub">
+    Top 10,010 results
+  </text>
+
+  <!-- Shard responses -->
+  <path d="M660 145 L790 270" class="arrow"/>
+  <path d="M660 292 H790" class="arrow"/>
+  <path d="M660 437 L790 315" class="arrow"/>
+
+  <text x="715" y="185" class="flow-label">Results</text>
+  <text x="710" y="278" class="flow-label">Results</text>
+  <text x="715" y="395" class="flow-label">Results</text>
+
+  <!-- Merge -->
+  <g filter="url(#shadow)">
+    <rect x="805" y="225" width="200" height="135"
+          rx="14" fill="url(#blue)"
+          stroke="#93C5FD" stroke-width="2"/>
+  </g>
+
+  <text x="905" y="265" text-anchor="middle" class="node-title">
+    Merge Results
+  </text>
+  <text x="905" y="300" text-anchor="middle"
+        font-size="21" font-weight="700" fill="#1D4ED8">
+    30,030
+  </text>
+  <text x="905" y="329" text-anchor="middle" class="node-sub">
+    Candidate documents
+  </text>
+
+  <!-- Final selection -->
+  <path d="M1005 292 H1050" class="arrow"/>
+
+  <g filter="url(#shadow)">
+    <rect x="1060" y="225" width="125" height="135"
+          rx="14" fill="url(#green)"
+          stroke="#6EE7B7" stroke-width="2"/>
+  </g>
+
+  <text x="1122" y="267" text-anchor="middle"
+        font-size="17" font-weight="700">
+    Final
+  </text>
+  <text x="1122" y="299" text-anchor="middle"
+        font-size="27" font-weight="700" fill="#047857">
+    10
+  </text>
+  <text x="1122" y="327" text-anchor="middle"
+        font-size="14" fill="#047857">
+    Results
+  </text>
+
+  <!-- Bottom explanation -->
+  <rect x="135" y="535" width="930" height="55"
+        rx="11" fill="#F8FAFC" stroke="#E2E8F0"/>
+
+  <text x="600" y="558" text-anchor="middle"
+        font-size="16" font-weight="700" fill="#334155">
+    Each shard returns from + size = 10,010 candidates
+  </text>
+  <text x="600" y="579" text-anchor="middle"
+        font-size="14" fill="#64748B">
+    The coordinating node merges candidates and selects the requested page.
+  </text>
+
+</svg>

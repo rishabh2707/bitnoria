@@ -1,0 +1,106 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1100" viewBox="0 0 1300 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Performance Troubleshooting Workflow</title>
+  <desc id="desc">A diagnostic workflow for investigating high latency or CPU using cat nodes, hot threads, thread pools, tasks, slow logs and the Profile API.</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10" fill="none" stroke="#64748B" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .title { font: bold 27px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 15px Arial, sans-serif; fill: #64748B; }
+      .start { fill: #FEF3C7; stroke: #D97706; stroke-width: 2.5; }
+      .node { fill: #EFF6FF; stroke: #2563EB; stroke-width: 2; }
+      .analysis { fill: #F0FDF4; stroke: #16A34A; stroke-width: 2; }
+      .final { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 2.5; }
+      .node-title { font: bold 18px Arial, sans-serif; fill: #1E293B; }
+      .node-sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .command { font: bold 15px monospace; fill: #1D4ED8; }
+      .arrow { stroke: #64748B; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .arrow-label { font: 13px Arial, sans-serif; fill: #475569; }
+      .number { fill: #2563EB; }
+      .number-text { font: bold 14px Arial, sans-serif; fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <rect width="1300" height="1100" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="650" y="45" text-anchor="middle" class="title">Elasticsearch Performance Troubleshooting</text>
+  <text x="650" y="73" text-anchor="middle" class="subtitle">Step-by-step investigation of high CPU and query latency</text>
+
+  <!-- Start -->
+  <rect x="400" y="105" width="500" height="85" rx="14" class="start"/>
+  <text x="650" y="140" text-anchor="middle" class="node-title">Symptom: High Latency or High CPU</text>
+  <text x="650" y="166" text-anchor="middle" class="node-sub">Performance degradation observed in the cluster</text>
+
+  <!-- Arrow 1 -->
+  <path d="M650 190 L650 235" class="arrow"/>
+
+  <!-- Node 1 -->
+  <rect x="400" y="235" width="500" height="105" rx="13" class="node"/>
+  <circle cx="425" cy="260" r="15" class="number"/>
+  <text x="425" y="265" text-anchor="middle" class="number-text">1</text>
+  <text x="650" y="275" text-anchor="middle" class="command">GET _cat/nodes</text>
+  <text x="650" y="305" text-anchor="middle" class="node-title">Identify the Hot Node</text>
+  <text x="650" y="325" text-anchor="middle" class="node-sub">Which node has unusually high CPU or load?</text>
+
+  <!-- Branching -->
+  <path d="M650 340 L650 375 L330 375 L330 420" class="arrow"/>
+  <path d="M650 375 L970 375 L970 420" class="arrow"/>
+
+  <!-- Node 2 -->
+  <rect x="75" y="420" width="510" height="120" rx="13" class="node"/>
+  <circle cx="100" cy="445" r="15" class="number"/>
+  <text x="100" y="450" text-anchor="middle" class="number-text">2</text>
+  <text x="330" y="462" text-anchor="middle" class="command">GET _nodes/NODE/hot_threads</text>
+  <text x="330" y="492" text-anchor="middle" class="node-title">Inspect Hot Threads</text>
+  <text x="330" y="515" text-anchor="middle" class="node-sub">What code is consuming CPU?</text>
+
+  <!-- Node 3 -->
+  <rect x="715" y="420" width="510" height="120" rx="13" class="node"/>
+  <circle cx="740" cy="445" r="15" class="number"/>
+  <text x="740" y="450" text-anchor="middle" class="number-text">3</text>
+  <text x="970" y="462" text-anchor="middle" class="command">GET _cat/thread_pool</text>
+  <text x="970" y="492" text-anchor="middle" class="node-title">Inspect Thread Pools</text>
+  <text x="970" y="515" text-anchor="middle" class="node-sub">Are queues building up or requests rejected?</text>
+
+  <!-- Merge into tasks -->
+  <path d="M330 540 L330 575 L650 575 L650 615" class="arrow"/>
+  <path d="M970 540 L970 575 L650 575" class="arrow"/>
+
+  <!-- Node 4 -->
+  <rect x="400" y="615" width="500" height="105" rx="13" class="analysis"/>
+  <circle cx="425" cy="640" r="15" fill="#16A34A"/>
+  <text x="425" y="645" text-anchor="middle" class="number-text">4</text>
+  <text x="650" y="655" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">GET _tasks?detailed</text>
+  <text x="650" y="683" text-anchor="middle" class="node-title">Identify Expensive Requests</text>
+  <text x="650" y="703" text-anchor="middle" class="node-sub">Which searches, indexing operations or tasks are running?</text>
+
+  <!-- Arrow -->
+  <path d="M650 720 L650 755" class="arrow"/>
+
+  <!-- Node 5 -->
+  <rect x="400" y="755" width="500" height="105" rx="13" class="analysis"/>
+  <circle cx="425" cy="780" r="15" fill="#16A34A"/>
+  <text x="425" y="785" text-anchor="middle" class="number-text">5</text>
+  <text x="650" y="795" text-anchor="middle" class="node-title">Analyze Slow Logs</text>
+  <text x="650" y="825" text-anchor="middle" class="node-sub">Which queries and documents remain slow over time?</text>
+  <text x="650" y="845" text-anchor="middle" class="command">Index search / indexing slow logs</text>
+
+  <!-- Arrow -->
+  <path d="M650 860 L650 895" class="arrow"/>
+
+  <!-- Node 6 -->
+  <rect x="400" y="895" width="500" height="105" rx="13" class="final"/>
+  <circle cx="425" cy="920" r="15" fill="#7C3AED"/>
+  <text x="425" y="925" text-anchor="middle" class="number-text">6</text>
+  <text x="650" y="935" text-anchor="middle" class="command" fill="#6D28D9">Profile API</text>
+  <text x="650" y="965" text-anchor="middle" class="node-title">Find the Root Cause of Slow Queries</text>
+  <text x="650" y="985" text-anchor="middle" class="node-sub">Which query component consumes the most time?</text>
+
+  <!-- Footer -->
+  <text x="650" y="1050" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">Observe → Identify → Investigate → Analyze → Optimize</text>
+  <text x="650" y="1075" text-anchor="middle" font-size="13" fill="#64748B">Use cluster-level diagnostics before drilling down into individual queries.</text>
+</svg>

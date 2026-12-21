@@ -147,15 +147,7 @@ You can only return script fields this way. You cannot filter, sort or aggregate
 
 A **runtime field** is a field defined by a script that is evaluated at query time. Once defined, you can query, filter, sort, aggregate and retrieve it like any other field. Its values are not indexed and take no disk space.
 
-```mermaid
-flowchart LR
-  subgraph "Indexed field"
-    W["Index time: compute and store"] --> R1["Query: read index (fast)"]
-  end
-  subgraph "Runtime field"
-    D["Define script in mapping or request"] --> R2["Query: run script per matching doc"]
-  end
-```
+![Elasticsearch Indexed fields vs Runtime fields](../images/elasticsearch-indexed-fields-vs-runtime-fields.svg)
 
 ### In the mapping
 

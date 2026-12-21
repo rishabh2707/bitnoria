@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1450" height="480"
+     viewBox="0 0 1450 480"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Embedding and kNN Search Flow</title>
+  <desc id="desc">At index time, product text goes through an embedding model to produce a vector such as [0.12, -0.40, 0.88, ...] stored in a dense_vector field. At query time, the user query goes through the same embedding model to produce a query vector, which is matched against the dense_vector field by kNN search to return the top-k nearest documents.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .group { font: bold 14px Arial, sans-serif; fill: #475569; }
+      .node { font: bold 17px Arial, sans-serif; fill: #1E293B; }
+      .sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .code { font: 14px monospace; fill: #334155; }
+      .store { font: bold 16px monospace; fill: #9A3412; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1450" height="480" fill="#FFFFFF"/>
+
+  <text x="725" y="40" text-anchor="middle" class="heading">Embedding and kNN Search Flow</text>
+  <text x="725" y="64" text-anchor="middle" class="subtitle">Documents and queries pass through the same embedding model, then kNN finds the nearest stored vectors</text>
+
+  <!-- Index time group -->
+  <rect x="30" y="90" width="1390" height="150" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="114" class="group">Index time</text>
+
+  <!-- Query time group -->
+  <rect x="30" y="300" width="1390" height="160" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="324" class="group">Query time</text>
+
+  <!-- Index lane: Product text -->
+  <rect x="60" y="130" width="210" height="90" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="165" y="181" text-anchor="middle" class="node">Product text</text>
+
+  <path d="M270 175 H325" class="line"/>
+
+  <!-- Embedding model -->
+  <rect x="330" y="130" width="230" height="90" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="445" y="181" text-anchor="middle" class="white" font-size="18">Embedding model</text>
+
+  <path d="M560 175 H615" class="line"/>
+
+  <!-- Vector -->
+  <rect x="620" y="130" width="290" height="90" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2"/>
+  <text x="765" y="168" text-anchor="middle" class="node">Document vector</text>
+  <text x="765" y="195" text-anchor="middle" class="code">[0.12, -0.40, 0.88, ...]</text>
+
+  <path d="M910 175 H985" class="line"/>
+
+  <!-- dense_vector cylinder (centered at x=1100, directly above kNN diamond) -->
+  <path d="M990 143 V198 A110 14 0 0 0 1210 198 V143" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <ellipse cx="1100" cy="143" rx="110" ry="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="1100" y="176" text-anchor="middle" class="store">dense_vector</text>
+  <text x="1100" y="195" text-anchor="middle" class="sub">field</text>
+
+  <!-- dense_vector down to kNN (crosses the group gap) -->
+  <path d="M1100 212 V345" class="line"/>
+  <text x="1115" y="272" class="sub">stored vectors</text>
+
+  <!-- Query lane: User query -->
+  <rect x="60" y="340" width="210" height="90" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="165" y="391" text-anchor="middle" class="node">User query</text>
+
+  <path d="M270 385 H325" class="line"/>
+
+  <!-- Same embedding model -->
+  <rect x="330" y="340" width="230" height="90" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="445" y="391" text-anchor="middle" class="white" font-size="18">Same embedding model</text>
+
+  <path d="M560 385 H615" class="line"/>
+
+  <!-- Query vector -->
+  <rect x="620" y="340" width="290" height="90" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2"/>
+  <text x="765" y="391" text-anchor="middle" class="node">Query vector</text>
+
+  <path d="M910 385 H985" class="line"/>
+
+  <!-- kNN diamond -->
+  <path d="M1100 345 L1215 385 L1100 425 L985 385 Z" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1100" y="391" text-anchor="middle" class="white" font-size="17">kNN search</text>
+
+  <path d="M1215 385 H1255" class="line"/>
+
+  <!-- Result -->
+  <rect x="1260" y="340" width="150" height="90" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text x="1335" y="378" text-anchor="middle" class="node">Top-k nearest</text>
+  <text x="1335" y="400" text-anchor="middle" class="node">documents</text>
+</svg>

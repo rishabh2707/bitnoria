@@ -35,14 +35,7 @@ Each Elasticsearch **shard** is a self-contained Lucene index. You will study sh
 
 ## A simple mental model
 
-```mermaid
-flowchart LR
-    App["Application / Kibana"] -->|"HTTP + JSON"| ES["Elasticsearch cluster"]
-    ES --> I1["Index: products"]
-    ES --> I2["Index: app-logs"]
-    I1 --> S1["Shard 0 (Lucene index)"]
-    I1 --> S2["Shard 1 (Lucene index)"]
-```
+![Elasticsearch architecture: a client talks to the cluster over HTTP + JSON; the cluster holds indices, and each index is split into shards (Lucene indexes)](../images/elasticsearch-architecture.svg)
 
 - A **cluster** is a group of nodes that work together.
 - An **index** is a logical collection of documents, similar to a table.
@@ -95,12 +88,7 @@ This one-second delay is a deliberate trade-off: creating searchable Lucene segm
 
 Elasticsearch is frequently used **alongside** a relational or transactional database rather than instead of it. A common architecture keeps the database as the source of truth and synchronizes data into Elasticsearch for search.
 
-```mermaid
-flowchart LR
-    DB["Primary database (source of truth)"] -->|"CDC / sync job"| ES["Elasticsearch (search index)"]
-    User["User"] -->|"writes"| DB
-    User -->|"search"| ES
-```
+![Elasticsearch Database Architecture](../images/elasticsearch-database-architecture.svg)
 
 ## Where it fits in the Elastic Stack
 

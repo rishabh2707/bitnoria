@@ -1,0 +1,172 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1300" height="620"
+     viewBox="0 0 1300 620"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Match Query vs Term Query</title>
+  <desc id="desc">
+    A query string is routed based on query type. Match query analyzes
+    the text into tokens, while term query uses the exact value as-is.
+    Both search the inverted index.
+  </desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10"
+            refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#16A34A"/>
+    </marker>
+    <style>
+      .node {
+        fill: #EFF6FF;
+        stroke: #2563EB;
+        stroke-width: 2;
+      }
+      .decision {
+        fill: #F1F5F9;
+        stroke: #64748B;
+        stroke-width: 2;
+      }
+      .index {
+        fill: #ECFDF5;
+        stroke: #16A34A;
+        stroke-width: 2.5;
+      }
+      .heading {
+        font: bold 25px Arial, sans-serif;
+        fill: #0F172A;
+        text-anchor: middle;
+      }
+      .label {
+        font: bold 18px Arial, sans-serif;
+        fill: #1E3A8A;
+        text-anchor: middle;
+      }
+      .index-label {
+        font: bold 20px Arial, sans-serif;
+        fill: #166534;
+        text-anchor: middle;
+      }
+      .small {
+        font: 15px Arial, sans-serif;
+        fill: #475569;
+        text-anchor: middle;
+      }
+      .branch {
+        font: bold 16px Arial, sans-serif;
+        fill: #475569;
+      }
+      .arrow {
+        fill: none;
+        stroke: #2563EB;
+        stroke-width: 2.5;
+        marker-end: url(#arrow);
+      }
+      .green-arrow {
+        fill: none;
+        stroke: #16A34A;
+        stroke-width: 2.5;
+        marker-end: url(#greenArrow);
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1300" height="620" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text class="heading" x="650" y="55">
+    Elasticsearch: Match Query vs Term Query
+  </text>
+
+  <text class="small" x="650" y="85">
+    How Elasticsearch processes search queries
+  </text>
+
+  <!-- Query input -->
+  <rect class="node" x="45" y="245" width="245" height="110" rx="12"/>
+
+  <text class="label" x="167" y="282">
+    Query String
+  </text>
+  <text class="small" x="167" y="315">
+    "Wireless Headphones"
+  </text>
+
+  <!-- Arrow to decision -->
+  <path class="arrow" d="M290 300 H420"/>
+
+  <!-- Decision diamond -->
+  <polygon class="decision"
+           points="520,225 620,300 520,375 420,300"/>
+
+  <text class="label" x="520" y="295">
+    Query
+  </text>
+  <text class="label" x="520" y="320">
+    Type?
+  </text>
+
+  <!-- Match branch -->
+  <path class="arrow" d="M520 225 V165 H755"/>
+
+  <text class="branch" x="620" y="150">match</text>
+
+  <rect class="node" x="755" y="115" width="290" height="105" rx="12"/>
+
+  <text class="label" x="900" y="155">
+    Analyze Text
+  </text>
+  <text class="small" x="900" y="188">
+    wireless, headphones
+  </text>
+
+  <!-- Term branch -->
+  <path class="arrow" d="M520 375 V455 H755"/>
+
+  <text class="branch" x="620" y="445">term</text>
+
+  <rect class="node" x="755" y="405" width="290" height="105" rx="12"/>
+
+  <text class="label" x="900" y="445">
+    Use As-Is
+  </text>
+  <text class="small" x="900" y="478">
+    "Wireless Headphones"
+  </text>
+
+  <!-- Merge into inverted index -->
+  <path class="green-arrow" d="M1045 167 H1110 V270 H1150"/>
+  <path class="green-arrow" d="M1045 457 H1110 V350 H1150"/>
+
+  <!-- Inverted Index -->
+  <rect class="index" x="1150" y="250" width="130" height="120" rx="12"/>
+
+  <text class="index-label" x="1215" y="295">
+    Inverted
+  </text>
+  <text class="index-label" x="1215" y="320">
+    Index
+  </text>
+  <text class="small" x="1215" y="345">
+    Search
+  </text>
+
+  <!-- Footer -->
+  <rect x="230" y="545" width="840" height="48"
+        rx="8" fill="#F1F5F9"/>
+
+  <text x="650" y="575"
+        font-family="Arial"
+        font-size="16"
+        fill="#334155"
+        text-anchor="middle">
+    Match analyzes text; Term searches the exact indexed term.
+  </text>
+
+</svg>

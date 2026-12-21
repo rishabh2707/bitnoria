@@ -1,0 +1,151 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1400" height="480"
+     viewBox="0 0 1400 480"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Text Analysis Pipeline</title>
+  <desc id="desc">Raw text passes through character filters, a tokenizer, and token filters to produce terms stored in the inverted index.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading {
+        font: bold 28px Arial, sans-serif;
+        fill: #0F172A;
+      }
+      .node {
+        font: bold 18px Arial, sans-serif;
+        fill: #1E293B;
+      }
+      .sub {
+        font: 14px Arial, sans-serif;
+        fill: #475569;
+      }
+      .white { fill: #FFFFFF; }
+      .line {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="480" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="700" y="55" text-anchor="middle" class="heading">
+    Elasticsearch: Text Analysis Pipeline
+  </text>
+
+  <!-- Raw Text -->
+  <rect x="35" y="185" width="200" height="110"
+        rx="14" fill="url(#blue)"
+        stroke="#1D4ED8" stroke-width="2"/>
+
+  <text x="135" y="230" text-anchor="middle"
+        class="white" font-family="Arial"
+        font-size="20" font-weight="bold">
+    Raw Text
+  </text>
+
+  <text x="135" y="260" text-anchor="middle"
+        class="white" font-family="Arial" font-size="15">
+    Original input
+  </text>
+
+  <!-- Character Filters -->
+  <path d="M235 240 H290" class="line"/>
+
+  <rect x="295" y="185" width="230" height="110"
+        rx="14" fill="#EFF6FF"
+        stroke="#93C5FD" stroke-width="2"/>
+
+  <text x="410" y="230" text-anchor="middle" class="node">
+    Character Filters
+  </text>
+
+  <text x="410" y="260" text-anchor="middle" class="sub">
+    Modify input characters
+  </text>
+
+  <!-- Tokenizer -->
+  <path d="M525 240 H580" class="line"/>
+
+  <rect x="585" y="185" width="220" height="110"
+        rx="14" fill="#DBEAFE"
+        stroke="#60A5FA" stroke-width="2"/>
+
+  <text x="695" y="230" text-anchor="middle" class="node">
+    Tokenizer
+  </text>
+
+  <text x="695" y="260" text-anchor="middle" class="sub">
+    Split text into tokens
+  </text>
+
+  <!-- Token Filters -->
+  <path d="M805 240 H860" class="line"/>
+
+  <rect x="865" y="185" width="230" height="110"
+        rx="14" fill="#EFF6FF"
+        stroke="#93C5FD" stroke-width="2"/>
+
+  <text x="980" y="230" text-anchor="middle" class="node">
+    Token Filters
+  </text>
+
+  <text x="980" y="260" text-anchor="middle" class="sub">
+    Transform and normalize tokens
+  </text>
+
+  <!-- Inverted Index Terms -->
+  <path d="M1095 240 H1150" class="line"/>
+
+  <rect x="1155" y="185" width="220" height="110"
+        rx="14" fill="#F0FDF4"
+        stroke="#86EFAC" stroke-width="2"/>
+
+  <text x="1265" y="225" text-anchor="middle" class="node">
+    Indexed Terms
+  </text>
+
+  <text x="1265" y="255" text-anchor="middle" class="sub">
+    Inverted index
+  </text>
+
+  <!-- Stage labels -->
+  <text x="410" y="340" text-anchor="middle" class="sub">
+    HTML strip, mapping
+  </text>
+
+  <text x="695" y="340" text-anchor="middle" class="sub">
+    Standard, whitespace
+  </text>
+
+  <text x="980" y="340" text-anchor="middle" class="sub">
+    Lowercase, stemming, stop words
+  </text>
+
+  <!-- Bottom explanation -->
+  <rect x="295" y="385" width="800" height="55"
+        rx="10" fill="#F8FAFC"
+        stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="695" y="418" text-anchor="middle" class="sub">
+    Each stage transforms text before terms are indexed for searching
+  </text>
+
+</svg>

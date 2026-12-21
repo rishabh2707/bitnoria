@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Zero-Downtime Mapping Change with Reindex and Alias Swap</title>
+  <desc id="desc">A sequence diagram showing an application using the products alias that points to products_v1, then products_v2 being created with a new mapping, reindexed in the background, the alias swapped atomically to v2, and v1 finally deleted after verification.</desc>
+
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#16A34A"/>
+    </marker>
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill:#0F172A; text-anchor:middle; }
+      .subtitle { font: 14px Arial, sans-serif; fill:#64748B; text-anchor:middle; }
+      .actor { fill:#EFF6FF; stroke:#2563EB; stroke-width:2; }
+      .actorGreen { fill:#ECFDF5; stroke:#16A34A; stroke-width:2; }
+      .actorOrange { fill:#FFF7ED; stroke:#D97706; stroke-width:2; }
+      .actorText { font: bold 16px Arial, sans-serif; fill:#1E3A8A; text-anchor:middle; }
+      .actorSub { font: 13px Arial, sans-serif; fill:#475569; text-anchor:middle; }
+      .life { stroke:#94A3B8; stroke-width:1.5; stroke-dasharray:6 6; }
+      .req { stroke:#2563EB; stroke-width:2.5; fill:none; marker-end:url(#arrowBlue); }
+      .reindex { stroke:#D97706; stroke-width:2.5; fill:none; stroke-dasharray:8 5; marker-end:url(#arrowOrange); }
+      .label { font: 14px Arial, sans-serif; fill:#334155; text-anchor:middle; }
+      .labelBold { font: bold 14px Arial, sans-serif; fill:#334155; text-anchor:middle; }
+      .code { font: 13px monospace; fill:#334155; text-anchor:middle; }
+      .note { fill:#FFF7ED; stroke:#FDBA74; stroke-width:1.5; }
+      .noteGreen { fill:#F0FDF4; stroke:#86EFAC; stroke-width:1.5; }
+      .noteTitle { font: bold 14px Arial, sans-serif; fill:#9A3412; text-anchor:middle; }
+      .noteTitleGreen { font: bold 14px Arial, sans-serif; fill:#166534; text-anchor:middle; }
+      .noteText { font: 13px Arial, sans-serif; fill:#9A3412; text-anchor:middle; }
+      .noteTextGreen { font: 13px Arial, sans-serif; fill:#166534; text-anchor:middle; }
+      .phase { fill:#F8FAFC; stroke:#CBD5E1; stroke-width:1.2; }
+      .phaseTitle { font: bold 14px Arial, sans-serif; fill:#475569; }
+      .small { font: 13px Arial, sans-serif; fill:#64748B; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="780" fill="#FFFFFF"/>
+
+  <text x="600" y="40" class="heading">Zero-Downtime Mapping Change with an Alias</text>
+  <text x="600" y="64" class="subtitle">The application only ever talks to the alias, so the physical index can be swapped underneath it</text>
+
+  <!-- Actors -->
+  <rect class="actor" x="60" y="90" width="180" height="62" rx="12"/>
+  <text class="actorText" x="150" y="127">App</text>
+
+  <rect class="actorGreen" x="340" y="90" width="220" height="62" rx="12"/>
+  <text class="actorText" x="450" y="117" fill="#166534" style="fill:#166534">products</text>
+  <text class="actorSub" x="450" y="138">(alias)</text>
+
+  <rect class="actorOrange" x="680" y="90" width="200" height="62" rx="12"/>
+  <text class="actorText" x="780" y="127" style="fill:#9A3412">products_v1</text>
+
+  <rect class="actorOrange" x="960" y="90" width="200" height="62" rx="12"/>
+  <text class="actorText" x="1060" y="127" style="fill:#9A3412">products_v2</text>
+
+  <!-- Lifelines -->
+  <path class="life" d="M150 152 V740"/>
+  <path class="life" d="M450 152 V740"/>
+  <path class="life" d="M780 152 V740"/>
+  <path class="life" d="M1060 152 V740"/>
+
+  <!-- Phase 1: before -->
+  <rect class="phase" x="30" y="170" width="1140" height="104" rx="10"/>
+  <text class="phaseTitle" x="46" y="192">Before: alias points to v1</text>
+
+  <path class="req" d="M150 222 H450"/>
+  <text class="label" x="300" y="212">reads and writes</text>
+
+  <path class="req" d="M450 255 H780"/>
+  <text class="label" x="615" y="245">points to v1</text>
+
+  <!-- Step 1 -->
+  <rect class="note" x="880" y="292" width="290" height="52" rx="10"/>
+  <text class="noteTitle" x="1025" y="314">1. Create v2 with new mapping</text>
+  <text class="noteText" x="1025" y="333">number_of_replicas: 0, refresh off</text>
+  <!-- Step 2 -->
+  <path class="reindex" d="M780 396 H1060"/>
+  <text class="labelBold" x="920" y="382">2. _reindex</text>
+  <text class="small" x="920" y="417" text-anchor="middle">(background task)</text>
+
+  <!-- Step 3 -->
+  <rect class="note" x="250" y="450" width="400" height="62" rx="10"/>
+  <text class="noteTitle" x="450" y="474">3. Atomic swap</text>
+  <text class="noteText" x="450" y="495">remove v1, add v2 (one _aliases request)</text>
+
+  <!-- Phase 2: after -->
+  <rect class="phase" x="30" y="540" width="1140" height="104" rx="10"/>
+  <text class="phaseTitle" x="46" y="562">After: alias points to v2</text>
+
+  <path class="req" d="M150 592 H450"/>
+  <text class="label" x="300" y="582">reads and writes</text>
+
+  <path class="req" d="M450 625 H1060"/>
+  <text class="label" x="755" y="615">points to v2</text>
+
+  <!-- Step 4 -->
+  <rect class="noteGreen" x="560" y="674" width="440" height="62" rx="10"/>
+  <text class="noteTitleGreen" x="780" y="698">4. Verify, then delete v1</text>
+  <text class="noteTextGreen" x="780" y="719">check document counts and queries first</text>
+</svg>

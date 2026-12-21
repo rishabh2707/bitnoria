@@ -1,0 +1,262 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1400" height="1000"
+     viewBox="0 0 1400 1000"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Primary Shard Failover</title>
+  <desc id="desc">When Node A crashes, the master detects the failure, promotes the in-sync replica R0 on Node C to primary P0 with an incremented primary term, and allocates a replacement replica elsewhere. Cluster health remains yellow until the replacement replica starts.</desc>
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <marker id="blueArrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2563EB"/>
+    </marker>
+
+    <marker id="purpleArrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#7C3AED"/>
+    </marker>
+
+    <marker id="greenArrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#059669"/>
+    </marker>
+
+    <marker id="orangeArrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="1000" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="700" y="45" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="29"
+        font-weight="700" fill="#0F172A">
+    Elasticsearch Primary Shard Failover
+  </text>
+
+  <text x="700" y="76" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        fill="#64748B">
+    Replica promotion and recovery after a data node failure
+  </text>
+
+  <!-- Participant headers -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="115" width="230" height="65" rx="12"
+          fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2"/>
+
+    <rect x="565" y="115" width="230" height="65" rx="12"
+          fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+
+    <rect x="1030" y="115" width="230" height="65" rx="12"
+          fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+  </g>
+
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="215" y="154" font-size="21" font-weight="700" fill="#6D28D9">
+      Master
+    </text>
+
+    <text x="680" y="143" font-size="20" font-weight="700" fill="#B91C1C">
+      Node A
+    </text>
+    <text x="680" y="164" font-size="14" fill="#991B1B">
+      Primary: P0
+    </text>
+
+    <text x="1145" y="143" font-size="20" font-weight="700" fill="#047857">
+      Node C
+    </text>
+    <text x="1145" y="164" font-size="14" fill="#065F46">
+      Replica: R0 (in-sync)
+    </text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 7">
+    <line x1="215" y1="180" x2="215" y2="865"/>
+    <line x1="680" y1="180" x2="680" y2="865"/>
+    <line x1="1145" y1="180" x2="1145" y2="865"/>
+  </g>
+
+  <!-- Phase 1: Node failure -->
+  <rect x="70" y="205" width="1260" height="100" rx="12"
+        fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+
+  <rect x="90" y="222" width="160" height="28" rx="14"
+        fill="#FEE2E2"/>
+
+  <text x="170" y="241" text-anchor="middle"
+        font-family="Arial" font-size="13"
+        font-weight="700" fill="#B91C1C">
+    PHASE 1: FAILURE
+  </text>
+
+  <!-- Crash note -->
+  <rect x="535" y="260" width="290" height="35" rx="8"
+        fill="#FFFFFF" stroke="#EF4444" stroke-width="1.5"/>
+
+  <text x="680" y="283" text-anchor="middle"
+        font-family="Arial" font-size="15"
+        font-weight="700" fill="#B91C1C">
+    Node A crashes
+  </text>
+
+  <path d="M680 250 V260" stroke="#EF4444" stroke-width="2"/>
+
+  <path d="M655 240 L705 240 M680 225 L680 255"
+        stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Phase 2 -->
+  <rect x="70" y="325" width="1260" height="180" rx="12"
+        fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+
+  <rect x="90" y="342" width="205" height="28" rx="14"
+        fill="#DBEAFE"/>
+
+  <text x="192" y="361" text-anchor="middle"
+        font-family="Arial" font-size="13"
+        font-weight="700" fill="#1D4ED8">
+    PHASE 2: DETECTION
+  </text>
+
+  <!-- Detect failure -->
+  <line x1="680" y1="400" x2="215" y2="400"
+        stroke="#2563EB" stroke-width="2.5"
+        marker-end="url(#blueArrow)"/>
+
+  <rect x="325" y="370" width="250" height="26" rx="5"
+        fill="#DBEAFE"/>
+
+  <text x="450" y="388" text-anchor="middle"
+        font-family="Arial" font-size="14"
+        font-weight="600" fill="#1E40AF">
+    Detect Node A has left
+  </text>
+
+  <text x="450" y="422" text-anchor="middle"
+        font-family="Arial" font-size="12" fill="#64748B">
+    Master detects node failure
+  </text>
+
+  <!-- Phase 3 -->
+  <rect x="70" y="525" width="1260" height="170" rx="12"
+        fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+
+  <rect x="90" y="542" width="215" height="28" rx="14"
+        fill="#EDE9FE"/>
+
+  <text x="197" y="561" text-anchor="middle"
+        font-family="Arial" font-size="13"
+        font-weight="700" fill="#6D28D9">
+    PHASE 3: PROMOTION
+  </text>
+
+  <!-- Promotion message -->
+  <line x1="215" y1="600" x2="1145" y2="600"
+        stroke="#7C3AED" stroke-width="2.5"
+        marker-end="url(#purpleArrow)"/>
+
+  <rect x="475" y="568" width="400" height="26" rx="5"
+        fill="#EDE9FE"/>
+
+  <text x="675" y="586" text-anchor="middle"
+        font-family="Arial" font-size="14"
+        font-weight="600" fill="#6D28D9">
+    Promote R0 to primary (primary term + 1)
+  </text>
+
+  <!-- Self action on Node C -->
+  <path d="M1145 625 h55 v48 h-55"
+        fill="none" stroke="#059669" stroke-width="2.5"
+        stroke-linecap="round"/>
+
+  <rect x="1000" y="635" width="130" height="35" rx="7"
+        fill="#D1FAE5" stroke="#10B981"/>
+
+  <text x="1065" y="657" text-anchor="middle"
+        font-family="Arial" font-size="14"
+        font-weight="700" fill="#047857">
+    R0 → P0
+  </text>
+
+  <!-- New primary term -->
+  <rect x="840" y="650" width="160" height="29" rx="14"
+        fill="#FFFFFF" stroke="#10B981"/>
+
+  <text x="920" y="670" text-anchor="middle"
+        font-family="Arial" font-size="13"
+        font-weight="600" fill="#047857">
+    Term incremented
+  </text>
+
+  <!-- Phase 4 -->
+  <rect x="70" y="715" width="1260" height="150" rx="12"
+        fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+
+  <rect x="90" y="732" width="225" height="28" rx="14"
+        fill="#FFEDD5"/>
+
+  <text x="202" y="751" text-anchor="middle"
+        font-family="Arial" font-size="13"
+        font-weight="700" fill="#C2410C">
+    PHASE 4: RECOVERY
+  </text>
+
+  <!-- Allocate replica -->
+  <path d="M215 800 h170"
+        fill="none" stroke="#EA580C" stroke-width="2.5"
+        marker-end="url(#orangeArrow)"/>
+
+  <rect x="395" y="778" width="470" height="48" rx="9"
+        fill="#FFFFFF" stroke="#FDBA74"/>
+
+  <text x="630" y="798" text-anchor="middle"
+        font-family="Arial" font-size="14"
+        font-weight="700" fill="#C2410C">
+    Allocate a new replica of shard 0 elsewhere
+  </text>
+
+  <text x="630" y="815" text-anchor="middle"
+        font-family="Arial" font-size="12" fill="#9A3412">
+    Master initiates replica recovery
+  </text>
+
+  <!-- Health yellow -->
+  <rect x="900" y="880" width="430" height="80" rx="12"
+        fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"
+        filter="url(#shadow)"/>
+
+  <circle cx="935" cy="920" r="13" fill="#F59E0B"/>
+
+  <text x="960" y="910"
+        font-family="Arial" font-size="16"
+        font-weight="700" fill="#92400E">
+    Cluster health: YELLOW
+  </text>
+
+  <text x="960" y="935"
+        font-family="Arial" font-size="13"
+        fill="#92400E">
+    Until the new replica is started
+  </text>
+
+  <!-- Footer -->
+  <text x="480" y="920" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        font-weight="600" fill="#475569">
+    In-sync replica promotion preserves shard availability
+  </text>
+
+</svg>

@@ -19,7 +19,7 @@ Both setups in this lesson are for local development and learning only. Do not e
 
 Elastic provides a script that starts Elasticsearch and Kibana in Docker with a single command:
 
-```bash
+```
 curl -fsSL https://elastic.co/start-local | sh
 ```
 
@@ -40,7 +40,7 @@ When it finishes you get:
 
 Useful variants:
 
-```bash
+```
 # Elasticsearch only, without Kibana
 curl -fsSL https://elastic.co/start-local | sh -s -- --esonly
 
@@ -50,7 +50,7 @@ curl -fsSL https://elastic.co/start-local | sh -s -- -v 9.6.0
 
 Stop and start later:
 
-```bash
+```
 cd elastic-start-local
 ./stop.sh
 ./start.sh
@@ -58,7 +58,7 @@ cd elastic-start-local
 
 ### Verify the connection
 
-```bash
+```
 cd elastic-start-local
 source .env
 curl $ES_LOCAL_URL -H "Authorization: ApiKey ${ES_LOCAL_API_KEY}"
@@ -81,7 +81,7 @@ You should see something like:
 
 If you prefer to manage the container yourself, run a single node with security enabled (the default):
 
-```bash
+```
 docker network create elastic
 
 docker run --name es01 --net elastic -p 9200:9200 -it -m 1GB \
@@ -92,14 +92,14 @@ The `-m` flag caps the container's memory; Elasticsearch sizes its JVM heap auto
 
 On first start the node generates a password for the `elastic` user and TLS certificates. If you missed the password in the logs, reset it:
 
-```bash
+```
 docker exec -it es01 /usr/share/elasticsearch/bin/elasticsearch-reset-password -u elastic
 export ELASTIC_PASSWORD="your_password"
 ```
 
 Copy the CA certificate and test over HTTPS:
 
-```bash
+```
 docker cp es01:/usr/share/elasticsearch/config/certs/http_ca.crt .
 curl --cacert http_ca.crt -u elastic:$ELASTIC_PASSWORD https://localhost:9200
 ```
@@ -123,17 +123,13 @@ GET /
 
 The same request with `curl` is:
 
-```bash
+```
 curl -X GET "$ES_LOCAL_URL/" -H "Authorization: ApiKey ${ES_LOCAL_API_KEY}"
 ```
 
 Throughout this course requests are shown in Console syntax: the HTTP method and path on the first line, followed by an optional JSON body. To run one with `curl`, add `-H "Content-Type: application/json" -d '<body>'`.
 
-```mermaid
-flowchart LR
-    Console["Kibana Dev Tools Console"] --> ES["Elasticsearch :9200"]
-    Curl["curl / language client"] --> ES
-```
+![Connecting to elasticsearch](../images/connecting-to-elasticsearch.svg)
 
 ## Check cluster health
 

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1300" height="470"
+     viewBox="0 0 1300 470"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Dense vs Sparse Embeddings</title>
+  <desc id="desc">The query "waterproof hiking jacket" is sent to a dense model that produces a 384-dimension vector stored in a dense_vector field, and to a sparse model (ELSER) that produces weighted terms stored in a sparse_vector field.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .node { font: bold 17px Arial, sans-serif; fill: #1E293B; }
+      .sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .code { font: 14px monospace; fill: #334155; }
+      .store { font: bold 16px monospace; fill: #9A3412; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1300" height="470" fill="#FFFFFF"/>
+
+  <text x="650" y="40" text-anchor="middle" class="heading">Dense vs Sparse Embeddings</text>
+  <text x="650" y="64" text-anchor="middle" class="subtitle">The same text is encoded two ways and stored in different field types</text>
+
+  <!-- Query -->
+  <rect x="30" y="195" width="230" height="90" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="145" y="232" text-anchor="middle" class="white" font-size="18">Query text</text>
+  <text x="145" y="260" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="13">'waterproof hiking jacket'</text>
+
+  <!-- Branch arrows -->
+  <path d="M260 240 H295 V150 H330" class="line"/>
+  <path d="M260 240 H295 V340 H330" class="line"/>
+
+  <!-- Dense model -->
+  <rect x="335" y="105" width="200" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="435" y="143" text-anchor="middle" class="node">Dense model</text>
+  <text x="435" y="170" text-anchor="middle" class="sub">text_embedding</text>
+
+  <!-- Sparse model -->
+  <rect x="335" y="295" width="200" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="435" y="333" text-anchor="middle" class="node">Sparse model (ELSER)</text>
+  <text x="435" y="360" text-anchor="middle" class="sub">sparse_embedding</text>
+
+  <!-- Model to output -->
+  <path d="M535 150 H575" class="line"/>
+  <path d="M535 340 H575" class="line"/>
+
+  <!-- Dense output -->
+  <rect x="580" y="105" width="320" height="90" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2"/>
+  <text x="740" y="143" text-anchor="middle" class="node">Fixed-length vector</text>
+  <text x="740" y="170" text-anchor="middle" class="code">[0.03, -0.71, 0.22, ... 384 dims]</text>
+
+  <!-- Sparse output -->
+  <rect x="580" y="288" width="320" height="104" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2"/>
+  <text x="740" y="320" text-anchor="middle" class="node">Weighted terms</text>
+  <text x="740" y="347" text-anchor="middle" class="code">{jacket: 1.9, rain: 1.2,</text>
+  <text x="740" y="369" text-anchor="middle" class="code">hiking: 1.7, coat: 0.8, ...}</text>
+
+  <!-- Output to storage -->
+  <path d="M900 150 H975" class="line"/>
+  <path d="M900 340 H975" class="line"/>
+
+  <!-- Dense storage cylinder -->
+  <path d="M980 125 V175 A110 14 0 0 0 1200 175 V125" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <ellipse cx="1090" cy="125" rx="110" ry="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="1090" y="162" text-anchor="middle" class="store">dense_vector</text>
+
+  <!-- Sparse storage cylinder -->
+  <path d="M980 315 V365 A110 14 0 0 0 1200 365 V315" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <ellipse cx="1090" cy="315" rx="110" ry="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="1090" y="352" text-anchor="middle" class="store">sparse_vector</text>
+
+  <!-- Footer notes -->
+  <text x="1090" y="215" text-anchor="middle" class="sub">searched with kNN</text>
+  <text x="1090" y="405" text-anchor="middle" class="sub">searched with sparse_vector query</text>
+</svg>

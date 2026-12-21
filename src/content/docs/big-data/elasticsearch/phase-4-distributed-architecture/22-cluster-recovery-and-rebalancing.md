@@ -9,26 +9,7 @@ Clusters change all the time. Nodes restart, disks fill up, hardware fails and c
 
 Start from a three-node cluster. `products` has three primaries and one replica each.
 
-```mermaid
-sequenceDiagram
-  participant M as Master
-  participant A as Node A
-  participant B as Node B
-  participant C as Node C
-  Note over A: Node A (P0, R1) disappears
-  M->>M: Remove A from cluster, health → yellow
-  M->>C: Promote R0 → P0 (in-sync copy)
-  Note over M: R1's primary P1 is still on B, so R1 just becomes unassigned
-  M->>M: Wait index.unassigned.node_left.delayed_timeout (default 1m)
-  alt Node A returns within the timeout
-    A->>M: Rejoin
-    M->>A: Reassign its old copies, catch up via ops-based recovery
-  else Timeout expires
-    M->>B: Allocate new R0 (peer recovery from C)
-    M->>C: Allocate new R1 (peer recovery from B)
-  end
-  Note over M: All copies started → health green
-```
+![Elasticsearch Data Node Failure and Recovery](../images/elasticsearch-data-node-failure-recovery-sequence.svg)
 
 What happens, in order:
 
@@ -72,22 +53,7 @@ Recovery throughput is limited so that it doesn't overload the cluster. The main
 
 **Allocation** places unassigned shards. **Rebalancing** moves *started* shards between nodes to even out the cluster, for example after you add a new node. The balancer weighs shard count per node, shard count per index, disk usage and write load. It also respects every allocation rule below.
 
-```mermaid
-flowchart LR
-  subgraph Before["Before: new node D joins"]
-    A1["A: 4 shards"]
-    B1["B: 4 shards"]
-    C1["C: 4 shards"]
-    D1["D: 0 shards"]
-  end
-  subgraph After["After rebalancing"]
-    A2["A: 3"]
-    B2["B: 3"]
-    C2["C: 3"]
-    D2["D: 3"]
-  end
-  Before -- "relocate (peer recovery)" --> After
-```
+![Elasticsearch shard rebalancing](../images/elasticsearch-shard-rebalancing-new-node.svg)
 
 Main cluster-level settings:
 

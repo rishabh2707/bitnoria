@@ -46,12 +46,7 @@ This returns HP-100 (Alice's review) and HP-200 (Carol's). It does not match on 
 
 Field names inside the inner query use the **full path** (`reviews.comment`, not `comment`).
 
-```mermaid
-flowchart LR
-  Q["nested query, path: reviews"] --> H["Match hidden review docs"]
-  H --> J["Join to parent block"]
-  J --> R["Return root product docs"]
-```
+![Elasticsearch Nested Query Execution Flow](../images/elasticsearch-nested-query-execution-flow.svg)
 
 ## `score_mode`: from review scores to product scores
 
@@ -240,13 +235,7 @@ GET /products-with-reviews/_search
 
 This returns the number of **reviews** per star rating and, for each rating, the **products** (and their brands) that received it.
 
-```mermaid
-flowchart TB
-  Root["Root context: products"] -->|"nested: reviews"| N["Review context"]
-  N --> T["terms: reviews.rating"]
-  T -->|"reverse_nested"| Back["Root context: products"]
-  Back --> B["terms: brand"]
-```
+![Elasticsearch Nested and Reverse Nested Aggregation](../images/elasticsearch-nested-reverse-nested-aggregation.svg)
 
 To aggregate only over some reviews, put a `filter` aggregation inside the `nested` one, for example only reviews from 2026.
 

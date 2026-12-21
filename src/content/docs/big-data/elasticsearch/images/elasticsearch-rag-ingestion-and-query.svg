@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1450" height="500"
+     viewBox="0 0 1450 500"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch RAG Ingestion and Query Pipelines</title>
+  <desc id="desc">The offline ingestion pipeline extracts and cleans text from docs, wikis, tickets and PDFs, chunks it, embeds it through an inference endpoint and stores it in the docs-kb index. The online query pipeline takes a user question, runs hybrid retrieval against docs-kb, reranks the top N, builds a prompt with context, calls the LLM and returns an answer with citations.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .group { font: bold 15px Arial, sans-serif; fill: #475569; }
+      .node { font: bold 16px Arial, sans-serif; fill: #1E293B; }
+      .sub { font: 13px Arial, sans-serif; fill: #475569; }
+      .edgeLabel { font: 13px Arial, sans-serif; fill: #334155; }
+      .store { font: bold 16px monospace; fill: #9A3412; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1450" height="500" fill="#FFFFFF"/>
+
+  <text x="725" y="40" text-anchor="middle" class="heading">RAG: Ingestion and Query Pipelines</text>
+  <text x="725" y="64" text-anchor="middle" class="subtitle">Elasticsearch is the retrieval layer between your data and the LLM</text>
+
+  <!-- Ingestion band -->
+  <rect x="30" y="90" width="1390" height="150" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="114" class="group">Ingestion (offline)</text>
+
+  <!-- Query band -->
+  <rect x="30" y="290" width="1390" height="185" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="314" class="group">Query (online)</text>
+
+  <!-- Ingestion: Sources -->
+  <rect x="55" y="130" width="250" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="180" y="168" text-anchor="middle" class="node">Sources</text>
+  <text x="180" y="192" text-anchor="middle" class="sub">docs, wikis, tickets, PDFs</text>
+
+  <path d="M305 175 H345" class="line"/>
+
+  <!-- Extract -->
+  <rect x="350" y="130" width="230" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="465" y="181" text-anchor="middle" class="node">Extract and clean text</text>
+
+  <path d="M580 175 H620" class="line"/>
+
+  <!-- Chunk -->
+  <rect x="625" y="130" width="170" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="710" y="181" text-anchor="middle" class="node">Chunk</text>
+
+  <path d="M795 175 H835" class="line"/>
+
+  <!-- Embed -->
+  <rect x="840" y="130" width="250" height="90" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="965" y="168" text-anchor="middle" class="white" font-size="17">Embed</text>
+  <text x="965" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="13">(inference endpoint)</text>
+
+  <path d="M1090 175 H1140" class="line"/>
+
+  <!-- docs-kb cylinder -->
+  <path d="M1145 145 V195 A110 14 0 0 0 1365 195 V145" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <ellipse cx="1255" cy="145" rx="110" ry="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="1255" y="173" text-anchor="middle" class="store">docs-kb</text>
+  <text x="1255" y="192" text-anchor="middle" class="sub">index</text>
+
+  <!-- Cylinder to Hybrid retrieval (routed through the gap between bands) -->
+  <path d="M1255 214 V265 H350 V355" class="line"/>
+  <text x="1243" y="259" text-anchor="end" class="edgeLabel">chunks and vectors</text>
+
+  <!-- Query: User question -->
+  <rect x="55" y="355" width="170" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="140" y="406" text-anchor="middle" class="node">User question</text>
+
+  <path d="M225 400 H255" class="line"/>
+
+  <!-- Hybrid retrieval -->
+  <rect x="260" y="355" width="180" height="90" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="350" y="406" text-anchor="middle" class="white" font-size="17">Hybrid retrieval</text>
+
+  <path d="M440 400 H480" class="line"/>
+
+  <!-- Rerank -->
+  <rect x="485" y="355" width="170" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="570" y="406" text-anchor="middle" class="node">Rerank top N</text>
+
+  <path d="M655 400 H695" class="line"/>
+
+  <!-- Build prompt -->
+  <rect x="700" y="355" width="220" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="810" y="394" text-anchor="middle" class="node">Build prompt</text>
+  <text x="810" y="416" text-anchor="middle" class="node">with context</text>
+
+  <path d="M920 400 H960" class="line"/>
+
+  <!-- LLM -->
+  <rect x="965" y="355" width="140" height="90" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1035" y="406" text-anchor="middle" class="white" font-size="17">LLM</text>
+
+  <path d="M1105 400 H1145" class="line"/>
+
+  <!-- Answer -->
+  <rect x="1150" y="355" width="245" height="90" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text x="1272" y="394" text-anchor="middle" class="node">Answer</text>
+  <text x="1272" y="416" text-anchor="middle" class="node">with citations</text>
+</svg>

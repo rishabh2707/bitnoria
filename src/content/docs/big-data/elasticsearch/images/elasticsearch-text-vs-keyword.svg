@@ -1,0 +1,125 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="520"
+     viewBox="0 0 1200 520"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Text vs Keyword Fields</title>
+  <desc id="desc">A source product name is indexed in two ways: as analyzed text tokens and as an unchanged keyword value using a raw subfield.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading {
+        font: bold 28px Arial, sans-serif;
+        fill: #0F172A;
+      }
+      .node {
+        font: bold 19px Arial, sans-serif;
+        fill: #1E293B;
+      }
+      .sub {
+        font: 15px Arial, sans-serif;
+        fill: #475569;
+      }
+      .white { fill: #FFFFFF; }
+      .line {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+      .code {
+        font: 15px monospace;
+        fill: #334155;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="520" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="600" y="55" text-anchor="middle" class="heading">
+    Elasticsearch: Text vs Keyword Fields
+  </text>
+
+  <!-- Source Document -->
+  <rect x="45" y="195" width="340" height="130"
+        rx="14" fill="url(#blue)"
+        stroke="#1D4ED8" stroke-width="2"/>
+
+  <text x="215" y="235" text-anchor="middle"
+        class="white" font-family="Arial"
+        font-size="21" font-weight="bold">
+    Source Document
+  </text>
+
+  <text x="215" y="273" text-anchor="middle"
+        class="white" font-family="monospace"
+        font-size="15">
+    name: "Wireless Noise
+  </text>
+  <text x="215" y="296" text-anchor="middle"
+        class="white" font-family="monospace"
+        font-size="15">
+    Cancelling Headphones"
+  </text>
+
+  <!-- Source to Text -->
+  <path d="M385 230 H500 V155 H615" class="line"/>
+
+  <!-- Source to Keyword -->
+  <path d="M385 290 H500 V375 H615" class="line"/>
+
+  <!-- Text Field -->
+  <rect x="620" y="85" width="520" height="155"
+        rx="14" fill="#EFF6FF"
+        stroke="#93C5FD" stroke-width="2"/>
+
+  <text x="880" y="125" text-anchor="middle" class="node">
+    name (text)
+  </text>
+
+  <text x="880" y="165" text-anchor="middle" class="sub">
+    Analyzed into individual tokens
+  </text>
+
+  <rect x="675" y="183" width="410" height="38"
+        rx="8" fill="#DBEAFE"/>
+
+  <text x="880" y="208" text-anchor="middle" class="code">
+    wireless, noise, cancelling, headphones
+  </text>
+
+  <!-- Keyword Field -->
+  <rect x="620" y="300" width="520" height="155"
+        rx="14" fill="#F0FDF4"
+        stroke="#86EFAC" stroke-width="2"/>
+
+  <text x="880" y="340" text-anchor="middle" class="node">
+    name.raw (keyword)
+  </text>
+
+  <text x="880" y="380" text-anchor="middle" class="sub">
+    Stored as a single, unchanged value
+  </text>
+
+  <rect x="675" y="398" width="410" height="38"
+        rx="8" fill="#DCFCE7"/>
+
+  <text x="880" y="423" text-anchor="middle" class="code">
+    "Wireless Noise Cancelling Headphones"
+  </text>
+
+</svg>

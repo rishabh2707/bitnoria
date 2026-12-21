@@ -174,20 +174,7 @@ Deleted documents are only marked as deleted. The space is reclaimed later, when
 
 Two clients can read the same document and both try to update it. To avoid lost updates, Elasticsearch uses **optimistic concurrency control**: you send the `_seq_no` and `_primary_term` you read, and the write only succeeds if the document has not changed since.
 
-```mermaid
-sequenceDiagram
-    participant A as Client A
-    participant B as Client B
-    participant ES as Elasticsearch
-    A->>ES: GET /products/_doc/1
-    ES-->>A: _seq_no 5, _primary_term 1
-    B->>ES: GET /products/_doc/1
-    ES-->>B: _seq_no 5, _primary_term 1
-    A->>ES: PUT ?if_seq_no=5&if_primary_term=1
-    ES-->>A: 200 OK (_seq_no 6)
-    B->>ES: PUT ?if_seq_no=5&if_primary_term=1
-    ES-->>B: 409 version_conflict_engine_exception
-```
+![Elasticsearch Optimistic Concurrency Control](../images/elasticsearch-optimistic-concurrency-control.svg)
 
 Replace `5` and `1` with the `_seq_no` and `_primary_term` returned by your own `GET`:
 

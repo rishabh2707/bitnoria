@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Data Stream Backing Indices</title>
+  <desc id="desc">Writes to the app-logs data stream go only to the current write index, .ds-app-logs-...-000003. Searches on app-logs fan out to all three backing indices: 000001, 000002 and the write index 000003.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 27px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .group { font: bold 15px Arial, sans-serif; fill: #475569; }
+      .node { font: bold 18px Arial, sans-serif; fill: #1E293B; }
+      .sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .edge { font: 14px Arial, sans-serif; fill: #334155; }
+      .storeCode { font: bold 16px monospace; fill: #9A3412; }
+      .okCode { font: bold 16px monospace; fill: #166534; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; }
+      .whiteSub { fill: #FFFFFF; font-family: Arial, sans-serif; font-size: 14px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .trunk { stroke: #64748B; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="440" fill="#FFFFFF"/>
+
+  <text x="600" y="44" text-anchor="middle" class="heading">Elasticsearch: Data Stream Backing Indices</text>
+  <text x="600" y="70" text-anchor="middle" class="subtitle">Writes hit only the write index; searches fan out to every backing index</text>
+
+  <!-- Group box -->
+  <rect x="480" y="95" width="680" height="320" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="820" y="124" text-anchor="middle" class="group">app-logs data stream (hidden backing indices)</text>
+
+  <!-- Backing indices -->
+  <rect x="520" y="145" width="600" height="68" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="820" y="185" text-anchor="middle" class="storeCode">.ds-app-logs-...-000001</text>
+
+  <rect x="520" y="235" width="600" height="68" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="820" y="275" text-anchor="middle" class="storeCode">.ds-app-logs-...-000002</text>
+
+  <rect x="520" y="325" width="600" height="68" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="3"/>
+  <text x="820" y="365" text-anchor="middle" class="okCode">.ds-app-logs-...-000003 (write index)</text>
+
+  <!-- Searches (aligned with upper two indices; fans out to all three) -->
+  <rect x="40" y="175" width="270" height="90" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="175" y="212" text-anchor="middle" class="node">Searches</text>
+  <text x="175" y="239" text-anchor="middle" class="sub">on app-logs</text>
+
+  <!-- Writes (aligned with write index) -->
+  <rect x="40" y="314" width="270" height="90" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="175" y="351" text-anchor="middle" class="white" font-size="18">Writes</text>
+  <text x="175" y="378" text-anchor="middle" class="whiteSub">to app-logs</text>
+
+  <!-- Search fan-out: trunk at x=400 from y=179 to y=300, then to 000003 via x=440 lane -->
+  <path d="M310 220 H400" class="trunk"/>
+  <path d="M400 179 V269" class="trunk"/>
+  <path d="M400 179 H515" class="line"/>
+  <path d="M400 269 H515" class="line"/>
+  <!-- third branch into the write index, entering above the write arrow -->
+  <path d="M400 220 V339 H515" class="line"/>
+
+  <!-- Write arrow straight into write index -->
+  <path d="M310 373 H515" class="line"/>
+  <text x="360" y="396" text-anchor="middle" class="edge">write</text>
+  <text x="352" y="205" text-anchor="middle" class="edge">fan out</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1450" height="410"
+     viewBox="0 0 1450 410"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Reciprocal Rank Fusion Flow</title>
+  <desc id="desc">A hybrid query runs a BM25 standard retriever and a semantic retriever in parallel. Their ranked lists are fused by RRF, summing 1/(60 + rank) per document, to produce a single ranked list led by Doc A.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .node { font: bold 17px Arial, sans-serif; fill: #1E293B; }
+      .sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .code { font: 14px monospace; fill: #334155; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1450" height="410" fill="#FFFFFF"/>
+
+  <text x="725" y="40" text-anchor="middle" class="heading">Reciprocal Rank Fusion (RRF)</text>
+  <text x="725" y="64" text-anchor="middle" class="subtitle">Documents that rank well in several lists rise to the top</text>
+
+  <!-- Query -->
+  <rect x="30" y="185" width="230" height="100" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="145" y="226" text-anchor="middle" class="white" font-size="18">Query</text>
+  <text x="145" y="254" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="13">Northline waterproof jacket</text>
+
+  <!-- Branch arrows -->
+  <path d="M260 235 H295 V150 H330" class="line"/>
+  <path d="M260 235 H295 V320 H330" class="line"/>
+
+  <!-- Lexical retriever -->
+  <rect x="335" y="105" width="250" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="460" y="143" text-anchor="middle" class="node">standard retriever</text>
+  <text x="460" y="170" text-anchor="middle" class="sub">BM25</text>
+
+  <!-- Semantic retriever -->
+  <rect x="335" y="275" width="250" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="460" y="313" text-anchor="middle" class="node">semantic retriever</text>
+  <text x="460" y="340" text-anchor="middle" class="sub">match on semantic_text</text>
+
+  <!-- Retriever to ranked list -->
+  <path d="M585 150 H625" class="line"/>
+  <path d="M585 320 H625" class="line"/>
+
+  <!-- Ranked list 1 -->
+  <rect x="630" y="95" width="210" height="110" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2"/>
+  <text x="735" y="127" text-anchor="middle" class="node">BM25 ranking</text>
+  <text x="735" y="152" text-anchor="middle" class="code">1. Doc A</text>
+  <text x="735" y="172" text-anchor="middle" class="code">2. Doc C</text>
+  <text x="735" y="192" text-anchor="middle" class="code">3. Doc D</text>
+
+  <!-- Ranked list 2 -->
+  <rect x="630" y="265" width="210" height="110" rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2"/>
+  <text x="735" y="297" text-anchor="middle" class="node">Semantic ranking</text>
+  <text x="735" y="322" text-anchor="middle" class="code">1. Doc B</text>
+  <text x="735" y="342" text-anchor="middle" class="code">2. Doc A</text>
+  <text x="735" y="362" text-anchor="middle" class="code">3. Doc E</text>
+
+  <!-- Lists to RRF -->
+  <path d="M840 150 H885 V225 H920" class="line"/>
+  <path d="M840 320 H885 V245 H920" class="line"/>
+
+  <!-- RRF diamond -->
+  <path d="M1065 150 L1210 235 L1065 320 L920 235 Z" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1065" y="222" text-anchor="middle" class="white" font-size="18">RRF</text>
+  <text x="1065" y="246" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="13">sum of</text>
+  <text x="1065" y="264" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="13">1/(60 + rank)</text>
+
+  <!-- RRF to output -->
+  <path d="M1210 235 H1250" class="line"/>
+
+  <!-- Output -->
+  <rect x="1255" y="170" width="170" height="130" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text x="1340" y="205" text-anchor="middle" class="node">Fused results</text>
+  <text x="1340" y="233" text-anchor="middle" class="code">1. Doc A</text>
+  <text x="1340" y="253" text-anchor="middle" class="code">2. Doc B</text>
+  <text x="1340" y="273" text-anchor="middle" class="code">3. Doc C ...</text>
+</svg>

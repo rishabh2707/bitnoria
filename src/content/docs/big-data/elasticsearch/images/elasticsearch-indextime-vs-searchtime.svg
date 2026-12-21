@@ -1,0 +1,198 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="600"
+     viewBox="0 0 1100 600"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Index Time and Search Time Analysis</title>
+  <desc id="desc">
+    A document containing Notebooks is processed by the product_text
+    analyzer and indexed as notebook. A query for laptops is processed
+    by the product_search analyzer into laptop and notebook tokens,
+    which are matched against the index.
+  </desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #1E293B;
+      }
+      .heading {
+        font-size: 27px;
+        font-weight: 700;
+      }
+      .node-title {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .node-sub {
+        font-size: 15px;
+        fill: #64748B;
+      }
+      .label {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .arrow {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <rect width="1100" height="600" fill="#FFFFFF"/>
+
+  <text x="550" y="48" text-anchor="middle" class="heading">
+    Elasticsearch: Index Time vs Search Time
+  </text>
+
+  <!-- Index time section -->
+  <rect x="35" y="85" width="1030" height="190"
+        rx="16" fill="#F8FAFC" stroke="#BFDBFE" stroke-width="1.5"/>
+
+  <text x="65" y="120" font-size="17" font-weight="700"
+        fill="#1D4ED8">
+    INDEX TIME
+  </text>
+
+  <!-- Document -->
+  <g filter="url(#shadow)">
+    <rect x="75" y="155" width="220" height="85"
+          rx="12" fill="url(#blue)" stroke="#93C5FD" stroke-width="2"/>
+  </g>
+  <text x="185" y="188" text-anchor="middle" class="node-title">
+    Document
+  </text>
+  <text x="185" y="215" text-anchor="middle" class="node-sub">
+    "Notebooks"
+  </text>
+
+  <!-- Analyzer label -->
+  <path d="M295 198 H435" class="arrow"/>
+  <rect x="305" y="145" width="125" height="35"
+        rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="367" y="168" text-anchor="middle"
+        class="label" fill="#1D4ED8">
+    product_text
+  </text>
+
+  <!-- Index -->
+  <g filter="url(#shadow)">
+    <rect x="455" y="155" width="260" height="85"
+          rx="12" fill="url(#green)" stroke="#6EE7B7" stroke-width="2"/>
+  </g>
+  <text x="585" y="188" text-anchor="middle" class="node-title">
+    Index
+  </text>
+  <text x="585" y="215" text-anchor="middle" class="node-sub">
+    Token: notebook
+  </text>
+
+  <!-- Indexed token note -->
+  <rect x="775" y="155" width="240" height="85"
+        rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="895" y="188" text-anchor="middle"
+        font-size="15" font-weight="600" fill="#047857">
+    Normalized term
+  </text>
+  <text x="895" y="216" text-anchor="middle"
+        font-size="20" font-weight="700" fill="#047857">
+    notebook
+  </text>
+
+  <!-- Search time section -->
+  <rect x="35" y="310" width="1030" height="225"
+        rx="16" fill="#F8FAFC" stroke="#C4B5FD" stroke-width="1.5"/>
+
+  <text x="65" y="345" font-size="17" font-weight="700"
+        fill="#6D28D9">
+    SEARCH TIME
+  </text>
+
+  <!-- Query -->
+  <g filter="url(#shadow)">
+    <rect x="75" y="390" width="200" height="85"
+          rx="12" fill="url(#blue)" stroke="#93C5FD" stroke-width="2"/>
+  </g>
+  <text x="175" y="423" text-anchor="middle" class="node-title">
+    Query
+  </text>
+  <text x="175" y="450" text-anchor="middle" class="node-sub">
+    "laptops"
+  </text>
+
+  <!-- Search analyzer -->
+  <path d="M275 432 H405" class="arrow"/>
+  <rect x="285" y="375" width="115" height="35"
+        rx="8" fill="#F5F3FF" stroke="#C4B5FD"/>
+  <text x="342" y="398" text-anchor="middle"
+        font-size="14" font-weight="600" fill="#6D28D9">
+    product_search
+  </text>
+
+  <!-- Search tokens -->
+  <g filter="url(#shadow)">
+    <rect x="425" y="390" width="220" height="85"
+          rx="12" fill="url(#purple)" stroke="#C4B5FD" stroke-width="2"/>
+  </g>
+  <text x="535" y="421" text-anchor="middle" class="node-title">
+    Search tokens
+  </text>
+  <text x="535" y="451" text-anchor="middle"
+        font-size="16" font-weight="600" fill="#6D28D9">
+    laptop, notebook
+  </text>
+
+  <!-- Arrow to index -->
+  <path d="M645 432 H755" class="arrow"/>
+
+  <!-- Match -->
+  <g filter="url(#shadow)">
+    <rect x="775" y="390" width="240" height="85"
+          rx="12" fill="url(#green)" stroke="#6EE7B7" stroke-width="2"/>
+  </g>
+  <text x="895" y="423" text-anchor="middle" class="node-title">
+    Index matching
+  </text>
+  <text x="895" y="450" text-anchor="middle" class="node-sub">
+    Matches "notebook"
+  </text>
+
+  <!-- Bottom note -->
+  <rect x="185" y="555" width="730" height="32"
+        rx="8" fill="#F1F5F9"/>
+  <text x="550" y="577" text-anchor="middle"
+        font-size="14" font-weight="600" fill="#475569">
+    Index-time and search-time analyzers can normalize terms differently.
+  </text>
+
+</svg>

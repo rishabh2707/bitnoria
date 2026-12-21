@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1450" height="560"
+     viewBox="0 0 1450 560"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Query Analysis and Document Matching</title>
+  <desc id="desc">A search query is analyzed into wireless and headphones terms. Posting lists identify matching documents, which are combined and scored into ranked results.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading {
+        font: bold 27px Arial, sans-serif;
+        fill: #0F172A;
+      }
+      .node {
+        font: bold 18px Arial, sans-serif;
+        fill: #1E293B;
+      }
+      .sub {
+        font: 14px Arial, sans-serif;
+        fill: #475569;
+      }
+      .code {
+        font: 15px monospace;
+        fill: #334155;
+      }
+      .white {
+        fill: #FFFFFF;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+      }
+      .line {
+        stroke: #64748B;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <rect width="1450" height="560" fill="#FFFFFF"/>
+
+  <text x="725" y="55" text-anchor="middle" class="heading">
+    Elasticsearch: Query Analysis and Document Matching
+  </text>
+
+  <!-- Search Query -->
+  <rect x="30" y="250" width="205" height="100"
+        rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="132" y="290" text-anchor="middle"
+        class="white" font-size="19">Search Query</text>
+  <text x="132" y="322" text-anchor="middle"
+        fill="#FFFFFF" font-family="monospace" font-size="15">"wireless headphones"</text>
+
+  <!-- Query Analysis -->
+  <path d="M235 300 H280" class="line"/>
+  <rect x="285" y="250" width="180" height="100"
+        rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="375" y="292" text-anchor="middle" class="node">Analyze Query</text>
+  <text x="375" y="320" text-anchor="middle" class="sub">Tokenization</text>
+
+  <!-- Analysis branches -->
+  <path d="M465 300 H505 V170 H540" class="line"/>
+  <path d="M465 300 H505 V430 H540" class="line"/>
+
+  <!-- Term 1 -->
+  <rect x="545" y="125" width="170" height="90"
+        rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2"/>
+  <text x="630" y="162" text-anchor="middle" class="node">Term 1</text>
+  <text x="630" y="190" text-anchor="middle" class="code">wireless</text>
+
+  <!-- Term 2 -->
+  <rect x="545" y="385" width="170" height="90"
+        rx="12" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2"/>
+  <text x="630" y="422" text-anchor="middle" class="node">Term 2</text>
+  <text x="630" y="450" text-anchor="middle" class="code">headphones</text>
+
+  <!-- Terms to posting lists -->
+  <path d="M715 170 H760" class="line"/>
+  <path d="M715 430 H760" class="line"/>
+
+  <!-- Posting List 1 -->
+  <rect x="765" y="125" width="180" height="90"
+        rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="855" y="162" text-anchor="middle" class="node">Posting List</text>
+  <text x="855" y="190" text-anchor="middle" class="code">Docs: 1, 3</text>
+
+  <!-- Posting List 2 -->
+  <rect x="765" y="385" width="180" height="90"
+        rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="855" y="422" text-anchor="middle" class="node">Posting List</text>
+  <text x="855" y="450" text-anchor="middle" class="code">Docs: 1, 2</text>
+
+  <!-- Posting lists to scoring -->
+  <path d="M945 170 H985 V275 H1020" class="line"/>
+  <path d="M945 430 H985 V325 H1020" class="line"/>
+
+  <!-- Combine and Score -->
+  <rect x="1025" y="245" width="170" height="110"
+        rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1110" y="293" text-anchor="middle"
+        class="white" font-size="18">Combine &amp;</text>
+  <text x="1110" y="319" text-anchor="middle"
+        class="white" font-size="18">Score</text>
+
+  <!-- Ranked results -->
+  <path d="M1195 300 H1225" class="line"/>
+  <rect x="1230" y="235" width="195" height="130"
+        rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text x="1327" y="275" text-anchor="middle" class="node">Ranked Results</text>
+  <text x="1327" y="308" text-anchor="middle" class="code">Doc 1: both terms</text>
+  <text x="1327" y="334" text-anchor="middle" class="code">Docs 2, 3: one</text>
+
+</svg>

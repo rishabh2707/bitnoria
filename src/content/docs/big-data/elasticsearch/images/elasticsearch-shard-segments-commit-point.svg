@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Elasticsearch Shard Segments and Commit Point</title>
+  <desc id="desc">A products shard is one Lucene index. Its commit point, segments_N, lists the committed segments _a and _b, while segment _c is refreshed and searchable but not yet in the commit point. The shard is linked to its translog generations.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 27px Arial, sans-serif; fill: #0F172A; text-anchor: middle; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; text-anchor: middle; }
+      .group { font: bold 15px Arial, sans-serif; fill: #475569; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; text-anchor: middle; }
+      .whiteMono { fill: #FFFFFF; font-family: monospace; font-size: 15px; text-anchor: middle; }
+      .okTitle { font: bold 18px monospace; fill: #166534; text-anchor: middle; }
+      .okSub { font: 14px Arial, sans-serif; fill: #166534; text-anchor: middle; }
+      .warnTitle { font: bold 18px monospace; fill: #9A3412; text-anchor: middle; }
+      .warnSub { font: 14px Arial, sans-serif; fill: #9A3412; text-anchor: middle; }
+      .node { font: bold 18px Arial, sans-serif; fill: #9A3412; text-anchor: middle; }
+      .label { font: 14px Arial, sans-serif; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .link { stroke: #64748B; stroke-width: 2.5; fill: none; stroke-dasharray: 8 6; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" fill="#FFFFFF"/>
+
+  <text class="heading" x="600" y="46">Elasticsearch: Shard Segments and Commit Point</text>
+  <text class="subtitle" x="600" y="72">A shard is one Lucene index: immutable segments, a commit point, and a translog protecting uncommitted writes</text>
+
+  <!-- Shard group -->
+  <rect x="50" y="100" width="1100" height="280" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text class="group" x="75" y="130">products shard 0 (Lucene index)</text>
+
+  <!-- Commit point -->
+  <rect x="250" y="150" width="300" height="76" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text class="white" x="400" y="181" font-size="18">Commit point</text>
+  <text class="whiteMono" x="400" y="207">segments_N</text>
+
+  <!-- Commit arrows to committed segments -->
+  <path class="line" d="M330 226 V262 H230 V288"/>
+  <path class="line" d="M470 226 V262 H570 V288"/>
+
+  <!-- Segment _a -->
+  <rect x="100" y="290" width="260" height="76" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text class="okTitle" x="230" y="320">Segment _a</text>
+  <text class="okSub" x="230" y="346">committed</text>
+
+  <!-- Segment _b -->
+  <rect x="440" y="290" width="260" height="76" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text class="okTitle" x="570" y="320">Segment _b</text>
+  <text class="okSub" x="570" y="346">committed</text>
+
+  <!-- Segment _c (dashed, not committed) -->
+  <rect x="820" y="290" width="290" height="76" rx="12" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <text class="warnTitle" x="965" y="320">Segment _c</text>
+  <text class="warnSub" x="965" y="346">refreshed, not committed</text>
+
+  <!-- Note for _c -->
+  <rect x="820" y="156" width="290" height="64" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <text class="warnSub" x="965" y="182" font-size="13">Searchable, but not in the commit point.</text>
+  <text class="warnSub" x="965" y="202" font-size="13">Protected by the translog until a flush.</text>
+  <path d="M965 220 V288" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/>
+
+  <!-- Shard to Translog: undirected, dashed link -->
+  <path class="link" d="M600 380 V430"/>
+
+  <!-- Translog -->
+  <rect x="440" y="432" width="320" height="64" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text class="node" x="600" y="470">Translog generation(s)</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1130" height="400"
+     viewBox="0 0 1130 400"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Hybrid Search Rerank Pipeline</title>
+  <desc id="desc">The top 50 BM25 results and the top 50 semantic results are fused with RRF, the fused top 50 are re-scored by a reranker, and the final top 10 results are returned.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto"
+            markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 26px Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #64748B; }
+      .node { font: bold 17px Arial, sans-serif; fill: #1E293B; }
+      .sub { font: 14px Arial, sans-serif; fill: #475569; }
+      .white { fill: #FFFFFF; font-family: Arial, sans-serif; font-weight: bold; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1130" height="400" fill="#FFFFFF"/>
+
+  <text x="565" y="40" text-anchor="middle" class="heading">Hybrid Search with Reranking</text>
+  <text x="565" y="64" text-anchor="middle" class="subtitle">Rerank only the top window; latency grows with rank_window_size</text>
+
+  <!-- BM25 -->
+  <rect x="30" y="110" width="220" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="140" y="148" text-anchor="middle" class="node">BM25</text>
+  <text x="140" y="175" text-anchor="middle" class="sub">top 50</text>
+
+  <!-- Semantic -->
+  <rect x="30" y="250" width="220" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="140" y="288" text-anchor="middle" class="node">Semantic</text>
+  <text x="140" y="315" text-anchor="middle" class="sub">top 50</text>
+
+  <!-- to fusion -->
+  <path d="M250 155 H290 V215 H325" class="line"/>
+  <path d="M250 295 H290 V235 H325" class="line"/>
+
+  <!-- RRF fusion -->
+  <rect x="330" y="175" width="220" height="100" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="440" y="218" text-anchor="middle" class="white" font-size="18">RRF fusion</text>
+  <text x="440" y="246" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14">merge by rank</text>
+
+  <path d="M550 225 H600" class="line"/>
+
+  <!-- Reranker -->
+  <rect x="605" y="175" width="220" height="100" rx="14" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="715" y="218" text-anchor="middle" class="white" font-size="18">Reranker</text>
+  <text x="715" y="246" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14">on top 50</text>
+
+  <path d="M825 225 H875" class="line"/>
+
+  <!-- Final -->
+  <rect x="880" y="165" width="220" height="120" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <text x="990" y="213" text-anchor="middle" class="node">Final results</text>
+  <text x="990" y="242" text-anchor="middle" class="sub">top 10</text>
+</svg>

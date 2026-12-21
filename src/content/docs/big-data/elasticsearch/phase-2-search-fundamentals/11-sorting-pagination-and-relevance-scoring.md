@@ -98,15 +98,7 @@ GET /products/_search
 
 This works well for the first few pages, but it gets expensive deep in the results. To return hits 10,000–10,010, **every shard** must find its own top 10,010 hits, and the coordinating node must merge and sort all of them, only to throw most of them away.
 
-```mermaid
-flowchart LR
-  C["Coordinating node<br/>from=10000, size=10"] --> S1["Shard 1: top 10,010"]
-  C --> S2["Shard 2: top 10,010"]
-  C --> S3["Shard 3: top 10,010"]
-  S1 --> M["Merge 30,030 → keep 10"]
-  S2 --> M
-  S3 --> M
-```
+![Elasticsearch Deep Pagination across shards](../images/elasticsearch-deep-pagination-across-shards.svg)
 
 For this reason, `from + size` cannot exceed the `index.max_result_window` index setting, which defaults to **10,000**. Raising the limit is possible but rarely the right fix.
 

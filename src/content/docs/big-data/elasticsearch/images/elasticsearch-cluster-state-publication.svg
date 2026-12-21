@@ -1,0 +1,285 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1500" height="1050"
+     viewBox="0 0 1500 1050"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Elasticsearch Cluster State Publication Sequence</title>
+  <desc id="desc">Sequence diagram showing a client creating an index, the elected master publishing and committing a new cluster state to data nodes, shard allocation, and returning an acknowledgement.</desc>
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5"
+                    flood-color="#64748B" flood-opacity="0.12"/>
+    </filter>
+
+    <marker id="arrowBlue" markerWidth="9" markerHeight="9"
+            refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#2563EB"/>
+    </marker>
+
+    <marker id="arrowGreen" markerWidth="9" markerHeight="9"
+            refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#059669"/>
+    </marker>
+
+    <marker id="arrowPurple" markerWidth="9" markerHeight="9"
+            refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#7C3AED"/>
+    </marker>
+
+    <marker id="arrowOrange" markerWidth="9" markerHeight="9"
+            refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1500" height="1050" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="750" y="45" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="29"
+        font-weight="700" fill="#0F172A">
+    Elasticsearch Cluster State Publication
+  </text>
+
+  <text x="750" y="75" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="16"
+        fill="#64748B">
+    Sequence of events when creating a new index
+  </text>
+
+  <!-- Participant headers -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="110" width="200" height="65" rx="12"
+          fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="390" y="110" width="200" height="65" rx="12"
+          fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2"/>
+    <rect x="715" y="110" width="200" height="65" rx="12"
+          fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+    <rect x="1040" y="110" width="200" height="65" rx="12"
+          fill="#FFEDD5" stroke="#F97316" stroke-width="2"/>
+  </g>
+
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="165" y="149" font-size="20" font-weight="700" fill="#1E40AF">Client</text>
+    <text x="490" y="149" font-size="20" font-weight="700" fill="#6D28D9">Elected master</text>
+    <text x="815" y="149" font-size="20" font-weight="700" fill="#047857">Data node 1</text>
+    <text x="1140" y="149" font-size="20" font-weight="700" fill="#C2410C">Data node 2</text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#94A3B8" stroke-width="2" stroke-dasharray="7 7">
+    <line x1="165" y1="175" x2="165" y2="935"/>
+    <line x1="490" y1="175" x2="490" y2="935"/>
+    <line x1="815" y1="175" x2="815" y2="935"/>
+    <line x1="1140" y1="175" x2="1140" y2="935"/>
+  </g>
+
+  <!-- Step 1: Client creates index -->
+  <circle cx="45" cy="218" r="15" fill="#2563EB"/>
+  <text x="45" y="223" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+
+  <line x1="165" y1="218" x2="490" y2="218"
+        stroke="#2563EB" stroke-width="2.5"
+        marker-end="url(#arrowBlue)"/>
+
+  <rect x="235" y="185" width="190" height="25" rx="5" fill="#DBEAFE"/>
+  <text x="330" y="202" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="600" fill="#1E40AF">
+    PUT /products
+  </text>
+
+  <text x="330" y="245" text-anchor="middle"
+        font-family="Arial" font-size="12" fill="#64748B">
+    Create index request
+  </text>
+
+  <!-- Step 2: Build cluster state -->
+  <circle cx="45" cy="295" r="15" fill="#7C3AED"/>
+  <text x="45" y="300" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+
+  <rect x="515" y="267" width="250" height="58" rx="10"
+        fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.5"/>
+
+  <text x="640" y="290" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="700" fill="#6D28D9">
+    Build new cluster state
+  </text>
+  <text x="640" y="311" text-anchor="middle"
+        font-family="Arial" font-size="13" fill="#475569">
+    Metadata + routing table
+  </text>
+
+  <path d="M490 265 h35 v62 h-35"
+        fill="none" stroke="#7C3AED" stroke-width="2"
+        stroke-linecap="round"/>
+
+  <!-- Step 3: Publish state to Data Node 1 -->
+  <circle cx="45" cy="385" r="15" fill="#2563EB"/>
+  <text x="45" y="390" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+
+  <line x1="490" y1="385" x2="815" y2="385"
+        stroke="#2563EB" stroke-width="2.5"
+        marker-end="url(#arrowBlue)"/>
+
+  <rect x="560" y="352" width="185" height="25" rx="5" fill="#DBEAFE"/>
+  <text x="652" y="369" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="600" fill="#1E40AF">
+    Publish cluster state vN
+  </text>
+
+  <!-- Step 4: Publish state to Data Node 2 -->
+  <circle cx="45" cy="440" r="15" fill="#2563EB"/>
+  <text x="45" y="445" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+
+  <line x1="490" y1="440" x2="1140" y2="440"
+        stroke="#2563EB" stroke-width="2.5"
+        marker-end="url(#arrowBlue)"/>
+
+  <rect x="725" y="407" width="185" height="25" rx="5" fill="#DBEAFE"/>
+  <text x="817" y="424" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="600" fill="#1E40AF">
+    Publish cluster state vN
+  </text>
+
+  <!-- Step 5: Data node 1 acknowledgement -->
+  <circle cx="45" cy="505" r="15" fill="#059669"/>
+  <text x="45" y="510" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
+
+  <line x1="815" y1="505" x2="490" y2="505"
+        stroke="#059669" stroke-width="2.5"
+        stroke-dasharray="8 5" marker-end="url(#arrowGreen)"/>
+
+  <text x="650" y="493" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="600" fill="#047857">
+    Ack
+  </text>
+
+  <!-- Step 6: Data node 2 acknowledgement -->
+  <circle cx="45" cy="560" r="15" fill="#059669"/>
+  <text x="45" y="565" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">6</text>
+
+  <line x1="1140" y1="560" x2="490" y2="560"
+        stroke="#059669" stroke-width="2.5"
+        stroke-dasharray="8 5" marker-end="url(#arrowGreen)"/>
+
+  <text x="820" y="548" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="600" fill="#047857">
+    Ack
+  </text>
+
+  <!-- Phase divider -->
+  <line x1="65" y1="605" x2="1240" y2="605"
+        stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <rect x="585" y="591" width="210" height="28" rx="14"
+        fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="690" y="610" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#475569">
+    COMMIT &amp; ALLOCATION
+  </text>
+
+  <!-- Step 7: Commit to Data Node 1 -->
+  <circle cx="45" cy="660" r="15" fill="#7C3AED"/>
+  <text x="45" y="665" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">7</text>
+
+  <line x1="490" y1="660" x2="815" y2="660"
+        stroke="#7C3AED" stroke-width="2.5"
+        marker-end="url(#arrowPurple)"/>
+
+  <rect x="570" y="627" width="165" height="25" rx="5" fill="#EDE9FE"/>
+  <text x="652" y="644" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="600" fill="#6D28D9">
+    Commit vN
+  </text>
+
+  <!-- Step 8: Commit to Data Node 2 -->
+  <circle cx="45" cy="715" r="15" fill="#7C3AED"/>
+  <text x="45" y="720" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">8</text>
+
+  <line x1="490" y1="715" x2="1140" y2="715"
+        stroke="#7C3AED" stroke-width="2.5"
+        marker-end="url(#arrowPurple)"/>
+
+  <rect x="730" y="682" width="165" height="25" rx="5" fill="#EDE9FE"/>
+  <text x="812" y="699" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="600" fill="#6D28D9">
+    Commit vN
+  </text>
+
+  <!-- Step 9: Create shard copies on Node 1 -->
+  <circle cx="45" cy="785" r="15" fill="#EA580C"/>
+  <text x="45" y="790" text-anchor="middle"
+        font-family="Arial" font-size="13" font-weight="700" fill="#FFFFFF">9</text>
+
+  <path d="M815 775 h35 v48 h-35"
+        fill="none" stroke="#EA580C" stroke-width="2"
+        stroke-linecap="round"/>
+
+  <rect x="865" y="773" width="235" height="52" rx="9"
+        fill="#FFF7ED" stroke="#FDBA74"/>
+
+  <text x="982" y="794" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="700" fill="#C2410C">
+    Create assigned shard
+  </text>
+  <text x="982" y="813" text-anchor="middle"
+        font-family="Arial" font-size="13" fill="#9A3412">
+    copies on Node 1
+  </text>
+
+  <!-- Step 10: Create shard copies on Node 2 -->
+  <circle cx="45" cy="855" r="15" fill="#EA580C"/>
+  <text x="45" y="860" text-anchor="middle"
+        font-family="Arial" font-size="12" font-weight="700" fill="#FFFFFF">10</text>
+
+  <path d="M1140 845 h35 v48 h-35"
+        fill="none" stroke="#EA580C" stroke-width="2"
+        stroke-linecap="round"/>
+
+  <rect x="935" y="843" width="235" height="52" rx="9"
+        fill="#FFF7ED" stroke="#FDBA74"/>
+
+  <text x="1052" y="864" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="700" fill="#C2410C">
+    Create assigned shard
+  </text>
+  <text x="1052" y="883" text-anchor="middle"
+        font-family="Arial" font-size="13" fill="#9A3412">
+    copies on Node 2
+  </text>
+
+  <!-- Step 11: Client acknowledgement -->
+  <circle cx="45" cy="950" r="15" fill="#059669"/>
+  <text x="45" y="955" text-anchor="middle"
+        font-family="Arial" font-size="12" font-weight="700" fill="#FFFFFF">11</text>
+
+  <line x1="490" y1="950" x2="165" y2="950"
+        stroke="#059669" stroke-width="2.5"
+        stroke-dasharray="8 5" marker-end="url(#arrowGreen)"/>
+
+  <rect x="235" y="915" width="190" height="25" rx="5" fill="#D1FAE5"/>
+  <text x="330" y="932" text-anchor="middle"
+        font-family="Arial" font-size="14" font-weight="700" fill="#047857">
+    acknowledged: true
+  </text>
+
+  <!-- Footer -->
+  <text x="750" y="1015" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="15"
+        fill="#64748B">
+    Master coordinates cluster state publication; data nodes apply the committed state and perform shard allocation.
+  </text>
+
+</svg>
