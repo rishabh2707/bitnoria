@@ -3,8 +3,7 @@ import starlight from '@astrojs/starlight';
 import rehypeMermaid from 'rehype-mermaid';
 
 export default defineConfig({
-  site: 'https://rishabh2707.github.io',
-  base: '/bitnoria',
+  site: 'https://bitnoria.in',
 
   integrations: [
     starlight({
