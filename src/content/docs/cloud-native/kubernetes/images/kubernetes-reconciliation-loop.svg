@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="460"
+     viewBox="0 0 1200 460"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">The Reconciliation Loop</title>
+  <desc id="desc">Kubernetes continuously compares the desired state you declare with the actual state and acts on any difference.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="460" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">The Reconciliation Loop</text>
+
+  <rect x="50" y="150" width="230" height="110" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="165.0" y="188" text-anchor="middle" class="node" style="fill:#3B0764">Desired state</text>
+  <text x="165.0" y="215" text-anchor="middle" class="sub" style="fill:#6D28D9">your YAML</text>
+  <text x="165.0" y="235" text-anchor="middle" class="sub" style="fill:#6D28D9">(replicas: 3)</text>
+  <rect x="370" y="150" width="240" height="110" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="490.0" y="188" text-anchor="middle" class="node" style="fill:#FFFFFF">Controller</text>
+  <text x="490.0" y="215" text-anchor="middle" class="sub" style="fill:#DBEAFE">compares desired</text>
+  <text x="490.0" y="235" text-anchor="middle" class="sub" style="fill:#DBEAFE">vs actual</text>
+  <rect x="700" y="150" width="230" height="110" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="815.0" y="188" text-anchor="middle" class="node" style="fill:#7C2D12">Take action</text>
+  <text x="815.0" y="215" text-anchor="middle" class="sub" style="fill:#9A3412">create, delete,</text>
+  <text x="815.0" y="235" text-anchor="middle" class="sub" style="fill:#9A3412">or restart Pods</text>
+  <rect x="990" y="150" width="170" height="110" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1075.0" y="188" text-anchor="middle" class="node" style="fill:#064E3B">Actual state</text>
+  <text x="1075.0" y="215" text-anchor="middle" class="sub" style="fill:#047857">what is</text>
+  <text x="1075.0" y="235" text-anchor="middle" class="sub" style="fill:#047857">running now</text>
+  <path d="M280 205 H366" class="line"/>
+  <path d="M610 205 H696" class="line"/>
+  <text x="653" y="190" text-anchor="middle" class="label">difference</text>
+  <path d="M930 205 H986" class="line"/>
+  <path d="M1075 260 V330 H490 V264" class="line"/>
+  <text x="780" y="322" text-anchor="middle" class="label">observe continuously</text>
+  <text x="600" y="410" text-anchor="middle" class="note">Example: desired = 3 replicas, actual = 2  →  the controller starts 1 new Pod.</text>
+</svg>

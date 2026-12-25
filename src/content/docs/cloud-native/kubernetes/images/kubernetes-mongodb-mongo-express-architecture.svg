@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="790"
+     viewBox="0 0 1100 790"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Project Architecture: MongoDB + Mongo Express</title>
+  <desc id="desc">A browser reaches Mongo Express through an external Service; Mongo Express reaches MongoDB through an internal Service, using a ConfigMap and Secret.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="790" fill="#FFFFFF"/>
+
+  <text x="550" y="52" text-anchor="middle" class="heading">Project Architecture: MongoDB + Mongo Express</text>
+
+  <rect x="420" y="75" width="260" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="550.0" y="111" text-anchor="middle" class="node" style="fill:#0F172A">Browser</text>
+  <rect x="390" y="190" width="320" height="85" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="550.0" y="216" text-anchor="middle" class="node" style="fill:#7C2D12">mongo-express-service</text>
+  <text x="550.0" y="242" text-anchor="middle" class="sub" style="fill:#9A3412">external • LoadBalancer</text>
+  <text x="550.0" y="262" text-anchor="middle" class="sub" style="fill:#9A3412">8081 → nodePort 30000</text>
+  <rect x="390" y="330" width="320" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="550.0" y="363" text-anchor="middle" class="node" style="fill:#064E3B">Pod: mongo-express</text>
+  <text x="550.0" y="390" text-anchor="middle" class="sub" style="fill:#047857">web admin UI on 8081</text>
+  <rect x="790" y="310" width="270" height="60" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="925.0" y="333" text-anchor="middle" class="node" style="fill:#3B0764">ConfigMap</text>
+  <text x="925.0" y="360" text-anchor="middle" class="sub" style="fill:#6D28D9">database_url</text>
+  <rect x="790" y="385" width="270" height="60" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="925.0" y="408" text-anchor="middle" class="node" style="fill:#3B0764">Secret</text>
+  <text x="925.0" y="435" text-anchor="middle" class="sub" style="fill:#6D28D9">username / password</text>
+  <rect x="390" y="500" width="320" height="80" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="550.0" y="533" text-anchor="middle" class="node" style="fill:#1E293B">mongodb-service</text>
+  <text x="550.0" y="560" text-anchor="middle" class="sub" style="fill:#475569">internal • ClusterIP 27017</text>
+  <rect x="390" y="650" width="320" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="550.0" y="683" text-anchor="middle" class="node" style="fill:#064E3B">Pod: mongodb</text>
+  <text x="550.0" y="710" text-anchor="middle" class="sub" style="fill:#047857">MongoDB on 27017</text>
+  <path d="M550 135 V186" class="line"/>
+  <text x="565" y="167" text-anchor="start" class="label">http://&lt;minikube-ip&gt;:30000</text>
+  <path d="M550 275 V326" class="line"/>
+  <path d="M550 410 V496" class="line"/>
+  <text x="535" y="458" text-anchor="end" class="label">mongodb://mongodb-service:27017</text>
+  <path d="M550 580 V646" class="line"/>
+  <path d="M790 340 H714" class="line dashed"/>
+  <path d="M790 415 H760 V690 H714" class="line dashed"/>
+</svg>

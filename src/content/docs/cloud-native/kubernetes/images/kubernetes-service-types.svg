@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="500"
+     viewBox="0 0 1200 500"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Service Types Build on Each Other</title>
+  <desc id="desc">A LoadBalancer Service includes a NodePort, which includes a ClusterIP, in front of the Pods.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="500" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">Service Types Build on Each Other</text>
+
+  <rect x="60" y="90" width="1080" height="370" rx="16" fill="none" stroke="#FDBA74" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="78" y="118" class="group" fill="#C2410C">LoadBalancer: cloud load balancer with an external IP</text>
+  <rect x="105" y="150" width="990" height="285" rx="16" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="123" y="178" class="group" fill="#6D28D9">NodePort: port 30000–32767 opened on every node</text>
+  <rect x="150" y="210" width="900" height="200" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="168" y="238" class="group" fill="#1D4ED8">ClusterIP (default): internal virtual IP and DNS name</text>
+  <rect x="240" y="280" width="200" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="340.0" y="326" text-anchor="middle" class="node" style="fill:#064E3B">Pod 1</text>
+  <rect x="510" y="280" width="200" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="610.0" y="326" text-anchor="middle" class="node" style="fill:#064E3B">Pod 2</text>
+  <rect x="780" y="280" width="200" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="880.0" y="326" text-anchor="middle" class="node" style="fill:#064E3B">Pod 3</text>
+</svg>

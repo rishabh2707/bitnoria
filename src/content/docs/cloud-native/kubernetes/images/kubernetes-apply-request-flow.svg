@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="600"
+     viewBox="0 0 1200 600"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">What Happens on kubectl apply</title>
+  <desc id="desc">The request travels from kubectl to the API server and etcd, through the controllers and scheduler, to the kubelet that starts the containers.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">What Happens on kubectl apply</text>
+
+  <rect x="50" y="110" width="250" height="110" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="175.0" y="148" text-anchor="middle" class="node" style="fill:#0F172A">1. kubectl apply</text>
+  <text x="175.0" y="175" text-anchor="middle" class="sub" style="fill:#475569">sends the</text>
+  <text x="175.0" y="195" text-anchor="middle" class="sub" style="fill:#475569">Deployment YAML</text>
+  <rect x="335" y="110" width="250" height="110" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="460.0" y="148" text-anchor="middle" class="node" style="fill:#FFFFFF">2. API Server</text>
+  <text x="460.0" y="175" text-anchor="middle" class="sub" style="fill:#DBEAFE">authenticates, authorizes,</text>
+  <text x="460.0" y="195" text-anchor="middle" class="sub" style="fill:#DBEAFE">validates</text>
+  <rect x="620" y="110" width="250" height="110" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="745.0" y="148" text-anchor="middle" class="node" style="fill:#3B0764">3. etcd</text>
+  <text x="745.0" y="175" text-anchor="middle" class="sub" style="fill:#6D28D9">stores the</text>
+  <text x="745.0" y="195" text-anchor="middle" class="sub" style="fill:#6D28D9">Deployment object</text>
+  <rect x="905" y="110" width="250" height="110" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="1030.0" y="148" text-anchor="middle" class="node" style="fill:#3B0764">4. Deployment ctrl</text>
+  <text x="1030.0" y="175" text-anchor="middle" class="sub" style="fill:#6D28D9">creates a</text>
+  <text x="1030.0" y="195" text-anchor="middle" class="sub" style="fill:#6D28D9">ReplicaSet</text>
+  <rect x="50" y="330" width="250" height="110" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="175.0" y="368" text-anchor="middle" class="node" style="fill:#064E3B">8. Pod Running</text>
+  <text x="175.0" y="395" text-anchor="middle" class="sub" style="fill:#047857">status reported</text>
+  <text x="175.0" y="415" text-anchor="middle" class="sub" style="fill:#047857">back to the API</text>
+  <rect x="335" y="330" width="250" height="110" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="460.0" y="368" text-anchor="middle" class="node" style="fill:#1E293B">7. kubelet</text>
+  <text x="460.0" y="395" text-anchor="middle" class="sub" style="fill:#475569">starts containers</text>
+  <text x="460.0" y="415" text-anchor="middle" class="sub" style="fill:#475569">via the runtime</text>
+  <rect x="620" y="330" width="250" height="110" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="745.0" y="368" text-anchor="middle" class="node" style="fill:#3B0764">6. Scheduler</text>
+  <text x="745.0" y="395" text-anchor="middle" class="sub" style="fill:#6D28D9">assigns each Pod</text>
+  <text x="745.0" y="415" text-anchor="middle" class="sub" style="fill:#6D28D9">to a node</text>
+  <rect x="905" y="330" width="250" height="110" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="1030.0" y="368" text-anchor="middle" class="node" style="fill:#3B0764">5. ReplicaSet ctrl</text>
+  <text x="1030.0" y="395" text-anchor="middle" class="sub" style="fill:#6D28D9">creates 3</text>
+  <text x="1030.0" y="415" text-anchor="middle" class="sub" style="fill:#6D28D9">Pod objects</text>
+  <path d="M300 165 H331" class="line"/>
+  <path d="M905 385 H874" class="line"/>
+  <path d="M585 165 H616" class="line"/>
+  <path d="M620 385 H589" class="line"/>
+  <path d="M870 165 H901" class="line"/>
+  <path d="M335 385 H304" class="line"/>
+  <path d="M1030 220 V326" class="line"/>
+  <text x="600" y="520" text-anchor="middle" class="note">Every component talks only to the API server, and etcd is the source of truth.</text>
+</svg>

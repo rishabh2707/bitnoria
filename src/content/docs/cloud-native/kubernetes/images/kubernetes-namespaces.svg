@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="470"
+     viewBox="0 0 1200 470"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Namespaces: Virtual Clusters Inside a Cluster</title>
+  <desc id="desc">One cluster contains database, frontend and monitoring namespaces; Pods reach Services in other namespaces by service.namespace.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="470" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">Namespaces: Virtual Clusters Inside a Cluster</text>
+
+  <rect x="40" y="85" width="1120" height="320" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="58" y="113" class="group" fill="#475569">Cluster</text>
+  <rect x="70" y="135" width="340" height="240" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="88" y="163" class="group" fill="#1D4ED8">Namespace: database</text>
+  <rect x="100" y="185" width="280" height="70" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="240.0" y="213" text-anchor="middle" class="node" style="fill:#064E3B">mongodb</text>
+  <text x="240.0" y="240" text-anchor="middle" class="sub" style="fill:#047857">Deployment</text>
+  <rect x="100" y="275" width="280" height="70" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="240.0" y="303" text-anchor="middle" class="node" style="fill:#064E3B">mongodb-service</text>
+  <text x="240.0" y="330" text-anchor="middle" class="sub" style="fill:#047857">Service</text>
+  <rect x="430" y="135" width="340" height="240" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="448" y="163" class="group" fill="#1D4ED8">Namespace: frontend</text>
+  <rect x="460" y="185" width="280" height="70" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="600.0" y="213" text-anchor="middle" class="node" style="fill:#064E3B">web-app</text>
+  <text x="600.0" y="240" text-anchor="middle" class="sub" style="fill:#047857">Deployment</text>
+  <rect x="460" y="275" width="280" height="70" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="600.0" y="303" text-anchor="middle" class="node" style="fill:#3B0764">app-config</text>
+  <text x="600.0" y="330" text-anchor="middle" class="sub" style="fill:#6D28D9">ConfigMap</text>
+  <rect x="790" y="135" width="340" height="240" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="808" y="163" class="group" fill="#1D4ED8">Namespace: monitoring</text>
+  <rect x="820" y="185" width="280" height="70" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="960.0" y="213" text-anchor="middle" class="node" style="fill:#064E3B">prometheus</text>
+  <text x="960.0" y="240" text-anchor="middle" class="sub" style="fill:#047857">Deployment</text>
+  <rect x="820" y="275" width="280" height="70" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="960.0" y="303" text-anchor="middle" class="node" style="fill:#064E3B">grafana</text>
+  <text x="960.0" y="330" text-anchor="middle" class="sub" style="fill:#047857">Deployment</text>
+  <path d="M460 220 H420 V310 H384" class="line dashed"/>
+  <text x="600" y="440" text-anchor="middle" class="note">Reach a Service in another namespace as &lt;service&gt;.&lt;namespace&gt;, e.g. mongodb-service.database</text>
+</svg>

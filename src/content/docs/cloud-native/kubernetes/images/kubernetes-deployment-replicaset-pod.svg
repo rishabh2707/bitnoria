@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="440"
+     viewBox="0 0 1200 440"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Layers of Abstraction</title>
+  <desc id="desc">A Deployment manages a ReplicaSet, which manages Pods, which run containers.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="440" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">Layers of Abstraction</text>
+
+  <rect x="50" y="160" width="250" height="120" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="175.0" y="203" text-anchor="middle" class="node" style="fill:#FFFFFF">Deployment</text>
+  <text x="175.0" y="230" text-anchor="middle" class="sub" style="fill:#DBEAFE">replicas: 3</text>
+  <text x="175.0" y="250" text-anchor="middle" class="sub" style="fill:#DBEAFE">(you edit this)</text>
+  <rect x="420" y="160" width="250" height="120" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="545.0" y="203" text-anchor="middle" class="node" style="fill:#3B0764">ReplicaSet</text>
+  <text x="545.0" y="230" text-anchor="middle" class="sub" style="fill:#6D28D9">created and managed</text>
+  <text x="545.0" y="250" text-anchor="middle" class="sub" style="fill:#6D28D9">automatically</text>
+  <rect x="800" y="85" width="340" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="970.0" y="116" text-anchor="middle" class="node" style="fill:#064E3B">Pod my-app-7c9d4-x1</text>
+  <text x="970.0" y="142" text-anchor="middle" class="sub" style="fill:#047857">container: my-app</text>
+  <rect x="800" y="180" width="340" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="970.0" y="210" text-anchor="middle" class="node" style="fill:#064E3B">Pod my-app-7c9d4-q2</text>
+  <text x="970.0" y="238" text-anchor="middle" class="sub" style="fill:#047857">container: my-app</text>
+  <rect x="800" y="275" width="340" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="970.0" y="306" text-anchor="middle" class="node" style="fill:#064E3B">Pod my-app-7c9d4-z3</text>
+  <text x="970.0" y="332" text-anchor="middle" class="sub" style="fill:#047857">container: my-app</text>
+  <path d="M300 220 H416" class="line"/>
+  <text x="358" y="205" text-anchor="middle" class="label">manages</text>
+  <path d="M670 220 C740 220 740 122 796 122" class="line"/>
+  <path d="M670 220 C740 220 740 217 796 217" class="line"/>
+  <path d="M670 220 C740 220 740 312 796 312" class="line"/>
+  <text x="730" y="160" text-anchor="middle" class="label">manages</text>
+  <text x="600" y="410" text-anchor="middle" class="note">Deployment  →  ReplicaSet  →  Pod  →  Container</text>
+</svg>

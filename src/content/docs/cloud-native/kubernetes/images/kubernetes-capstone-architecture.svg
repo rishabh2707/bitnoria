@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="970"
+     viewBox="0 0 1100 970"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Final Project Architecture</title>
+  <desc id="desc">Inside the bitnoria namespace, an Ingress routes to Mongo Express, which uses a ConfigMap and Secret and connects to a MongoDB StatefulSet with a PVC.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="970" fill="#FFFFFF"/>
+
+  <text x="550" y="52" text-anchor="middle" class="heading">Final Project Architecture</text>
+
+  <rect x="420" y="75" width="260" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="550.0" y="111" text-anchor="middle" class="node" style="fill:#0F172A">Browser</text>
+  <rect x="60" y="160" width="980" height="780" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="78" y="188" class="group" fill="#1D4ED8">Namespace: bitnoria</text>
+  <rect x="380" y="215" width="340" height="80" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="550.0" y="248" text-anchor="middle" class="node" style="fill:#FFFFFF">Ingress: bitnoria-ingress</text>
+  <text x="550.0" y="275" text-anchor="middle" class="sub" style="fill:#DBEAFE">admin.bitnoria.local</text>
+  <rect x="380" y="335" width="340" height="75" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="550.0" y="366" text-anchor="middle" class="node" style="fill:#1E293B">mongo-express-service</text>
+  <text x="550.0" y="392" text-anchor="middle" class="sub" style="fill:#475569">ClusterIP 8081</text>
+  <rect x="380" y="450" width="340" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="550.0" y="483" text-anchor="middle" class="node" style="fill:#064E3B">mongo-express</text>
+  <text x="550.0" y="510" text-anchor="middle" class="sub" style="fill:#047857">Deployment</text>
+  <rect x="780" y="430" width="230" height="55" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="895.0" y="464" text-anchor="middle" class="node" style="fill:#3B0764">ConfigMap</text>
+  <rect x="780" y="495" width="230" height="55" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="895.0" y="528" text-anchor="middle" class="node" style="fill:#3B0764">Secret</text>
+  <rect x="380" y="600" width="340" height="75" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="550.0" y="630" text-anchor="middle" class="node" style="fill:#1E293B">mongodb-headless</text>
+  <text x="550.0" y="658" text-anchor="middle" class="sub" style="fill:#475569">Service, clusterIP: None</text>
+  <rect x="380" y="715" width="340" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="550.0" y="748" text-anchor="middle" class="node" style="fill:#7C2D12">mongodb-0</text>
+  <text x="550.0" y="775" text-anchor="middle" class="sub" style="fill:#9A3412">StatefulSet</text>
+  <rect x="380" y="835" width="340" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="550.0" y="866" text-anchor="middle" class="node" style="fill:#064E3B">PVC data-mongodb-0</text>
+  <text x="550.0" y="892" text-anchor="middle" class="sub" style="fill:#047857">PV from StorageClass "standard"</text>
+  <path d="M550 135 V211" class="line"/>
+  <text x="565" y="185" text-anchor="start" class="label">http://admin.bitnoria.local</text>
+  <path d="M550 295 V331" class="line"/>
+  <path d="M550 410 V446" class="line"/>
+  <path d="M550 530 V596" class="line"/>
+  <text x="565" y="568" text-anchor="start" class="label">mongodb-0.mongodb-headless:27017</text>
+  <path d="M550 675 V711" class="line"/>
+  <path d="M550 795 V831" class="line"/>
+  <path d="M780 470 H724" class="line dashed"/>
+  <path d="M895 550 V755 H724" class="line dashed"/>
+</svg>

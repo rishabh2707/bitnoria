@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="500"
+     viewBox="0 0 1200 500"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">ClusterIP vs Headless Service</title>
+  <desc id="desc">A ClusterIP Service resolves to one virtual IP and load-balances; a headless Service resolves to every Pod IP so clients can pick a Pod.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="500" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">ClusterIP vs Headless Service</text>
+
+  <text x="40" y="110" text-anchor="start" class="group">ClusterIP: DNS returns one Service IP</text>
+  <rect x="40" y="135" width="170" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="125.0" y="181" text-anchor="middle" class="node" style="fill:#0F172A">Client Pod</text>
+  <rect x="290" y="125" width="260" height="100" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="420.0" y="158" text-anchor="middle" class="node" style="fill:#FFFFFF">my-svc</text>
+  <text x="420.0" y="185" text-anchor="middle" class="sub" style="fill:#DBEAFE">one virtual IP</text>
+  <text x="420.0" y="205" text-anchor="middle" class="sub" style="fill:#DBEAFE">10.96.0.50</text>
+  <rect x="630" y="120" width="530" height="110" rx="16" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="648" y="148" class="group" fill="#047857">Pods</text>
+  <rect x="650" y="155" width="150" height="60" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="725.0" y="191" text-anchor="middle" class="node" style="fill:#064E3B">10.244.0.41</text>
+  <rect x="820" y="155" width="150" height="60" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="895.0" y="191" text-anchor="middle" class="node" style="fill:#064E3B">10.244.0.42</text>
+  <rect x="990" y="155" width="150" height="60" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1065.0" y="191" text-anchor="middle" class="node" style="fill:#064E3B">10.244.0.43</text>
+  <path d="M210 175 H286" class="line"/>
+  <text x="248" y="160" text-anchor="middle" class="label">lookup</text>
+  <text x="40" y="300" text-anchor="start" class="group">Headless (clusterIP: None): DNS returns every Pod IP</text>
+  <rect x="40" y="325" width="170" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="125.0" y="371" text-anchor="middle" class="node" style="fill:#0F172A">Client Pod</text>
+  <rect x="290" y="315" width="260" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="420.0" y="348" text-anchor="middle" class="node" style="fill:#3B0764">my-svc-headless</text>
+  <text x="420.0" y="375" text-anchor="middle" class="sub" style="fill:#6D28D9">no cluster IP</text>
+  <text x="420.0" y="395" text-anchor="middle" class="sub" style="fill:#6D28D9">DNS → 3 Pod IPs</text>
+  <rect x="630" y="310" width="530" height="110" rx="16" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="648" y="338" class="group" fill="#047857">Pods</text>
+  <rect x="650" y="345" width="150" height="60" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="725.0" y="381" text-anchor="middle" class="node" style="fill:#064E3B">10.244.0.41</text>
+  <rect x="820" y="345" width="150" height="60" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="895.0" y="381" text-anchor="middle" class="node" style="fill:#064E3B">10.244.0.42</text>
+  <rect x="990" y="345" width="150" height="60" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1065.0" y="381" text-anchor="middle" class="node" style="fill:#064E3B">10.244.0.43</text>
+  <path d="M210 365 H286" class="line"/>
+  <text x="248" y="350" text-anchor="middle" class="label">lookup</text>
+  <path d="M550 175 H626" class="line"/>
+  <text x="588" y="160" text-anchor="middle" class="label">balanced</text>
+  <path d="M125 405 V460 H875 V409" class="line dashed"/>
+  <text x="500" y="452" text-anchor="middle" class="label">connects directly to a chosen Pod</text>
+</svg>

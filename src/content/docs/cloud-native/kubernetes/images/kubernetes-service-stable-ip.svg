@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="460"
+     viewBox="0 0 1200 460"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">A Service in Front of Pods</title>
+  <desc id="desc">A Service gives a set of Pods a stable IP and DNS name and load-balances traffic across them.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="460" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">A Service in Front of Pods</text>
+
+  <rect x="50" y="180" width="210" height="100" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="155.0" y="223" text-anchor="middle" class="node" style="fill:#1E293B">Client Pod</text>
+  <text x="155.0" y="250" text-anchor="middle" class="sub" style="fill:#475569">my-app</text>
+  <rect x="380" y="160" width="300" height="140" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="530.0" y="213" text-anchor="middle" class="node" style="fill:#FFFFFF">my-service</text>
+  <text x="530.0" y="240" text-anchor="middle" class="sub" style="fill:#DBEAFE">stable IP 10.96.0.50</text>
+  <text x="530.0" y="260" text-anchor="middle" class="sub" style="fill:#DBEAFE">DNS name: my-service</text>
+  <rect x="860" y="95" width="280" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1000.0" y="126" text-anchor="middle" class="node" style="fill:#064E3B">Pod A</text>
+  <text x="1000.0" y="152" text-anchor="middle" class="sub" style="fill:#047857">IP 10.244.0.5</text>
+  <rect x="860" y="195" width="280" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1000.0" y="226" text-anchor="middle" class="node" style="fill:#064E3B">Pod B</text>
+  <text x="1000.0" y="252" text-anchor="middle" class="sub" style="fill:#047857">IP 10.244.0.6</text>
+  <rect x="860" y="295" width="280" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1000.0" y="326" text-anchor="middle" class="node" style="fill:#064E3B">Pod C</text>
+  <text x="1000.0" y="352" text-anchor="middle" class="sub" style="fill:#047857">IP 10.244.0.7</text>
+  <path d="M260 230 H376" class="line"/>
+  <path d="M680 230 C760 230 780 132 856 132" class="line"/>
+  <path d="M680 230 C760 230 780 232 856 232" class="line"/>
+  <path d="M680 230 C760 230 780 332 856 332" class="line"/>
+  <text x="600" y="425" text-anchor="middle" class="note">Pods come and go; the Service IP and name stay the same.</text>
+</svg>

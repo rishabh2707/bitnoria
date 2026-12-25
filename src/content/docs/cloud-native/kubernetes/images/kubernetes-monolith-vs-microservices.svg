@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="540"
+     viewBox="0 0 1200 540"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">From Monolith to Microservices</title>
+  <desc id="desc">A single monolithic application is split into many small services, each running in its own container.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">From Monolith to Microservices</text>
+
+  <rect x="60" y="100" width="380" height="360" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="78" y="128" class="group" fill="#475569">Monolith: one deployable app</text>
+  <rect x="90" y="145" width="320" height="48" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="250.0" y="175" text-anchor="middle" class="node" style="fill:#1E293B">UI</text>
+  <rect x="90" y="205" width="320" height="48" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="250.0" y="235" text-anchor="middle" class="node" style="fill:#1E293B">Authentication</text>
+  <rect x="90" y="265" width="320" height="48" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="250.0" y="295" text-anchor="middle" class="node" style="fill:#1E293B">Shopping cart</text>
+  <rect x="90" y="325" width="320" height="48" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="250.0" y="355" text-anchor="middle" class="node" style="fill:#1E293B">Payment</text>
+  <rect x="90" y="385" width="320" height="48" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="250.0" y="415" text-anchor="middle" class="node" style="fill:#1E293B">Database access</text>
+  <path d="M450 280 H570" class="line"/>
+  <text x="510" y="266" text-anchor="middle" class="label">split into</text>
+  <rect x="580" y="100" width="560" height="360" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="598" y="128" class="group" fill="#1D4ED8">Microservices: one container each</text>
+  <rect x="605" y="160" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="662.5" y="203" text-anchor="middle" class="node" style="fill:#064E3B">UI</text>
+  <text x="662.5" y="230" text-anchor="middle" class="sub" style="fill:#047857">container</text>
+  <rect x="738" y="160" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="795.5" y="203" text-anchor="middle" class="node" style="fill:#064E3B">Auth</text>
+  <text x="795.5" y="230" text-anchor="middle" class="sub" style="fill:#047857">container</text>
+  <rect x="871" y="160" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="928.5" y="203" text-anchor="middle" class="node" style="fill:#064E3B">Cart</text>
+  <text x="928.5" y="230" text-anchor="middle" class="sub" style="fill:#047857">container</text>
+  <rect x="1004" y="160" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1061.5" y="203" text-anchor="middle" class="node" style="fill:#064E3B">Payment</text>
+  <text x="1061.5" y="230" text-anchor="middle" class="sub" style="fill:#047857">container</text>
+  <rect x="605" y="300" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="662.5" y="343" text-anchor="middle" class="node" style="fill:#064E3B">Search</text>
+  <text x="662.5" y="370" text-anchor="middle" class="sub" style="fill:#047857">container</text>
+  <rect x="738" y="300" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="795.5" y="343" text-anchor="middle" class="node" style="fill:#064E3B">Orders</text>
+  <text x="795.5" y="370" text-anchor="middle" class="sub" style="fill:#047857">container</text>
+  <rect x="871" y="300" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="928.5" y="343" text-anchor="middle" class="node" style="fill:#064E3B">Notify</text>
+  <text x="928.5" y="370" text-anchor="middle" class="sub" style="fill:#047857">container</text>
+  <rect x="1004" y="300" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1061.5" y="343" text-anchor="middle" class="node" style="fill:#064E3B">Catalog</text>
+  <text x="1061.5" y="370" text-anchor="middle" class="sub" style="fill:#047857">container</text>
+  <text x="600" y="505" text-anchor="middle" class="note">Hundreds of containers across many servers need an orchestrator to schedule, heal, scale and connect them.</text>
+</svg>

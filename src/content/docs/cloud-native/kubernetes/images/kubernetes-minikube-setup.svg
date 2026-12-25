@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="560"
+     viewBox="0 0 1100 560"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Minikube on Your Laptop</title>
+  <desc id="desc">kubectl talks to a one-node minikube cluster that runs inside Docker and contains both control plane and worker processes.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="560" fill="#FFFFFF"/>
+
+  <text x="550" y="52" text-anchor="middle" class="heading">Minikube on Your Laptop</text>
+
+  <rect x="40" y="85" width="1020" height="430" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="58" y="113" class="group" fill="#475569">Your laptop</text>
+  <rect x="80" y="255" width="200" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="180.0" y="293" text-anchor="middle" class="node" style="fill:#1E293B">kubectl</text>
+  <text x="180.0" y="320" text-anchor="middle" class="sub" style="fill:#475569">command-line tool</text>
+  <rect x="370" y="130" width="650" height="350" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="388" y="158" class="group" fill="#1D4ED8">Docker (minikube driver)</text>
+  <rect x="405" y="180" width="580" height="270" rx="16" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="423" y="208" class="group" fill="#6D28D9">minikube node: a one-node cluster</text>
+  <rect x="435" y="230" width="250" height="100" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="560.0" y="263" text-anchor="middle" class="node" style="fill:#FFFFFF">Control plane</text>
+  <text x="560.0" y="290" text-anchor="middle" class="sub" style="fill:#DBEAFE">API server, etcd,</text>
+  <text x="560.0" y="310" text-anchor="middle" class="sub" style="fill:#DBEAFE">scheduler, controllers</text>
+  <rect x="705" y="230" width="250" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="830.0" y="263" text-anchor="middle" class="node" style="fill:#3B0764">Worker processes</text>
+  <text x="830.0" y="290" text-anchor="middle" class="sub" style="fill:#6D28D9">kubelet, kube-proxy,</text>
+  <text x="830.0" y="310" text-anchor="middle" class="sub" style="fill:#6D28D9">container runtime</text>
+  <rect x="435" y="350" width="520" height="70" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="695.0" y="391" text-anchor="middle" class="node" style="fill:#064E3B">Your Pods</text>
+  <path d="M280 290 H431" class="line"/>
+  <text x="330" y="275" text-anchor="middle" class="label">API requests</text>
+</svg>

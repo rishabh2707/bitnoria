@@ -86,6 +86,31 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: 'Kubernetes',
+          items: [
+            {
+              label: 'Phase 1 – Fundamentals',
+              items: [{ autogenerate: { directory: 'cloud-native/kubernetes/phase-1-fundamentals' } }],
+            },
+            {
+              label: 'Phase 2 – Getting Started',
+              items: [{ autogenerate: { directory: 'cloud-native/kubernetes/phase-2-getting-started' } }],
+            },
+            {
+              label: 'Phase 3 – Deploying Applications',
+              items: [{ autogenerate: { directory: 'cloud-native/kubernetes/phase-3-deploying-applications' } }],
+            },
+            {
+              label: 'Phase 4 – Packaging and Storage',
+              items: [{ autogenerate: { directory: 'cloud-native/kubernetes/phase-4-packaging-and-storage' } }],
+            },
+            {
+              label: 'Phase 5 – Networking and Capstone',
+              items: [{ autogenerate: { directory: 'cloud-native/kubernetes/phase-5-networking-and-capstone' } }],
+            },
+          ],
+        },
       ],
     }),
   ],

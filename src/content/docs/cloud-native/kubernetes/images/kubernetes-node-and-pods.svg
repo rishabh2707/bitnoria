@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1100" height="470"
+     viewBox="0 0 1100 470"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Node, Pod and Container</title>
+  <desc id="desc">A node runs Pods; each Pod wraps a container and has its own IP address.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="470" fill="#FFFFFF"/>
+
+  <text x="550" y="52" text-anchor="middle" class="heading">Node, Pod and Container</text>
+
+  <rect x="50" y="85" width="1000" height="320" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="68" y="113" class="group" fill="#475569">Node (physical or virtual machine)</text>
+  <rect x="90" y="140" width="440" height="230" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="108" y="168" class="group" fill="#1D4ED8">Pod: my-app   •   IP 10.244.0.5</text>
+  <rect x="140" y="205" width="340" height="110" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="310.0" y="253" text-anchor="middle" class="node" style="fill:#1E293B">Container: my-app</text>
+  <text x="310.0" y="280" text-anchor="middle" class="sub" style="fill:#475569">image my-app:1.0</text>
+  <rect x="570" y="140" width="440" height="230" rx="16" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="588" y="168" class="group" fill="#1D4ED8">Pod: db   •   IP 10.244.0.6</text>
+  <rect x="620" y="205" width="340" height="110" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="790.0" y="253" text-anchor="middle" class="node" style="fill:#1E293B">Container: mongo</text>
+  <text x="790.0" y="280" text-anchor="middle" class="sub" style="fill:#475569">image mongo:7.0</text>
+  <text x="550" y="440" text-anchor="middle" class="note">Pods are ephemeral: when a Pod is replaced, the new Pod gets a new IP address.</text>
+</svg>

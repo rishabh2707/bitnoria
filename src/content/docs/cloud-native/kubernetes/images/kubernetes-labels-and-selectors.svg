@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="480"
+     viewBox="0 0 1200 480"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Labels and Selectors</title>
+  <desc id="desc">A Deployment owns Pods with matching labels, and a Service sends traffic to Pods whose labels match its selector.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="480" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">Labels and Selectors</text>
+
+  <rect x="50" y="165" width="290" height="140" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="195.0" y="218" text-anchor="middle" class="node" style="fill:#3B0764">Deployment</text>
+  <text x="195.0" y="245" text-anchor="middle" class="sub" style="fill:#6D28D9">selector.matchLabels:</text>
+  <text x="195.0" y="265" text-anchor="middle" class="sub" style="fill:#6D28D9">app: nginx</text>
+  <rect x="455" y="105" width="290" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="600.0" y="148" text-anchor="middle" class="node" style="fill:#064E3B">Pod nginx-…-8hqzn</text>
+  <text x="600.0" y="175" text-anchor="middle" class="sub" style="fill:#047857">label  app: nginx</text>
+  <rect x="455" y="265" width="290" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="600.0" y="308" text-anchor="middle" class="node" style="fill:#064E3B">Pod nginx-…-tw9cl</text>
+  <text x="600.0" y="335" text-anchor="middle" class="sub" style="fill:#047857">label  app: nginx</text>
+  <rect x="860" y="165" width="290" height="140" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1005.0" y="218" text-anchor="middle" class="node" style="fill:#FFFFFF">Service</text>
+  <text x="1005.0" y="245" text-anchor="middle" class="sub" style="fill:#DBEAFE">selector:</text>
+  <text x="1005.0" y="265" text-anchor="middle" class="sub" style="fill:#DBEAFE">app: nginx</text>
+  <path d="M340 210 C400 210 400 155 451 155" class="line"/>
+  <text x="395" y="140" text-anchor="middle" class="label">creates and owns</text>
+  <path d="M340 260 C400 260 400 315 451 315" class="line"/>
+  <path d="M860 210 C800 210 800 155 749 155" class="line"/>
+  <text x="805" y="140" text-anchor="middle" class="label">sends traffic to</text>
+  <path d="M860 260 C800 260 800 315 749 315" class="line"/>
+  <text x="600" y="430" text-anchor="middle" class="note">The Deployment selector must match the Pod template labels exactly.</text>
+</svg>

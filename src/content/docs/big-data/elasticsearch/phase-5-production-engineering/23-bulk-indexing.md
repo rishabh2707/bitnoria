@@ -43,7 +43,7 @@ Rules to remember:
 - Source lines must not be pretty-printed. A JSON object cannot span several lines.
 - If every action targets one index, you can put it in the path: `POST /products/_bulk`. The action lines then omit `_index`.
 
-```bash
+```
 curl -s -H "Content-Type: application/x-ndjson" \
   -X POST "http://localhost:9200/products/_bulk" \
   --data-binary "@products.ndjson"

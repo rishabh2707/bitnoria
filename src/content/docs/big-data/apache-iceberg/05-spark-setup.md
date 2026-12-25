@@ -18,7 +18,7 @@ The official documentation currently lists Iceberg 1.12.0 as the latest release.
 
 The following is an illustrative command for Spark 3.5 with Scala 2.12 and Iceberg 1.12.0. Verify that this combination is supported by the release compatibility matrix before use.
 
-```bash
+```
 mkdir -p "$PWD/warehouse"
 
 spark-sql \

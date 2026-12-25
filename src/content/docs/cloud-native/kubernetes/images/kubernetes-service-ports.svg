@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="400"
+     viewBox="0 0 1200 400"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">port, targetPort and containerPort</title>
+  <desc id="desc">A client calls the Service port, which forwards to the targetPort on the Pod, matching the container port.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="400" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">port, targetPort and containerPort</text>
+
+  <rect x="40" y="140" width="200" height="100" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="140.0" y="183" text-anchor="middle" class="node" style="fill:#0F172A">Client</text>
+  <text x="140.0" y="210" text-anchor="middle" class="sub" style="fill:#475569">another Pod</text>
+  <rect x="340" y="125" width="270" height="130" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="475.0" y="183" text-anchor="middle" class="node" style="fill:#FFFFFF">nginx-service</text>
+  <text x="475.0" y="210" text-anchor="middle" class="sub" style="fill:#DBEAFE">port: 8080</text>
+  <rect x="710" y="95" width="450" height="190" rx="16" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="728" y="123" class="group" fill="#047857">Pod  10.244.0.7</text>
+  <rect x="750" y="150" width="370" height="100" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="935.0" y="193" text-anchor="middle" class="node" style="fill:#1E293B">nginx container</text>
+  <text x="935.0" y="220" text-anchor="middle" class="sub" style="fill:#475569">containerPort: 80</text>
+  <path d="M240 190 H336" class="line"/>
+  <text x="288" y="175" text-anchor="middle" class="label">nginx-service:8080</text>
+  <path d="M610 190 H746" class="line"/>
+  <text x="678" y="175" text-anchor="middle" class="label">targetPort: 80</text>
+  <text x="600" y="350" text-anchor="middle" class="note">targetPort must be the port the container actually listens on.</text>
+</svg>

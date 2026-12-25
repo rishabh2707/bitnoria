@@ -1,0 +1,27 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cloudnative" x1="20" y1="15" x2="108" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86EFAC"/>
+      <stop offset="1" stop-color="#16A34A"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g stroke="url(#cloudnative)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M64 12l45 21.7 11.1 48.7-31.2 39.1H39.1L7.9 82.4 19 33.7z"/>
+    <circle cx="64" cy="66" r="14"/>
+    <circle cx="64" cy="66" r="4" fill="#86EFAC"/>
+    <path d="M64 52V28M64 80v24"/>
+    <path d="M77.6 58.2l20.8-12M50.4 73.8l-20.8 12"/>
+    <path d="M77.6 73.8l20.8 12M50.4 58.2l-20.8-12"/>
+    <circle cx="64" cy="28" r="4" fill="#86EFAC"/>
+    <circle cx="64" cy="104" r="4" fill="#86EFAC"/>
+    <circle cx="98.4" cy="46.2" r="4" fill="#86EFAC"/>
+    <circle cx="29.6" cy="85.8" r="4" fill="#86EFAC"/>
+    <circle cx="98.4" cy="85.8" r="4" fill="#86EFAC"/>
+    <circle cx="29.6" cy="46.2" r="4" fill="#86EFAC"/>
+  </g>
+</svg>

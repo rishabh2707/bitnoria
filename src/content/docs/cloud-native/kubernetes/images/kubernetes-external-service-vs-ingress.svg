@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="460"
+     viewBox="0 0 1200 460"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">External Service vs Ingress</title>
+  <desc id="desc">Without Ingress users connect to a node IP and port; with Ingress they use a domain name and the app Service stays internal.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+    </marker>
+
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="460" fill="#FFFFFF"/>
+
+  <text x="600" y="52" text-anchor="middle" class="heading">External Service vs Ingress</text>
+
+  <text x="40" y="112" text-anchor="start" class="group">Without Ingress</text>
+  <rect x="40" y="130" width="150" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="115.0" y="176" text-anchor="middle" class="node" style="fill:#0F172A">Browser</text>
+  <rect x="420" y="130" width="330" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="585.0" y="163" text-anchor="middle" class="node" style="fill:#7C2D12">my-app-service</text>
+  <text x="585.0" y="190" text-anchor="middle" class="sub" style="fill:#9A3412">NodePort / LoadBalancer</text>
+  <rect x="980" y="130" width="180" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1070.0" y="176" text-anchor="middle" class="node" style="fill:#064E3B">Pods</text>
+  <path d="M190 170 H416" class="line"/>
+  <text x="303" y="155" text-anchor="middle" class="label">http://192.168.49.2:30000</text>
+  <path d="M750 170 H976" class="line"/>
+  <text x="40" y="292" text-anchor="start" class="group">With Ingress</text>
+  <rect x="40" y="310" width="150" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="115.0" y="356" text-anchor="middle" class="node" style="fill:#0F172A">Browser</text>
+  <rect x="340" y="310" width="220" height="80" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="450.0" y="343" text-anchor="middle" class="node" style="fill:#FFFFFF">Ingress</text>
+  <text x="450.0" y="370" text-anchor="middle" class="sub" style="fill:#DBEAFE">my-app.com</text>
+  <rect x="660" y="310" width="250" height="80" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="785.0" y="343" text-anchor="middle" class="node" style="fill:#1E293B">my-app-service</text>
+  <text x="785.0" y="370" text-anchor="middle" class="sub" style="fill:#475569">ClusterIP (internal)</text>
+  <rect x="980" y="310" width="180" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1070.0" y="356" text-anchor="middle" class="node" style="fill:#064E3B">Pods</text>
+  <path d="M190 350 H336" class="line"/>
+  <text x="263" y="335" text-anchor="middle" class="label">https://my-app.com</text>
+  <path d="M560 350 H656" class="line"/>
+  <path d="M910 350 H976" class="line"/>
+</svg>

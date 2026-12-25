@@ -30,5 +30,6 @@ export const onRequest = defineRouteMiddleware((context) => {
     link('Home', ''),
     link('Artificial Intelligence', 'ai-agents/'),
     link('Big Data Engineering', 'big-data/'),
+    link('Cloud Native Computing', 'cloud-native/'),
   ];
 });

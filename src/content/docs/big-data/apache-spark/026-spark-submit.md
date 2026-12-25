@@ -258,7 +258,7 @@ Dynamic Allocation automatically increases or decreases the number of executors 
 
 **Enable Dynamic Allocation:**
 
-```bash
+```
 --conf spark.dynamicAllocation.enabled=true \
 --conf spark.dynamicAllocation.minExecutors=2 \
 --conf spark.dynamicAllocation.initialExecutors=4 \
