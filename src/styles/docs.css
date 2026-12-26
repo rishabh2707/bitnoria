@@ -360,6 +360,54 @@ site-search button {
   color: #2563eb;
 }
 
+:root[data-theme='light'] .sl-markdown-content .bn-button.primary {
+  color: #fff;
+}
+
+/* About page */
+
+:root[data-theme='light'] .bn-about {
+  --bn-about-border: #d5deee;
+  --bn-about-card: #ffffff;
+  --bn-about-muted: #3b4a66;
+}
+
+:root[data-theme='light'] .bn-about h2,
+:root[data-theme='light'] .bn-about h3,
+:root[data-theme='light'] .bn-about-topics span {
+  color: #14213b;
+}
+
+:root[data-theme='light'] .bn-about-kicker {
+  color: #2563eb;
+}
+
+:root[data-theme='light'] .bn-about-icon {
+  background: #eaf1ff;
+}
+
+:root[data-theme='light'] .bn-about-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, .1);
+}
+
+:root[data-theme='light'] .bn-about-cta {
+  background: linear-gradient(135deg, #eaf1ff, #d9e6ff);
+  border: 1px solid #c9d8f5;
+}
+
+:root[data-theme='light'] .bn-about .bn-about-cta h2 {
+  color: #14213b;
+}
+
+:root[data-theme='light'] .bn-about .bn-about-cta p {
+  color: #3b4a66;
+}
+
+:root[data-theme='light'] .bn-about-cta .bn-button.secondary {
+  color: #14213b;
+}
+
 :root[data-theme='light'] .pagination-links a {
   border-color: #d5deee;
   background: #ffffff;

@@ -908,6 +908,277 @@ html.bn-light {
   }
 }
 
+/* ==========================================
+   BITNORIA ABOUT PAGE
+========================================== */
+
+.bn-about {
+  --bn-about-border: var(--sl-color-gray-5);
+  --bn-about-card: var(--sl-color-bg-nav);
+  --bn-about-muted: var(--sl-color-gray-2);
+  margin-bottom: 4rem;
+}
+
+/* Beats the docs.css `.sl-markdown-content h2` underline */
+.sl-markdown-content .bn-about h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  line-height: 1.25;
+  margin: 0.5rem 0 1.6rem;
+  padding: 0;
+  border: none;
+  color: var(--sl-color-white);
+}
+
+.bn-about h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+  color: var(--sl-color-white);
+}
+
+.bn-about p {
+  margin: 0;
+  color: var(--bn-about-muted);
+  line-height: 1.75;
+}
+
+.bn-about-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--sl-color-accent-high);
+}
+
+.bn-about-section {
+  margin-top: 4rem;
+}
+
+/* Stats strip */
+
+.bn-about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--bn-about-border);
+  border-radius: 14px;
+  background: var(--bn-about-card);
+  overflow: hidden;
+}
+
+.bn-about-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.5rem 1.4rem;
+}
+
+.bn-about-stats > div + div {
+  border-left: 1px solid var(--bn-about-border);
+}
+
+.bn-about-stats strong {
+  font-size: 2rem;
+  line-height: 1;
+  background: linear-gradient(110deg, #387eff, #8144ed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bn-about-stats span {
+  font-size: 0.85rem;
+  color: var(--bn-about-muted);
+}
+
+/* Mission */
+
+.bn-about-mission {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.bn-about-mission h2 {
+  margin-bottom: 0;
+}
+
+.bn-about-mission-text {
+  display: grid;
+  gap: 1rem;
+  padding-left: 2rem;
+  border-left: 3px solid var(--sl-color-accent);
+}
+
+.bn-about-mission-text p {
+  font-size: 1.02rem;
+}
+
+/* Principles */
+
+.bn-about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bn-about-card {
+  padding: 1.5rem 1.4rem;
+  border: 1px solid var(--bn-about-border);
+  border-radius: 12px;
+  background: var(--bn-about-card);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bn-about-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sl-color-accent);
+  box-shadow: 0 8px 24px #16499d12;
+}
+
+.bn-about-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  font-size: 1.35rem;
+  background: var(--sl-color-accent-low);
+}
+
+.bn-about-card p {
+  font-size: 0.88rem;
+}
+
+/* Topics */
+
+.bn-about-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bn-about-topics span {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--bn-about-border);
+  border-radius: 30px;
+  background: var(--bn-about-card);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+/* Learning path steps */
+
+.bn-about-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.bn-about-steps > div {
+  position: relative;
+}
+
+.bn-about-steps > div > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: linear-gradient(110deg, #387eff, #8144ed);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Connector line between steps */
+.bn-about-steps > div:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 56px;
+  right: -1rem;
+  height: 2px;
+  background: var(--bn-about-border);
+}
+
+.bn-about-steps p {
+  font-size: 0.88rem;
+}
+
+/* Closing call to action */
+
+.bn-about-cta {
+  margin-top: 4.5rem;
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  text-align: center;
+  background: linear-gradient(135deg, #101e38, #183c70);
+}
+
+.bn-about .bn-about-cta h2 {
+  margin: 0 0 0.6rem;
+  color: #fff;
+}
+
+.bn-about .bn-about-cta p {
+  color: #c6d9f5;
+}
+
+.bn-about-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 1.8rem;
+}
+
+.bn-about-cta .bn-button {
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .bn-about-stats,
+  .bn-about-grid,
+  .bn-about-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bn-about-stats > div:nth-child(3) {
+    border-left: none;
+  }
+
+  .bn-about-stats > div:nth-child(n + 3) {
+    border-top: 1px solid var(--bn-about-border);
+  }
+
+  .bn-about-steps > div::after {
+    display: none;
+  }
+
+  .bn-about-mission {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .bn-about-grid,
+  .bn-about-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .bn-about-mission-text {
+    padding-left: 1.2rem;
+  }
+
+  .bn-about-cta {
+    padding: 2.2rem 1.4rem;
+  }
+}
+
 /* Big Data page: use the full screen width */
 
 html:has(.bn-category-hero) {

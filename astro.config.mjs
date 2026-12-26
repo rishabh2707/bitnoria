@@ -40,11 +40,6 @@ export default defineConfig({
       },
 
       social: [
-        {
-          icon: 'github',
-          label: 'GitHub',
-          href: 'https://github.com/rishabh2707/bitnoria',
-        },
       ],
 
       sidebar: [
