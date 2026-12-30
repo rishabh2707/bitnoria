@@ -1,0 +1,156 @@
+---
+// Wraps a course page that requires sign-in. Signed-out readers see the opening of the
+// page fading into a sign-in card; signed-in readers see the whole page.
+// Client-side only: the full content is still in the HTML (deliberately, for search engines).
+---
+
+<script is:inline>
+  // Set before the content paints. Keep the key in sync with AUTH_HINT_KEY in src/lib/firebase.ts.
+  try {
+    document.documentElement.dataset.bnAuth ||= localStorage.getItem('bn-signed-in') ? 'in' : 'out';
+  } catch {
+    document.documentElement.dataset.bnAuth ||= 'out';
+  }
+</script>
+
+<div class="bn-gate">
+  <slot />
+
+  <section class="bn-gate-card not-content" aria-labelledby="bn-gate-title">
+    <div class="bn-gate-icon" aria-hidden="true">🔒</div>
+    <h2 class="bn-gate-title" id="bn-gate-title">Sign in to keep reading</h2>
+    <p class="bn-gate-text">The rest of this course is free with a Bitnoria account. The opening lessons of every course stay open to everyone.</p>
+    <button type="button" class="bn-gate-btn" data-bn-gate-signin>
+      <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+        <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+        <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+        <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+        <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+      </svg>
+      Continue with Google
+    </button>
+  </section>
+</div>
+
+<script>
+  import { signInWithGoogle } from '../lib/firebase';
+
+  document.querySelectorAll<HTMLButtonElement>('[data-bn-gate-signin]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        await signInWithGoogle();
+      } catch (err) {
+        const code = (err as { code?: string }).code;
+        if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+          console.error('Sign-in failed:', err);
+        }
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .bn-gate-card {
+    display: none;
+  }
+
+  html:not([data-bn-auth='in']) .bn-gate > .sl-markdown-content {
+    max-height: 30rem;
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    user-select: none;
+  }
+
+  /* Hide what points into the hidden part of the page. */
+  html:not([data-bn-auth='in']):has(.bn-gate) :is(starlight-toc, mobile-starlight-toc, .bn-reading-progress) {
+    display: none;
+  }
+
+  html:not([data-bn-auth='in']) .bn-gate-card {
+    display: block;
+    position: relative;
+    max-width: 34rem;
+    margin: -4rem auto 1rem;
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 18px;
+    background: var(--sl-color-bg-nav);
+    box-shadow: 0 18px 48px rgb(0 0 0 / 0.28);
+    text-align: center;
+  }
+
+  :root[data-theme='light'] .bn-gate-card {
+    box-shadow: 0 18px 48px rgb(20 33 59 / 0.12);
+  }
+
+  .bn-gate-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(110deg, rgb(56 126 255 / 0.18), rgb(129 68 237 / 0.18));
+    font-size: 1.4rem;
+  }
+
+  .bn-gate-title {
+    margin: 0 0 0.5rem;
+    color: var(--sl-color-white);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .bn-gate-text {
+    margin: 0 auto 1.5rem;
+    max-width: 26rem;
+    color: var(--sl-color-gray-2);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .bn-gate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 30px;
+    background: linear-gradient(110deg, #387eff, #8144ed);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .bn-gate-btn svg {
+    padding: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-sizing: content-box;
+  }
+
+  .bn-gate-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+
+  .bn-gate-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  @media (max-width: 560px) {
+    html:not([data-bn-auth='in']) .bn-gate-card {
+      padding: 1.5rem 1.25rem;
+    }
+  }
+</style>

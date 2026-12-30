@@ -2,13 +2,24 @@
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import AdPlaceholder from './AdPlaceholder.astro';
 import ReadingProgress from './ReadingProgress.astro';
+import SignInGate from './SignInGate.astro';
+import CourseRating from './CourseRating.astro';
+import { courseSlug, requiresSignIn } from '../lib/access';
 
-const { hasSidebar } = Astro.locals.starlightRoute;
+const { hasSidebar, entry } = Astro.locals.starlightRoute;
+const locked = await requiresSignIn(entry);
+const course = courseSlug(entry);
 ---
 
 {hasSidebar && <ReadingProgress />}
 
-<Default><slot /></Default>
+{locked ? (
+  <SignInGate><Default><slot /></Default></SignInGate>
+) : (
+  <Default><slot /></Default>
+)}
+
+{hasSidebar && course && <CourseRating course={course} />}
 
 {hasSidebar && (
   <template id="bn-inline-ad-template">

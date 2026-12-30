@@ -63,6 +63,11 @@
     userBox.hidden = !user;
     if (!user) return;
 
+    // Loaded lazily so a Supabase outage or missing config never breaks sign-in.
+    import('../lib/profile')
+      .then(({ saveProfile }) => saveProfile(user))
+      .catch((err) => console.error('Saving profile failed:', err));
+
     $('bn-name').textContent = user.displayName ?? '';
     $('bn-email').textContent = user.email ?? '';
 

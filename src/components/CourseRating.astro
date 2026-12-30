@@ -1,0 +1,279 @@
+---
+// Course rating from Supabase: average, number of ratings and (unless `compact`) 1–5 stars
+// for the reader to rate the course. Stays hidden until the data loads, so a Supabase
+// outage or missing config just leaves it out.
+interface Props {
+  course: string; // courses.slug, e.g. 'apache-spark'
+  compact?: boolean;
+}
+
+const { course, compact = false } = Astro.props;
+const stars = [1, 2, 3, 4, 5];
+---
+
+{compact ? (
+  <span class="bn-rating-compact" data-bn-rating={course} hidden>
+    <span class="bn-rating-compact-star" aria-hidden="true">★</span>
+    <span data-avg></span>
+    <span class="bn-rating-compact-count" data-count></span>
+  </span>
+) : (
+  <section class="bn-rating not-content" data-bn-rating={course} data-interactive hidden>
+    <div class="bn-rating-summary">
+      <span class="bn-rating-avg" data-avg></span>
+      <div>
+        <span class="bn-rating-static" data-fill aria-hidden="true">★★★★★</span>
+        <span class="bn-rating-count" data-count></span>
+      </div>
+    </div>
+
+    <div class="bn-rating-input">
+      <span class="bn-rating-label">How would you rate this course?</span>
+      <div class="bn-rating-stars" role="group" aria-label="Rate this course">
+        {stars.map((n) => (
+          <button type="button" data-value={n} aria-pressed="false" aria-label={`${n} star${n > 1 ? 's' : ''}`}>★</button>
+        ))}
+      </div>
+      <span class="bn-rating-status" data-status aria-live="polite"></span>
+    </div>
+  </section>
+)}
+
+<script>
+  import type { User } from 'firebase/auth';
+  import { onUserChange, signInWithGoogle } from '../lib/firebase';
+  import type { CourseStats } from '../lib/ratings';
+
+  const widgets = [...document.querySelectorAll<HTMLElement>('[data-bn-rating]')];
+
+  const plural = (n: number) => `${n} rating${n === 1 ? '' : 's'}`;
+
+  function showStats(widget: HTMLElement, stats: CourseStats) {
+    const avg = widget.querySelector<HTMLElement>('[data-avg]')!;
+    const count = widget.querySelector<HTMLElement>('[data-count]')!;
+    const fill = widget.querySelector<HTMLElement>('[data-fill]');
+    const compact = !widget.hasAttribute('data-interactive');
+
+    avg.textContent = stats.average?.toFixed(1) ?? '';
+    avg.hidden = stats.average == null;
+    if (compact) count.textContent = stats.count ? `(${stats.count})` : 'No ratings yet';
+    else count.textContent = stats.count ? plural(stats.count) : 'No ratings yet. Be the first!';
+    fill?.style.setProperty('--fill', `${((stats.average ?? 0) / 5) * 100}%`);
+    widget.hidden = false;
+  }
+
+  async function init() {
+    let api: typeof import('../lib/ratings');
+    let all: Map<string, CourseStats>;
+    try {
+      api = await import('../lib/ratings');
+      all = await api.getCourseStats();
+    } catch (err) {
+      console.error('Loading ratings failed:', err);
+      return;
+    }
+
+    for (const widget of widgets) {
+      const slug = widget.dataset.bnRating!;
+      const stats = all.get(slug);
+      if (!stats) continue;
+      showStats(widget, stats);
+      if (!widget.hasAttribute('data-interactive')) continue;
+
+      const buttons = [...widget.querySelectorAll<HTMLButtonElement>('[data-value]')];
+      const status = widget.querySelector<HTMLElement>('[data-status]')!;
+      let user: User | null = null;
+      // Bumped on every auth change and save, so a slow "load my rating" can't overwrite newer state.
+      let version = 0;
+
+      const showMine = (rating: number | null) => {
+        buttons.forEach((b) => {
+          const on = rating != null && Number(b.dataset.value) <= rating;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', String(Number(b.dataset.value) === rating));
+        });
+        status.textContent = rating ? `Your rating: ${rating} of 5` : user ? 'Tap a star to rate' : 'Sign in to rate';
+      };
+
+      onUserChange(async (u) => {
+        user = u;
+        const current = ++version;
+        showMine(null);
+        if (!u) return;
+        try {
+          const mine = await api.getMyRating(u, stats.courseId);
+          if (current === version) showMine(mine);
+        } catch (err) {
+          console.error('Loading your rating failed:', err);
+        }
+      });
+
+      buttons.forEach((button) =>
+        button.addEventListener('click', async () => {
+          const value = Number(button.dataset.value);
+          buttons.forEach((b) => (b.disabled = true));
+          try {
+            user ??= (await signInWithGoogle()).user;
+            await api.rateCourse(user, stats.courseId, value);
+            version++;
+            showMine(value);
+            const fresh = (await api.getCourseStats()).get(slug);
+            if (fresh) showStats(widget, fresh);
+            status.textContent = `Thanks! You rated this course ${value} of 5.`;
+          } catch (err) {
+            const code = (err as { code?: string }).code;
+            if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
+            console.error('Saving rating failed:', err);
+            status.textContent = 'Could not save your rating. Please try again.';
+          } finally {
+            buttons.forEach((b) => (b.disabled = false));
+          }
+        }),
+      );
+    }
+  }
+
+  if (widgets.length) init();
+</script>
+
+<style is:global>
+  .bn-rating[hidden],
+  .bn-rating-compact[hidden] {
+    display: none;
+  }
+
+  /* Locked page, signed out: the sign-in card is the call to action there. */
+  html:not([data-bn-auth='in']) .bn-gate ~ .bn-rating {
+    display: none;
+  }
+
+  .bn-rating {
+    --bn-star: #fbbf24;
+    --bn-star-off: var(--sl-color-gray-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-top: 3rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 16px;
+    background: var(--sl-color-bg-nav);
+  }
+
+  .bn-rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .bn-rating-avg {
+    color: var(--sl-color-white);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .bn-rating-static {
+    display: block;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    background: linear-gradient(90deg, var(--bn-star) var(--fill, 0%), var(--bn-star-off) var(--fill, 0%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bn-rating-count {
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+  }
+
+  .bn-rating-input {
+    display: grid;
+    justify-items: start;
+    gap: 0.25rem;
+  }
+
+  .bn-rating-label {
+    color: var(--sl-color-white);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .bn-rating-stars {
+    display: flex;
+  }
+
+  .bn-rating-stars button {
+    padding: 0 3px;
+    border: 0;
+    background: none;
+    color: var(--bn-star-off);
+    font-size: 1.9rem;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .bn-rating-stars button.is-on {
+    color: var(--bn-star);
+  }
+
+  /* Hover preview: light up the hovered star and the ones before it. */
+  .bn-rating-stars:hover button:not(:disabled) {
+    color: var(--bn-star-off);
+  }
+
+  .bn-rating-stars button:not(:disabled):hover,
+  .bn-rating-stars button:not(:disabled):has(~ button:hover) {
+    color: var(--bn-star);
+  }
+
+  .bn-rating-stars button:hover:not(:disabled) {
+    transform: scale(1.15);
+  }
+
+  .bn-rating-stars button:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .bn-rating-stars button:disabled {
+    cursor: progress;
+  }
+
+  .bn-rating-status {
+    min-height: 1.25rem;
+    color: var(--sl-color-gray-2);
+    font-size: 0.8rem;
+  }
+
+  .bn-rating-compact {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 14px;
+    color: var(--sl-color-white);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .bn-rating-compact-star {
+    color: #fbbf24;
+  }
+
+  .bn-rating-compact-count {
+    color: var(--sl-color-gray-2);
+    font-weight: 400;
+  }
+
+  @media (max-width: 560px) {
+    .bn-rating {
+      padding: 1.25rem;
+    }
+  }
+</style>

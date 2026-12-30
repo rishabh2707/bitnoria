@@ -1202,9 +1202,12 @@ html:has(.bn-category-hero) .sl-container {
   background: transparent;
 }
 
+/* Opaque: the backdrop blur has no effect inside Starlight's fixed header,
+   so a translucent background lets the page text show through. */
 .header:has(> .bn-header) .bn-header {
   position: static;
   height: 100%;
+  background: #09101f;
 }
 
 :root[data-theme='light'] .bn-header {

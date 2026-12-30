@@ -5,6 +5,8 @@ description: Explore distributed computing, data processing, streaming technolog
 template: splash
 ---
 
+import CourseRating from '../../../components/CourseRating.astro';
+
 <div class="bn-category-hero">
   <div class="bn-category-eyebrow">
     ENGINEERING KNOWLEDGE BASE / DATA ENGINEERING
@@ -35,6 +37,7 @@ template: splash
       <span class="bn-concept-icon">⚡</span>
       <h3>Apache Spark</h3>
       <p>Distributed processing, RDDs, DataFrames, execution architecture and performance optimization.</p>
+      <CourseRating course="apache-spark" compact />
       <span class="bn-concept-link">Explore topic →</span>
     </a>
 
@@ -42,6 +45,7 @@ template: splash
       <span class="bn-concept-icon">🧊</span>
       <h3>Apache Iceberg</h3>
       <p>Open table formats, snapshots, schema evolution and modern lakehouse architecture.</p>
+      <CourseRating course="apache-iceberg" compact />
       <span class="bn-concept-link">Explore topic →</span>
     </a>
 
@@ -56,6 +60,7 @@ template: splash
       <span class="bn-concept-icon">🔍</span>
       <h3>Elasticsearch</h3>
       <p>Full-text search, query DSL, distributed internals, production operations and vector search.</p>
+      <CourseRating course="elasticsearch" compact />
       <span class="bn-concept-link">Explore topic →</span>
     </a>
 
