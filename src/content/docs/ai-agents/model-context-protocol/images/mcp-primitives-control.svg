@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">Who controls each primitive</title>
+  <desc id="desc">The LLM decides to call tools such as get_order and check_refund_eligibility. The host application reads and attaches resources such as policy://refund and orders://{id}. The user picks prompts such as refund_review and reply_style from a menu. All three are exposed by the order-support MCP server.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="480" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Who controls each primitive</text>
+
+  <rect x="40" y="100" width="220" height="80" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="150.0" y="146.0" text-anchor="middle" class="node" style="fill:#3B0764">LLM</text>
+  <path d="M260 140 L418 140" class="line"/>
+  <text x="340" y="130" text-anchor="middle" class="label">decides to call</text>
+  <rect x="420" y="100" width="340" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="590.0" y="136.0" text-anchor="middle" class="node" style="fill:#0F172A">Tools</text>
+  <text x="590.0" y="160.0" text-anchor="middle" class="sub" style="fill:#475569">get_order, check_refund_eligibility</text>
+  <text x="590" y="202" text-anchor="middle" class="small">model-controlled</text>
+  <path d="M760 140 L898 140" class="thin"/>
+  <rect x="40" y="230" width="220" height="80" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="150.0" y="276.0" text-anchor="middle" class="node" style="fill:#1E3A8A">Host application</text>
+  <path d="M260 270 L418 270" class="line"/>
+  <text x="340" y="260" text-anchor="middle" class="label">reads and attaches</text>
+  <rect x="420" y="230" width="340" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="590.0" y="266.0" text-anchor="middle" class="node" style="fill:#0F172A">Resources</text>
+  <text x="590.0" y="290.0" text-anchor="middle" class="sub" style="fill:#475569">policy://refund, orders://{id}</text>
+  <text x="590" y="332" text-anchor="middle" class="small">application-controlled</text>
+  <path d="M760 270 L898 270" class="thin"/>
+  <rect x="40" y="360" width="220" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="150.0" y="406.0" text-anchor="middle" class="node" style="fill:#7C2D12">User</text>
+  <path d="M260 400 L418 400" class="line"/>
+  <text x="340" y="390" text-anchor="middle" class="label">picks from a menu</text>
+  <rect x="420" y="360" width="340" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="590.0" y="396.0" text-anchor="middle" class="node" style="fill:#0F172A">Prompts</text>
+  <text x="590.0" y="420.0" text-anchor="middle" class="sub" style="fill:#475569">refund_review, reply_style</text>
+  <text x="590" y="462" text-anchor="middle" class="small">user-controlled</text>
+  <path d="M760 400 L898 400" class="thin"/>
+  <rect x="900" y="100" width="260" height="340" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1030.0" y="266.0" text-anchor="middle" class="node" style="fill:#064E3B">order-support</text>
+  <text x="1030.0" y="290.0" text-anchor="middle" class="sub" style="fill:#047857">MCP server</text>
+</svg>

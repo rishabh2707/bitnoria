@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="810" viewBox="0 0 1200 810" role="img" aria-labelledby="title desc">
+  <title id="title">Inside a LangChain agent run</title>
+  <desc id="desc">At startup the agent initializes the MCP server and lists tools. The user asks about refunding ORD-1003. The agent sends the question and three tool definitions to the LLM, which calls get_order; the agent runs it on the MCP server and returns the order. The LLM then calls check_refund_eligibility, gets eligible after 22 days under RP-2026-01, and writes the final answer.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="810" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Inside a LangChain agent run</text>
+
+  <path d="M155.0 157 L155.0 780" class="thin dashed"/>
+  <path d="M451.6666666666667 157 L451.6666666666667 780" class="thin dashed"/>
+  <path d="M748.3333333333334 157 L748.3333333333334 780" class="thin dashed"/>
+  <path d="M1045.0 157 L1045.0 780" class="thin dashed"/>
+  <rect x="40.0" y="85" width="230" height="72" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="155.0" y="127.0" text-anchor="middle" class="node" style="fill:#7C2D12">User</text>
+  <rect x="336.6666666666667" y="85" width="230" height="72" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="451.6666666666667" y="117.0" text-anchor="middle" class="node" style="fill:#3B0764">Agent</text>
+  <text x="451.6666666666667" y="141.0" text-anchor="middle" class="sub" style="fill:#6D28D9">LangChain</text>
+  <rect x="633.3333333333334" y="85" width="230" height="72" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="748.3333333333334" y="127.0" text-anchor="middle" class="node" style="fill:#3B0764">LLM</text>
+  <rect x="930.0" y="85" width="230" height="72" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1045.0" y="127.0" text-anchor="middle" class="node" style="fill:#064E3B">MCP server</text>
+  <text x="748.3333333333334" y="207" text-anchor="middle" class="label">initialize + tools/list (at startup)</text>
+  <path d="M451.6666666666667 216 L1041.0 216" class="line"/>
+  <text x="303.33333333333337" y="251" text-anchor="middle" class="label">“Refund ORD-1003? It&#x27;s broken”</text>
+  <path d="M155.0 260 L447.6666666666667 260" class="line"/>
+  <text x="600.0" y="295" text-anchor="middle" class="label">question + 3 tool definitions</text>
+  <path d="M451.6666666666667 304 L744.3333333333334 304" class="line"/>
+  <text x="600.0" y="339" text-anchor="middle" class="label">call get_order(ORD-1003)</text>
+  <path d="M748.3333333333334 348 L455.6666666666667 348" class="line dashed"/>
+  <text x="748.3333333333334" y="383" text-anchor="middle" class="label">tools/call get_order</text>
+  <path d="M451.6666666666667 392 L1041.0 392" class="line"/>
+  <text x="748.3333333333334" y="427" text-anchor="middle" class="label">Order JSON</text>
+  <path d="M1045.0 436 L455.6666666666667 436" class="line dashed"/>
+  <text x="600.0" y="471" text-anchor="middle" class="label">tool result</text>
+  <path d="M451.6666666666667 480 L744.3333333333334 480" class="line"/>
+  <text x="600.0" y="515" text-anchor="middle" class="label">call check_refund_eligibility(ORD-1003,</text>
+  <text x="600.0" y="533" text-anchor="middle" class="label">defective)</text>
+  <path d="M748.3333333333334 542 L455.6666666666667 542" class="line dashed"/>
+  <text x="748.3333333333334" y="577" text-anchor="middle" class="label">tools/call check_refund_eligibility</text>
+  <path d="M451.6666666666667 586 L1041.0 586" class="line"/>
+  <text x="748.3333333333334" y="621" text-anchor="middle" class="label">eligible, 22 days, RP-2026-01</text>
+  <path d="M1045.0 630 L455.6666666666667 630" class="line dashed"/>
+  <text x="600.0" y="665" text-anchor="middle" class="label">tool result</text>
+  <path d="M451.6666666666667 674 L744.3333333333334 674" class="line"/>
+  <text x="600.0" y="709" text-anchor="middle" class="label">final answer</text>
+  <path d="M748.3333333333334 718 L455.6666666666667 718" class="line dashed"/>
+  <text x="303.33333333333337" y="753" text-anchor="middle" class="label">“Yes, you&#x27;re eligible…”</text>
+  <path d="M451.6666666666667 762 L159.0 762" class="line dashed"/>
+</svg>

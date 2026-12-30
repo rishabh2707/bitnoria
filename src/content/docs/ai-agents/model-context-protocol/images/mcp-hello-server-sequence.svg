@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="558" viewBox="0 0 1000 558" role="img" aria-labelledby="title desc">
+  <title id="title">What happens on the wire</title>
+  <desc id="desc">The client initializes and the server returns its name and capabilities. The client lists tools and receives add and convert_currency with input schemas. It calls add with a=2 and b=3; the SDK validates the arguments against the schema, runs add, and returns the text 5.0.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1000" height="558" fill="#FFFFFF"/>
+  <text x="500.0" y="52" text-anchor="middle" class="heading">What happens on the wire</text>
+
+  <path d="M155.0 157 L155.0 528" class="thin dashed"/>
+  <path d="M845.0 157 L845.0 528" class="thin dashed"/>
+  <rect x="40.0" y="85" width="230" height="72" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="155.0" y="127.0" text-anchor="middle" class="node" style="fill:#1E3A8A">Client</text>
+  <rect x="730.0" y="85" width="230" height="72" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="845.0" y="127.0" text-anchor="middle" class="node" style="fill:#064E3B">hello_server</text>
+  <text x="500.0" y="207" text-anchor="middle" class="label">initialize / discover (protocol version, capabilities)</text>
+  <path d="M155.0 216 L841.0 216" class="line"/>
+  <text x="500.0" y="251" text-anchor="middle" class="label">server name, capabilities (tools)</text>
+  <path d="M845.0 260 L159.0 260" class="line dashed"/>
+  <text x="500.0" y="295" text-anchor="middle" class="label">tools/list</text>
+  <path d="M155.0 304 L841.0 304" class="line"/>
+  <text x="500.0" y="339" text-anchor="middle" class="label">[add, convert_currency] + input schemas</text>
+  <path d="M845.0 348 L159.0 348" class="line dashed"/>
+  <text x="500.0" y="383" text-anchor="middle" class="label">tools/call {name: &quot;add&quot;, arguments: {a: 2, b: 3}}</text>
+  <path d="M155.0 392 L841.0 392" class="line"/>
+  <rect x="695.0" y="410" width="300.0" height="58" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="845.0" y="436" text-anchor="middle" class="note">SDK validates arguments</text>
+  <text x="845.0" y="458" text-anchor="middle" class="note">against the schema, then runs add()</text>
+  <text x="500.0" y="501" text-anchor="middle" class="label">{content: [{type: &quot;text&quot;, text: &quot;5.0&quot;}]}</text>
+  <path d="M845.0 510 L159.0 510" class="line dashed"/>
+</svg>

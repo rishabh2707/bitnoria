@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="575" viewBox="0 0 1200 575" role="img" aria-labelledby="title desc">
+  <title id="title">Testing pyramid for MCP servers and agents</title>
+  <desc id="desc">From top to bottom: manual and exploratory testing with the MCP Inspector and a real model; agent wiring tests with a scripted model and real MCP servers; server tests through the protocol using the in-memory mcp.Client; and many unit tests of plain Python functions such as validators and policies.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="575" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Testing pyramid for MCP servers and agents</text>
+
+  <rect x="380.0" y="95" width="440" height="90" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="600.0" y="136.0" text-anchor="middle" class="node" style="fill:#7C2D12">Manual / exploratory</text>
+  <text x="600.0" y="160.0" text-anchor="middle" class="sub" style="fill:#9A3412">MCP Inspector, real model</text>
+  <rect x="280.0" y="200" width="640" height="90" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="600.0" y="241.0" text-anchor="middle" class="node" style="fill:#0F172A">Agent wiring tests</text>
+  <text x="600.0" y="265.0" text-anchor="middle" class="sub" style="fill:#475569">scripted model, real MCP servers</text>
+  <rect x="180.0" y="305" width="840" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="600.0" y="346.0" text-anchor="middle" class="node" style="fill:#1E3A8A">Server tests through the protocol</text>
+  <text x="600.0" y="370.0" text-anchor="middle" class="sub" style="fill:#1D4ED8">in-memory mcp.Client</text>
+  <rect x="80.0" y="410" width="1040" height="90" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="600.0" y="451.0" text-anchor="middle" class="node" style="fill:#1E3A8A">Unit tests</text>
+  <text x="600.0" y="475.0" text-anchor="middle" class="sub" style="fill:#1D4ED8">plain Python functions (validators, policies)</text>
+  <text x="835" y="135" text-anchor="start" class="small">few · slow · may need an API key</text>
+  <text x="600" y="545" text-anchor="middle" class="note">many · fast · run on every commit</text>
+</svg>

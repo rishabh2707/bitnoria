@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+  <title id="title">Many hosts, shared MCP servers</title>
+  <desc id="desc">Three hosts (a LangChain support agent, VS Code or Cursor, and Claude Desktop) connect to MCP servers owned by data teams. The support agent uses the orders, knowledge base and helpdesk servers; VS Code uses the orders server; Claude Desktop uses the knowledge base server. Each server wraps one system: the orders database, a vector database and a ticketing REST API.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="590" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Many hosts, shared MCP servers</text>
+
+  <rect x="30" y="85" width="300" height="470" rx="16" fill="none" class="thin dashed" style="stroke-width:2"/>
+  <text x="46" y="111" class="group">AI applications (hosts)</text>
+  <rect x="410" y="85" width="360" height="470" rx="16" fill="none" class="thin dashed" style="stroke-width:2"/>
+  <text x="426" y="111" class="group">MCP servers (owned by data teams)</text>
+  <rect x="60" y="140" width="240" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="180.0" y="176.0" text-anchor="middle" class="node" style="fill:#7C2D12">Support agent</text>
+  <text x="180.0" y="200.0" text-anchor="middle" class="sub" style="fill:#9A3412">(LangChain)</text>
+  <rect x="60" y="275" width="240" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="180.0" y="321.0" text-anchor="middle" class="node" style="fill:#7C2D12">VS Code / Cursor</text>
+  <rect x="60" y="410" width="240" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="180.0" y="456.0" text-anchor="middle" class="node" style="fill:#7C2D12">Claude Desktop</text>
+  <rect x="450" y="140" width="280" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="590.0" y="186.0" text-anchor="middle" class="node" style="fill:#064E3B">Orders server</text>
+  <rect x="450" y="275" width="280" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="590.0" y="321.0" text-anchor="middle" class="node" style="fill:#064E3B">Knowledge base server</text>
+  <rect x="450" y="410" width="280" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="590.0" y="456.0" text-anchor="middle" class="node" style="fill:#064E3B">Helpdesk server</text>
+  <path d="M300 165 L448 168" class="line"/>
+  <path d="M300 180 L448 300" class="line"/>
+  <path d="M300 195 L448 435" class="line"/>
+  <path d="M300 315 L448 192" class="line"/>
+  <path d="M300 450 L448 325" class="line"/>
+  <path d="M860 147 L860 213 A150.0 12 0 0 0 1160 213 L1160 147" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <ellipse cx="1010.0" cy="147" rx="150.0" ry="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1010.0" y="192.0" text-anchor="middle" class="node" style="fill:#0F172A">Orders DB</text>
+  <path d="M860 282 L860 348 A150.0 12 0 0 0 1160 348 L1160 282" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <ellipse cx="1010.0" cy="282" rx="150.0" ry="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1010.0" y="327.0" text-anchor="middle" class="node" style="fill:#0F172A">Vector DB</text>
+  <rect x="860" y="410" width="300" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1010.0" y="456.0" text-anchor="middle" class="node" style="fill:#0F172A">Ticketing REST API</text>
+  <path d="M730 180 L858 180" class="line"/>
+  <path d="M730 315 L858 315" class="line"/>
+  <path d="M730 450 L858 450" class="line"/>
+</svg>

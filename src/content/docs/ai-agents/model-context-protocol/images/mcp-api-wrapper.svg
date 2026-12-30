@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+  <title id="title">Wrapping an existing REST API</title>
+  <desc id="desc">The agent or IDE calls create_ticket over MCP. The helpdesk MCP server holds TICKET_API_KEY and calls the existing ticket REST API over HTTPS with an x-api-key header using a pooled httpx client. The API answers 201, 401 or 5xx, and the server returns ticket JSON or a ToolError.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="350" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Wrapping an existing REST API</text>
+
+  <rect x="40" y="170" width="260" height="100" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="170.0" y="216.0" text-anchor="middle" class="node" style="fill:#1E3A8A">Agent / IDE</text>
+  <text x="170.0" y="240.0" text-anchor="middle" class="sub" style="fill:#1D4ED8">(MCP client)</text>
+  <rect x="470" y="160" width="280" height="120" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="610.0" y="216.0" text-anchor="middle" class="node" style="fill:#064E3B">helpdesk MCP server</text>
+  <text x="610.0" y="240.0" text-anchor="middle" class="sub" style="fill:#047857">holds TICKET_API_KEY</text>
+  <rect x="900" y="170" width="260" height="100" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1030.0" y="216.0" text-anchor="middle" class="node" style="fill:#0F172A">Ticket REST API</text>
+  <text x="1030.0" y="240.0" text-anchor="middle" class="sub" style="fill:#475569">(existing system)</text>
+  <path d="M300 195 L468 195" class="line"/>
+  <text x="385" y="127" text-anchor="middle" class="label">MCP:</text>
+  <text x="385" y="145" text-anchor="middle" class="label">create_ticket(title, priority)</text>
+  <path d="M468 248 L302 248" class="line"/>
+  <text x="385" y="305" text-anchor="middle" class="label">Ticket JSON or ToolError</text>
+  <path d="M750 195 L898 195" class="line"/>
+  <text x="825" y="127" text-anchor="middle" class="label">HTTPS + x-api-key header</text>
+  <text x="825" y="145" text-anchor="middle" class="label">pooled httpx client</text>
+  <path d="M898 248 L752 248" class="line"/>
+  <text x="825" y="305" text-anchor="middle" class="label">201 / 401 / 5xx</text>
+</svg>

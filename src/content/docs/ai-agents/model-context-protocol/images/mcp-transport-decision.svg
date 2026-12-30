@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+  <title id="title">Choosing a transport</title>
+  <desc id="desc">If the server needs data on the user&#x27;s machine, use stdio. Otherwise, if several users, agents or machines will share it, use Streamable HTTP. Otherwise, if you need central control of secrets, logs and updates, use Streamable HTTP; if not, stdio is enough.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="690" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Choosing a transport</text>
+
+  <polygon points="420,115.0 650.0,190 420,265.0 190.0,190" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="420" y="175" text-anchor="middle" style="font: bold 15px Arial; fill:#1E3A8A">Does the server need data</text>
+  <text x="420" y="195" text-anchor="middle" style="font: bold 15px Arial; fill:#1E3A8A">on the user&#x27;s machine?</text>
+  <text x="420" y="215" text-anchor="middle" style="font: bold 15px Arial; fill:#1E3A8A">(files, local apps, local creds)</text>
+  <polygon points="420,325.0 650.0,390 420,455.0 190.0,390" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="420" y="385" text-anchor="middle" style="font: bold 15px Arial; fill:#1E3A8A">Will several users, agents</text>
+  <text x="420" y="405" text-anchor="middle" style="font: bold 15px Arial; fill:#1E3A8A">or machines share it?</text>
+  <polygon points="420,525.0 650.0,590 420,655.0 190.0,590" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="420" y="585" text-anchor="middle" style="font: bold 15px Arial; fill:#1E3A8A">Do you need central control</text>
+  <text x="420" y="605" text-anchor="middle" style="font: bold 15px Arial; fill:#1E3A8A">of secrets, logs and updates?</text>
+  <rect x="880" y="150" width="260" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1010.0" y="186.0" text-anchor="middle" class="node" style="fill:#064E3B">stdio</text>
+  <text x="1010.0" y="210.0" text-anchor="middle" class="sub" style="fill:#047857">local subprocess</text>
+  <rect x="880" y="350" width="260" height="80" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="1010.0" y="386.0" text-anchor="middle" class="node" style="fill:#3B0764">Streamable HTTP</text>
+  <text x="1010.0" y="410.0" text-anchor="middle" class="sub" style="fill:#6D28D9">shared remote service</text>
+  <path d="M650 190 L878 190" class="line"/>
+  <text x="764.0" y="182.0" text-anchor="middle" class="label">yes</text>
+  <path d="M420 265 L420 323" class="line"/>
+  <text x="445" y="300" text-anchor="middle" class="label">no</text>
+  <path d="M650 390 L878 390" class="line"/>
+  <text x="764.0" y="382.0" text-anchor="middle" class="label">yes</text>
+  <path d="M420 455 L420 523" class="line"/>
+  <text x="445" y="495" text-anchor="middle" class="label">no</text>
+  <path d="M650 590 L1010 590 L1010 433" class="line"/>
+  <text x="830" y="582" text-anchor="middle" class="label">yes</text>
+  <path d="M190 590 L90 590 L90 95 L1010 95 L1010 147" class="line"/>
+  <text x="140" y="582" text-anchor="middle" class="label">no</text>
+</svg>

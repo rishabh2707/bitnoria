@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">One client API, three transports</title>
+  <desc id="desc">Your Python code uses mcp.Client, which can reach an MCPServer object in the same process (in-memory), a subprocess running python order_server.py (stdio), or a running server at http://host:8000/mcp (Streamable HTTP).</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="430" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">One client API, three transports</text>
+
+  <rect x="40" y="190" width="220" height="80" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="150.0" y="236.0" text-anchor="middle" class="node" style="fill:#0F172A">Your Python code</text>
+  <rect x="340" y="190" width="200" height="80" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="440.0" y="236.0" text-anchor="middle" class="node" style="fill:#1E3A8A">mcp.Client</text>
+  <rect x="780" y="85" width="360" height="90" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="960.0" y="126.0" text-anchor="middle" class="node" style="fill:#064E3B">MCPServer object</text>
+  <text x="960.0" y="150.0" text-anchor="middle" class="sub" style="fill:#047857">(same process)</text>
+  <rect x="780" y="195" width="360" height="90" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="960.0" y="236.0" text-anchor="middle" class="node" style="fill:#064E3B">Subprocess</text>
+  <text x="960.0" y="260.0" text-anchor="middle" class="sub" style="fill:#047857">python order_server.py</text>
+  <rect x="780" y="305" width="360" height="90" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="960.0" y="346.0" text-anchor="middle" class="node" style="fill:#064E3B">Running server</text>
+  <text x="960.0" y="370.0" text-anchor="middle" class="sub" style="fill:#047857">http://host:8000/mcp</text>
+  <path d="M260 230 L338 230" class="line"/>
+  <path d="M540 212 L778 130" class="line"/>
+  <text x="650" y="158" text-anchor="middle" class="label">in-memory</text>
+  <path d="M540 232 L778 240" class="line"/>
+  <text x="660" y="228" text-anchor="middle" class="label">stdio</text>
+  <path d="M540 252 L778 350" class="line"/>
+  <text x="595" y="318" text-anchor="middle" class="label">Streamable HTTP</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="748" viewBox="0 0 1200 748" role="img" aria-labelledby="title desc">
+  <title id="title">Human approval with a LangGraph interrupt</title>
+  <desc id="desc">Your agent code invokes the LangGraph agent. The agent creates a draft, then calls send_draft; the outbox server asks for approval through elicitation, which pauses the graph and returns __interrupt__. Your code shows the email to the operator, who types SEND. Your code resumes the graph with Command(resume=...), send_draft continues with the answer, and the server returns Sent.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="748" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Human approval with a LangGraph interrupt</text>
+
+  <path d="M155.0 157 L155.0 718" class="thin dashed"/>
+  <path d="M451.6666666666667 157 L451.6666666666667 718" class="thin dashed"/>
+  <path d="M748.3333333333334 157 L748.3333333333334 718" class="thin dashed"/>
+  <path d="M1045.0 157 L1045.0 718" class="thin dashed"/>
+  <rect x="40.0" y="85" width="230" height="72" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="155.0" y="127.0" text-anchor="middle" class="node" style="fill:#7C2D12">Operator</text>
+  <rect x="336.6666666666667" y="85" width="230" height="72" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="451.6666666666667" y="127.0" text-anchor="middle" class="node" style="fill:#0F172A">Your agent code</text>
+  <rect x="633.3333333333334" y="85" width="230" height="72" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="748.3333333333334" y="127.0" text-anchor="middle" class="node" style="fill:#3B0764">LangGraph agent</text>
+  <rect x="930.0" y="85" width="230" height="72" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1045.0" y="127.0" text-anchor="middle" class="node" style="fill:#064E3B">outbox server</text>
+  <text x="600.0" y="207" text-anchor="middle" class="label">ainvoke(user message)</text>
+  <path d="M451.6666666666667 216 L744.3333333333334 216" class="line"/>
+  <text x="896.6666666666667" y="251" text-anchor="middle" class="label">create_draft(…)</text>
+  <path d="M748.3333333333334 260 L1041.0 260" class="line"/>
+  <text x="896.6666666666667" y="295" text-anchor="middle" class="label">Draft DRAFT-1a2b</text>
+  <path d="M1045.0 304 L752.3333333333334 304" class="line dashed"/>
+  <text x="896.6666666666667" y="339" text-anchor="middle" class="label">send_draft(DRAFT-1a2b)</text>
+  <path d="M748.3333333333334 348 L1041.0 348" class="line"/>
+  <text x="896.6666666666667" y="383" text-anchor="middle" class="label">needs approval (elicitation)</text>
+  <path d="M1045.0 392 L752.3333333333334 392" class="line dashed"/>
+  <text x="600.0" y="427" text-anchor="middle" class="label">result[&quot;__interrupt__&quot;] (graph paused)</text>
+  <path d="M748.3333333333334 436 L455.6666666666667 436" class="line dashed"/>
+  <text x="303.33333333333337" y="471" text-anchor="middle" class="label">show the email, “Type SEND”</text>
+  <path d="M451.6666666666667 480 L159.0 480" class="line"/>
+  <text x="303.33333333333337" y="515" text-anchor="middle" class="label">SEND</text>
+  <path d="M155.0 524 L447.6666666666667 524" class="line dashed"/>
+  <text x="600.0" y="559" text-anchor="middle" class="label">ainvoke(Command(resume={&quot;responses&quot;: …}))</text>
+  <path d="M451.6666666666667 568 L744.3333333333334 568" class="line"/>
+  <text x="896.6666666666667" y="603" text-anchor="middle" class="label">send_draft continues with the answer</text>
+  <path d="M748.3333333333334 612 L1041.0 612" class="line"/>
+  <text x="896.6666666666667" y="647" text-anchor="middle" class="label">Sent DRAFT-1a2b</text>
+  <path d="M1045.0 656 L752.3333333333334 656" class="line dashed"/>
+  <text x="600.0" y="691" text-anchor="middle" class="label">final answer</text>
+  <path d="M748.3333333333334 700 L455.6666666666667 700" class="line dashed"/>
+</svg>

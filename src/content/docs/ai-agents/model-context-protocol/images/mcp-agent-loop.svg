@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc">
+  <title id="title">How an agent uses MCP tools</title>
+  <desc id="desc">The MCP adapter discovers the server&#x27;s tools and hands them to the agent. For each user message the LLM decides whether to call a tool; the adapter executes the call on the MCP server, the result is added to the conversation, and the loop repeats until the LLM writes the final answer.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="490" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">How an agent uses MCP tools</text>
+
+  <rect x="40" y="200" width="170" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="125.0" y="236.0" text-anchor="middle" class="node" style="fill:#7C2D12">User</text>
+  <text x="125.0" y="260.0" text-anchor="middle" class="sub" style="fill:#9A3412">&quot;Refund ORD-1003?</text>
+  <text x="125.0" y="280.0" text-anchor="middle" class="sub" style="fill:#9A3412">It&#x27;s broken.&quot;</text>
+  <rect x="290" y="170" width="230" height="160" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="405.0" y="216.0" text-anchor="middle" class="node" style="fill:#3B0764">Agent (LLM)</text>
+  <text x="405.0" y="240.0" text-anchor="middle" class="sub" style="fill:#6D28D9">1. think</text>
+  <text x="405.0" y="260.0" text-anchor="middle" class="sub" style="fill:#6D28D9">2. choose a tool + args</text>
+  <text x="405.0" y="280.0" text-anchor="middle" class="sub" style="fill:#6D28D9">4. read the result</text>
+  <text x="405.0" y="300.0" text-anchor="middle" class="sub" style="fill:#6D28D9">5. answer or loop</text>
+  <rect x="610" y="200" width="200" height="100" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="710.0" y="246.0" text-anchor="middle" class="node" style="fill:#1E3A8A">MCP adapter</text>
+  <text x="710.0" y="270.0" text-anchor="middle" class="sub" style="fill:#1D4ED8">MCP client</text>
+  <rect x="900" y="200" width="250" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1025.0" y="236.0" text-anchor="middle" class="node" style="fill:#064E3B">Order MCP server</text>
+  <text x="1025.0" y="260.0" text-anchor="middle" class="sub" style="fill:#047857">get_order</text>
+  <text x="1025.0" y="280.0" text-anchor="middle" class="sub" style="fill:#047857">check_refund_eligibility</text>
+  <path d="M210 240 L288 240" class="line"/>
+  <path d="M288 275 L212 275" class="line"/>
+  <text x="250.0" y="298" text-anchor="middle" class="label">answer</text>
+  <path d="M520 225 L608 225" class="line"/>
+  <text x="564.0" y="215" text-anchor="middle" class="label">tool call</text>
+  <path d="M608 280 L522 280" class="line"/>
+  <text x="565.0" y="302" text-anchor="middle" class="label">ToolMessage</text>
+  <path d="M810 225 L898 225" class="line"/>
+  <text x="854.0" y="215" text-anchor="middle" class="label">tools/call</text>
+  <path d="M898 280 L812 280" class="line"/>
+  <text x="855.0" y="302" text-anchor="middle" class="label">result</text>
+  <text x="710" y="188" text-anchor="middle" class="group">3. execute</text>
+  <text x="600" y="420" text-anchor="middle" class="note">At startup: adapter.list_tools() turns every MCP tool into a LangChain tool (name, description, schema).</text>
+  <text x="600" y="450" text-anchor="middle" class="note">The LLM never touches your database directly — it can only call the tools the server exposes.</text>
+</svg>

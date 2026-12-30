@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">MCP architecture: host, clients and servers</title>
+  <desc id="desc">The host application contains the LLM and one MCP client per server. Each client keeps a one-to-one connection to an MCP server. Local servers run as subprocesses over stdio; remote servers are reached over Streamable HTTP. Servers expose tools, resources and prompts and talk to the real systems.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="600" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">MCP architecture: host, clients and servers</text>
+
+  <rect x="30" y="85" width="400" height="485" rx="16" fill="none" class="thin" style="stroke-width:2"/>
+  <text x="46" y="111" class="group">Host  (Claude Desktop, VS Code, your agent app)</text>
+  <rect x="60" y="125" width="340" height="90" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="230.0" y="166.0" text-anchor="middle" class="node" style="fill:#3B0764">LLM</text>
+  <text x="230.0" y="190.0" text-anchor="middle" class="sub" style="fill:#6D28D9">decides which tool to call</text>
+  <rect x="90" y="245" width="280" height="75" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="230.0" y="278.5" text-anchor="middle" class="node" style="fill:#1E3A8A">MCP client A</text>
+  <text x="230.0" y="302.5" text-anchor="middle" class="sub" style="fill:#1D4ED8">1 : 1 connection</text>
+  <rect x="90" y="350" width="280" height="75" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="230.0" y="383.5" text-anchor="middle" class="node" style="fill:#1E3A8A">MCP client B</text>
+  <text x="230.0" y="407.5" text-anchor="middle" class="sub" style="fill:#1D4ED8">1 : 1 connection</text>
+  <rect x="90" y="455" width="280" height="75" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="230.0" y="488.5" text-anchor="middle" class="node" style="fill:#1E3A8A">MCP client C</text>
+  <text x="230.0" y="512.5" text-anchor="middle" class="sub" style="fill:#1D4ED8">1 : 1 connection</text>
+  <rect x="560" y="245" width="260" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="690.0" y="278.5" text-anchor="middle" class="node" style="fill:#064E3B">Orders server</text>
+  <text x="690.0" y="302.5" text-anchor="middle" class="sub" style="fill:#047857">tools · resources · prompts</text>
+  <path d="M372 282 L558 282" class="both"/>
+  <text x="495" y="273" text-anchor="middle" class="label">local · stdio</text>
+  <rect x="560" y="350" width="260" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="690.0" y="383.5" text-anchor="middle" class="node" style="fill:#064E3B">Files server</text>
+  <text x="690.0" y="407.5" text-anchor="middle" class="sub" style="fill:#047857">sandboxed workspace</text>
+  <path d="M372 387 L558 387" class="both"/>
+  <text x="495" y="378" text-anchor="middle" class="label">local · stdio</text>
+  <rect x="560" y="455" width="260" height="75" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="690.0" y="488.5" text-anchor="middle" class="node" style="fill:#064E3B">CRM server</text>
+  <text x="690.0" y="512.5" text-anchor="middle" class="sub" style="fill:#047857">runs in the cloud</text>
+  <path d="M372 492 L558 492" class="both"/>
+  <text x="495" y="483" text-anchor="middle" class="label">remote · HTTP</text>
+  <rect x="930" y="252" width="240" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1050.0" y="288.0" text-anchor="middle" class="node" style="fill:#0F172A">orders.json / SQL DB</text>
+  <path d="M820 282 L928 282" class="line"/>
+  <rect x="930" y="357" width="240" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1050.0" y="393.0" text-anchor="middle" class="node" style="fill:#0F172A">./workspace folder</text>
+  <path d="M820 387 L928 387" class="line"/>
+  <rect x="930" y="462" width="240" height="60" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1050.0" y="498.0" text-anchor="middle" class="node" style="fill:#0F172A">CRM REST API</text>
+  <path d="M820 492 L928 492" class="line"/>
+  <text x="690" y="140" text-anchor="middle" class="note">Servers are small programs you write once</text>
+  <text x="690" y="165" text-anchor="middle" class="note">and reuse from any MCP-compatible host.</text>
+  <path d="M230 215 L230 243" class="both"/>
+</svg>

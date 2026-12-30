@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">CI/CD pipeline for an MCP server</title>
+  <desc id="desc">git push triggers pytest with in-memory protocol tests, then a tool-list snapshot check to detect accidental changes, then docker build and image scan, deploy to staging, a smoke test of /health and call_tool, and finally a rolling deploy to production.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="420" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">CI/CD pipeline for an MCP server</text>
+
+  <rect x="40" y="100" width="250" height="100" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="165.0" y="156.0" text-anchor="middle" class="node" style="fill:#0F172A">1. git push</text>
+  <rect x="330" y="100" width="250" height="100" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="455.0" y="146.0" text-anchor="middle" class="node" style="fill:#1E3A8A">2. pytest</text>
+  <text x="455.0" y="170.0" text-anchor="middle" class="sub" style="fill:#1D4ED8">in-memory protocol tests</text>
+  <rect x="620" y="100" width="250" height="100" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="745.0" y="146.0" text-anchor="middle" class="node" style="fill:#1E3A8A">3. Tool-list snapshot</text>
+  <text x="745.0" y="170.0" text-anchor="middle" class="sub" style="fill:#1D4ED8">detect accidental changes</text>
+  <rect x="910" y="100" width="250" height="100" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="1035.0" y="156.0" text-anchor="middle" class="node" style="fill:#1E3A8A">4. docker build + scan</text>
+  <rect x="910" y="280" width="250" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="1035.0" y="336.0" text-anchor="middle" class="node" style="fill:#7C2D12">5. Deploy to staging</text>
+  <rect x="620" y="280" width="250" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="745.0" y="326.0" text-anchor="middle" class="node" style="fill:#7C2D12">6. Smoke test</text>
+  <text x="745.0" y="350.0" text-anchor="middle" class="sub" style="fill:#9A3412">/health + call_tool</text>
+  <rect x="330" y="280" width="250" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="455.0" y="326.0" text-anchor="middle" class="node" style="fill:#064E3B">7. Deploy to production</text>
+  <text x="455.0" y="350.0" text-anchor="middle" class="sub" style="fill:#047857">rolling update</text>
+  <path d="M290 150 L328 150" class="line"/>
+  <path d="M580 150 L618 150" class="line"/>
+  <path d="M870 150 L908 150" class="line"/>
+  <path d="M1035 200 L1035 278" class="line"/>
+  <path d="M910 330 L872 330" class="line"/>
+  <path d="M620 330 L582 330" class="line"/>
+</svg>

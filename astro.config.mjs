@@ -130,6 +130,31 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: 'Model Context Protocol (MCP)',
+          items: [
+            {
+              label: 'Phase 1 – Foundations',
+              items: [{ autogenerate: { directory: 'ai-agents/model-context-protocol/phase-1-foundations' } }],
+            },
+            {
+              label: 'Phase 2 – Building MCP Servers',
+              items: [{ autogenerate: { directory: 'ai-agents/model-context-protocol/phase-2-building-servers' } }],
+            },
+            {
+              label: 'Phase 3 – Using MCP in Agents',
+              items: [{ autogenerate: { directory: 'ai-agents/model-context-protocol/phase-3-agents' } }],
+            },
+            {
+              label: 'Phase 4 – Real-World Use Cases',
+              items: [{ autogenerate: { directory: 'ai-agents/model-context-protocol/phase-4-use-cases' } }],
+            },
+            {
+              label: 'Phase 5 – Production',
+              items: [{ autogenerate: { directory: 'ai-agents/model-context-protocol/phase-5-production' } }],
+            },
+          ],
+        },
       ],
     }),
   ],

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways a host connects</title>
+  <desc id="desc">A host such as VS Code, Claude or Cursor either launches a command such as python order_server.py over stdio, or connects to a URL such as http://127.0.0.1:8000/mcp over HTTP.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="350" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Two ways a host connects</text>
+
+  <rect x="60" y="140" width="300" height="110" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="210.0" y="191.0" text-anchor="middle" class="node" style="fill:#1E3A8A">Host</text>
+  <text x="210.0" y="215.0" text-anchor="middle" class="sub" style="fill:#1D4ED8">(VS Code, Claude, Cursor)</text>
+  <rect x="760" y="85" width="380" height="90" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="950.0" y="126.0" text-anchor="middle" class="node" style="fill:#064E3B">Local server</text>
+  <text x="950.0" y="150.0" text-anchor="middle" class="sub" style="fill:#047857">python order_server.py</text>
+  <rect x="760" y="215" width="380" height="90" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="950.0" y="256.0" text-anchor="middle" class="node" style="fill:#064E3B">Remote server</text>
+  <text x="950.0" y="280.0" text-anchor="middle" class="sub" style="fill:#047857">http://127.0.0.1:8000/mcp</text>
+  <path d="M360 180 L758 130" class="line"/>
+  <text x="540" y="140" text-anchor="middle" class="label">stdio: launch a command</text>
+  <path d="M360 210 L758 260" class="line"/>
+  <text x="560" y="262" text-anchor="middle" class="label">HTTP: connect to a URL</text>
+</svg>

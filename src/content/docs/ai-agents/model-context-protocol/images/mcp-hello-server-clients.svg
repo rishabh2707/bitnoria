@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to talk to hello_server</title>
+  <desc id="desc">The same hello_server.py can be reached by client_inmemory.py in the same process, by client_stdio.py over stdin and stdout, and by the MCP Inspector in the browser through a stdio proxy.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="450" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Three ways to talk to hello_server</text>
+
+  <rect x="60" y="100" width="320" height="80" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="220.0" y="146.0" text-anchor="middle" class="node" style="fill:#1E3A8A">client_inmemory.py</text>
+  <rect x="60" y="215" width="320" height="80" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="220.0" y="261.0" text-anchor="middle" class="node" style="fill:#1E3A8A">client_stdio.py</text>
+  <rect x="60" y="330" width="320" height="80" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="220.0" y="366.0" text-anchor="middle" class="node" style="fill:#1E3A8A">MCP Inspector</text>
+  <text x="220.0" y="390.0" text-anchor="middle" class="sub" style="fill:#1D4ED8">(browser)</text>
+  <rect x="820" y="195" width="320" height="120" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="980.0" y="251.0" text-anchor="middle" class="node" style="fill:#064E3B">hello_server.py</text>
+  <text x="980.0" y="275.0" text-anchor="middle" class="sub" style="fill:#047857">(MCPServer)</text>
+  <path d="M380 140 L818 228" class="line"/>
+  <text x="600" y="170" text-anchor="middle" class="label">same process</text>
+  <path d="M380 255 L818 255" class="line"/>
+  <text x="600" y="247" text-anchor="middle" class="label">stdin / stdout</text>
+  <path d="M380 370 L818 282" class="line"/>
+  <text x="600" y="302" text-anchor="middle" class="label">stdio via proxy</text>
+</svg>

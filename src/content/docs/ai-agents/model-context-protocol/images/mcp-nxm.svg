@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="545" viewBox="0 0 1200 545" role="img" aria-labelledby="title desc">
+  <title id="title">The N × M integration problem</title>
+  <desc id="desc">Without MCP every AI application needs a custom connector for every tool: 3 apps and 3 systems mean 9 integrations. With MCP each app implements the client once and each system exposes one MCP server, so 3 plus 3 means 6 standard connections.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="545" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">The N × M integration problem</text>
+
+  <rect x="30" y="80" width="550" height="440" rx="16" fill="none" class="thin dashed" style="stroke-width:2"/>
+  <text x="46" y="106" class="group">Without MCP: N × M custom connectors</text>
+  <rect x="620" y="80" width="550" height="440" rx="16" fill="none" class="thin dashed" style="stroke-width:2"/>
+  <text x="636" y="106" class="group">With MCP: N + M standard connections</text>
+  <rect x="60" y="130" width="180" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="150.0" y="176.0" text-anchor="middle" class="node" style="fill:#7C2D12">Support chatbot</text>
+  <rect x="60" y="250" width="180" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="150.0" y="296.0" text-anchor="middle" class="node" style="fill:#7C2D12">IDE assistant</text>
+  <rect x="60" y="370" width="180" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="150.0" y="416.0" text-anchor="middle" class="node" style="fill:#7C2D12">Ops agent</text>
+  <rect x="370" y="130" width="180" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="460.0" y="176.0" text-anchor="middle" class="node" style="fill:#064E3B">Orders DB</text>
+  <rect x="370" y="250" width="180" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="460.0" y="296.0" text-anchor="middle" class="node" style="fill:#064E3B">Ticketing API</text>
+  <rect x="370" y="370" width="180" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="460.0" y="416.0" text-anchor="middle" class="node" style="fill:#064E3B">File storage</text>
+  <path d="M240 170 L368 170" class="redline"/>
+  <path d="M240 170 L368 290" class="redline"/>
+  <path d="M240 170 L368 410" class="redline"/>
+  <path d="M240 290 L368 170" class="redline"/>
+  <path d="M240 290 L368 290" class="redline"/>
+  <path d="M240 290 L368 410" class="redline"/>
+  <path d="M240 410 L368 170" class="redline"/>
+  <path d="M240 410 L368 290" class="redline"/>
+  <path d="M240 410 L368 410" class="redline"/>
+  <text x="305" y="500" text-anchor="middle" class="note">9 bespoke integrations to build and maintain</text>
+  <rect x="645" y="130" width="170" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="730.0" y="166.0" text-anchor="middle" class="node" style="fill:#7C2D12">Support chatbot</text>
+  <text x="730.0" y="190.0" text-anchor="middle" class="sub" style="fill:#9A3412">MCP client</text>
+  <rect x="645" y="250" width="170" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="730.0" y="286.0" text-anchor="middle" class="node" style="fill:#7C2D12">IDE assistant</text>
+  <text x="730.0" y="310.0" text-anchor="middle" class="sub" style="fill:#9A3412">MCP client</text>
+  <rect x="645" y="370" width="170" height="80" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="730.0" y="406.0" text-anchor="middle" class="node" style="fill:#7C2D12">Ops agent</text>
+  <text x="730.0" y="430.0" text-anchor="middle" class="sub" style="fill:#9A3412">MCP client</text>
+  <rect x="975" y="130" width="170" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1060.0" y="166.0" text-anchor="middle" class="node" style="fill:#064E3B">Orders DB</text>
+  <text x="1060.0" y="190.0" text-anchor="middle" class="sub" style="fill:#047857">MCP server</text>
+  <rect x="975" y="250" width="170" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1060.0" y="286.0" text-anchor="middle" class="node" style="fill:#064E3B">Ticketing API</text>
+  <text x="1060.0" y="310.0" text-anchor="middle" class="sub" style="fill:#047857">MCP server</text>
+  <rect x="975" y="370" width="170" height="80" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1060.0" y="406.0" text-anchor="middle" class="node" style="fill:#064E3B">File storage</text>
+  <text x="1060.0" y="430.0" text-anchor="middle" class="sub" style="fill:#047857">MCP server</text>
+  <rect x="845" y="252" width="100" height="36" rx="18.0" fill="url(#blue)"/>
+  <text x="895.0" y="276.0" text-anchor="middle" style="font: bold 17px Arial; fill:#FFFFFF">MCP</text>
+  <path d="M815 170 L843 270" class="line"/>
+  <path d="M815 290 L843 270" class="line"/>
+  <path d="M815 410 L843 270" class="line"/>
+  <path d="M947 270 L973 170" class="line"/>
+  <path d="M947 270 L973 290" class="line"/>
+  <path d="M947 270 L973 410" class="line"/>
+  <text x="895" y="500" text-anchor="middle" class="note">6 connections, one shared protocol</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="766" viewBox="0 0 1200 766" role="img" aria-labelledby="title desc">
+  <title id="title">Capstone run: refund, ticket, approved email</title>
+  <desc id="desc">The agent gets order ORD-1003 from the orders server (delivered 2026-12-08, paid) and checks refund eligibility (eligible, 22 of 30 days). It creates high-priority ticket TCK-3 in the helpdesk, creates an email draft in the outbox and calls send_draft. The outbox asks the human to confirm, the human replies SEND, and the email is sent.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse"><path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/></marker>
+    <marker id="arrowred" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#F87171"/></marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .redline { stroke: #F87171; stroke-width: 1.8; fill: none; marker-end: url(#arrowred); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1200" height="766" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Capstone run: refund, ticket, approved email</text>
+
+  <path d="M140.0 157 L140.0 736" class="thin dashed"/>
+  <path d="M370.0 157 L370.0 736" class="thin dashed"/>
+  <path d="M600.0 157 L600.0 736" class="thin dashed"/>
+  <path d="M830.0 157 L830.0 736" class="thin dashed"/>
+  <path d="M1060.0 157 L1060.0 736" class="thin dashed"/>
+  <rect x="40.0" y="85" width="200.0" height="72" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="140.0" y="127.0" text-anchor="middle" class="node" style="fill:#3B0764">Agent</text>
+  <rect x="270.0" y="85" width="200.0" height="72" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="370.0" y="117.0" text-anchor="middle" class="node" style="fill:#064E3B">orders</text>
+  <text x="370.0" y="141.0" text-anchor="middle" class="sub" style="fill:#047857">HTTP</text>
+  <rect x="500.0" y="85" width="200.0" height="72" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="600.0" y="117.0" text-anchor="middle" class="node" style="fill:#064E3B">helpdesk</text>
+  <text x="600.0" y="141.0" text-anchor="middle" class="sub" style="fill:#047857">stdio → REST</text>
+  <rect x="730.0" y="85" width="200.0" height="72" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="830.0" y="117.0" text-anchor="middle" class="node" style="fill:#064E3B">outbox</text>
+  <text x="830.0" y="141.0" text-anchor="middle" class="sub" style="fill:#047857">stdio</text>
+  <rect x="960.0" y="85" width="200.0" height="72" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="1060.0" y="127.0" text-anchor="middle" class="node" style="fill:#7C2D12">Human</text>
+  <text x="255.0" y="207" text-anchor="middle" class="label">orders_get_order(ORD-1003)</text>
+  <path d="M140.0 216 L366.0 216" class="line"/>
+  <text x="255.0" y="251" text-anchor="middle" class="label">Delivered 2026-12-08, Paid</text>
+  <path d="M370.0 260 L144.0 260" class="line dashed"/>
+  <text x="255.0" y="295" text-anchor="middle" class="label">orders_check_refund_eligibility</text>
+  <text x="255.0" y="313" text-anchor="middle" class="label">(defective)</text>
+  <path d="M140.0 322 L366.0 322" class="line"/>
+  <text x="255.0" y="357" text-anchor="middle" class="label">eligible (22 of 30 days)</text>
+  <path d="M370.0 366 L144.0 366" class="line dashed"/>
+  <text x="370.0" y="401" text-anchor="middle" class="label">helpdesk_create_ticket(high)</text>
+  <path d="M140.0 410 L596.0 410" class="line"/>
+  <text x="370.0" y="445" text-anchor="middle" class="label">TCK-3</text>
+  <path d="M600.0 454 L144.0 454" class="line dashed"/>
+  <text x="485.0" y="489" text-anchor="middle" class="label">outbox_create_draft(amit@example.com)</text>
+  <path d="M140.0 498 L826.0 498" class="line"/>
+  <text x="485.0" y="533" text-anchor="middle" class="label">DRAFT-xxxx</text>
+  <path d="M830.0 542 L144.0 542" class="line dashed"/>
+  <text x="485.0" y="577" text-anchor="middle" class="label">outbox_send_draft(DRAFT-xxxx)</text>
+  <path d="M140.0 586 L826.0 586" class="line"/>
+  <text x="945.0" y="621" text-anchor="middle" class="label">elicitation: “Send this email?”</text>
+  <path d="M830.0 630 L1056.0 630" class="line"/>
+  <text x="945.0" y="665" text-anchor="middle" class="label">SEND (accept)</text>
+  <path d="M1060.0 674 L834.0 674" class="line dashed"/>
+  <text x="485.0" y="709" text-anchor="middle" class="label">Sent</text>
+  <path d="M830.0 718 L144.0 718" class="line dashed"/>
+</svg>
