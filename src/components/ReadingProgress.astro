@@ -1,0 +1,88 @@
+---
+/**
+ * Thin bar on the top edge of the page that fills as the reader scrolls through
+ * the article, and empties again when they scroll back up.
+ *
+ * Usage: <ReadingProgress /> or <ReadingProgress target="#my-article" />
+ */
+interface Props {
+  /** CSS selector of the element whose reading progress is tracked. */
+  target?: string;
+}
+
+const { target = '.sl-markdown-content' } = Astro.props;
+---
+
+<div class="bn-reading-progress" data-target={target} aria-hidden="true">
+  <span></span>
+</div>
+
+<style>
+  .bn-reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* Above the sticky header (z-index 100), so it sits on the top edge. */
+    z-index: 101;
+    height: 3px;
+    pointer-events: none;
+  }
+
+  /* Bright gradient with a glow so it stands out on the dark header. */
+  .bn-reading-progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #22d3ee, #60a5fa 50%, #c084fc);
+    box-shadow: 0 0 8px rgba(96, 165, 250, 0.8), 0 0 2px rgba(34, 211, 238, 0.9);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  :global(:root[data-theme='light']) .bn-reading-progress span {
+    background: linear-gradient(90deg, #387eff, #8144ed);
+    box-shadow: none;
+  }
+</style>
+
+<script>
+  const bars = document.querySelectorAll<HTMLElement>('.bn-reading-progress');
+
+  const update = () => {
+    const navHeight = document.querySelector('header')?.offsetHeight ?? 0;
+
+    bars.forEach((bar) => {
+      const content = document.querySelector<HTMLElement>(bar.dataset.target!);
+      const fill = bar.firstElementChild as HTMLElement | null;
+      if (!content || !fill) return;
+
+      // 0 when the article top meets the header, 1 when its bottom reaches the viewport bottom.
+      const top = content.getBoundingClientRect().top + window.scrollY;
+      const start = top - navHeight;
+      const end = top + content.offsetHeight - window.innerHeight;
+      const progress = end > start ? (window.scrollY - start) / (end - start) : 1;
+
+      fill.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`;
+    });
+  };
+
+  let queued = false;
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+
+  if (bars.length) {
+    // Escape any parent stacking context so the bar can sit above the header.
+    bars.forEach((bar) => document.body.append(bar));
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    // Images and diagrams loading in change the article height.
+    window.addEventListener('load', schedule);
+  }
+</script>

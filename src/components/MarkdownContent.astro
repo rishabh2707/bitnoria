@@ -1,9 +1,12 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import AdPlaceholder from './AdPlaceholder.astro';
+import ReadingProgress from './ReadingProgress.astro';
 
 const { hasSidebar } = Astro.locals.starlightRoute;
 ---
+
+{hasSidebar && <ReadingProgress />}
 
 <Default><slot /></Default>
 

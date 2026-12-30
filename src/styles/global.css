@@ -1220,6 +1220,49 @@ html:has(.bn-category-hero) .sl-container {
   :root {
     --sl-nav-height: 6.5rem;
   }
+
+  /* Doc pages on phones: brand + actions on row 1, nav links on row 2,
+     together exactly filling --sl-nav-height (8 + 52 + 36 + 8 = 104px). */
+  .header:has(> .bn-header) .bn-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 52px 36px;
+    grid-template-areas:
+      'brand actions'
+      'nav nav';
+    align-items: center;
+    gap: 0 10px;
+    min-height: 0;
+    padding: 8px 4%;
+  }
+
+  .header:has(> .bn-header) .bn-brand {
+    grid-area: brand;
+  }
+
+  .header:has(> .bn-header) .bn-header-right {
+    grid-area: actions;
+    justify-self: end;
+    gap: 10px;
+  }
+
+  .header:has(> .bn-header) .bn-nav {
+    grid-area: nav;
+    height: 100%;
+    border-top: 1px solid var(--bn-border);
+  }
+
+  /* Align Starlight's menu button with the first row. */
+  .sl-menu-button {
+    top: calc(8px + (52px - var(--sl-menu-button-size)) / 2);
+  }
+}
+
+/* Keep the header actions clear of Starlight's fixed menu button. */
+@media (max-width: 49.99rem) {
+  html:has(.sl-menu-button) .header .bn-header-right {
+    padding-right: calc(var(--sl-menu-button-size) + 10px);
+  }
 }
 
 .content-panel + .content-panel {
