@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="500"
+     viewBox="0 0 1200 500"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Hybrid Search and Reranking</title>
+  <desc id="desc">The query runs as both a BM25 keyword search and a dense vector search. Their rankings are merged with reciprocal rank fusion, the top 20 to 50 candidates are reranked by a cross-encoder such as bge-reranker-v2-m3, and the top 3 go to the LLM or user.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="500" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Hybrid Search and Reranking</text>
+  <rect x="40" y="210" width="170" height="110" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="125.0" y="251" text-anchor="middle" class="node" style="fill:#7C2D12">Query</text>
+  <text x="125.0" y="277" text-anchor="middle" class="sub" style="fill:#9A3412">"RMA for a</text>
+  <text x="125.0" y="297" text-anchor="middle" class="sub" style="fill:#9A3412">broken TV"</text>
+  <rect x="290" y="110" width="210" height="110" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="395.0" y="151" text-anchor="middle" class="node" style="fill:#0F172A">Keyword (BM25)</text>
+  <text x="395.0" y="177" text-anchor="middle" class="sub" style="fill:#475569">exact terms:</text>
+  <text x="395.0" y="197" text-anchor="middle" class="sub" style="fill:#475569">"RMA"</text>
+  <rect x="290" y="310" width="210" height="110" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="395.0" y="351" text-anchor="middle" class="node" style="fill:#3B0764">Dense vectors</text>
+  <text x="395.0" y="377" text-anchor="middle" class="sub" style="fill:#6D28D9">meaning:</text>
+  <text x="395.0" y="397" text-anchor="middle" class="sub" style="fill:#6D28D9">"broken" ≈ "damaged"</text>
+  <rect x="580" y="210" width="170" height="110" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="665.0" y="261" text-anchor="middle" class="node" style="fill:#FFFFFF">RRF fusion</text>
+  <text x="665.0" y="287" text-anchor="middle" class="sub" style="fill:#DBEAFE">Σ 1 / (60 + rank)</text>
+  <rect x="820" y="210" width="160" height="110" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="900.0" y="251" text-anchor="middle" class="node" style="fill:#1E3A8A">Reranker</text>
+  <text x="900.0" y="277" text-anchor="middle" class="sub" style="fill:#1D4ED8">bge-reranker-</text>
+  <text x="900.0" y="297" text-anchor="middle" class="sub" style="fill:#1D4ED8">v2-m3</text>
+  <rect x="1040" y="210" width="130" height="110" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1105.0" y="251" text-anchor="middle" class="node" style="fill:#064E3B">Top 3</text>
+  <text x="1105.0" y="277" text-anchor="middle" class="sub" style="fill:#047857">to the LLM</text>
+  <text x="1105.0" y="297" text-anchor="middle" class="sub" style="fill:#047857">or the user</text>
+  <path d="M210 250 L250 250 L250 165 L288 165" class="line"/>
+  <path d="M210 280 L250 280 L250 365 L288 365" class="line"/>
+  <path d="M500 165 L540 165 L540 250 L578 250" class="line"/>
+  <path d="M500 365 L540 365 L540 280 L578 280" class="line"/>
+  <path d="M750 265 L818 265" class="line"/>
+  <text x="784.0" y="255.0" text-anchor="middle" class="label">top 20-50</text>
+  <path d="M980 265 L1038 265" class="line"/>
+  <text x="600" y="470" text-anchor="middle" class="note">Stage 1: fast, broad recall (hybrid).   Stage 2: slow, precise ordering (rerank).</text>
+</svg>

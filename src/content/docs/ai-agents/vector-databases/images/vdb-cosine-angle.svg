@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="560"
+     viewBox="0 0 1200 560"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Cosine Similarity Measures the Angle</title>
+  <desc id="desc">Three panels: a small angle between two vectors gives cosine near 0.9 (similar), 90 degrees gives 0 (unrelated) and 180 degrees gives -1 (opposite). Formula: cosine equals the dot product divided by the product of the lengths.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Cosine Similarity Measures the Angle</text>
+  <rect x="60" y="90" width="340" height="330" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="230" y="122" text-anchor="middle" class="node" style="fill:#059669">Similar</text>
+  <circle cx="180" cy="290" r="4" fill="#0F172A"/>
+  <path d="M180 290 L298.2 269.2" stroke="#2563EB" stroke-width="3.5" marker-end="url(#arrow)"/>
+  <path d="M180 290 L278.3 221.2" stroke="#059669" stroke-width="3.5" marker-end="url(#arrow)"/>
+  <text x="304.176930361465" y="261.16221867996836" text-anchor="start" class="group" style="fill:#1D4ED8">A</text>
+  <text x="286.29824531467904" y="213.17082763787448" text-anchor="start" class="group" style="fill:#059669">B</text>
+  <path d="M219.4 283.1 A40 40 0 0 0 212.8 267.1" stroke="#94A3B8" stroke-width="2" fill="none"/>
+  <text x="180" y="360" text-anchor="middle" class="group" style="fill:#059669">θ = 25°   →   cos θ ≈ 0.9</text>
+  <text x="180" y="395" text-anchor="middle" class="small">"refund policy" vs "money back rules"</text>
+  <rect x="430" y="90" width="340" height="330" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="600" y="122" text-anchor="middle" class="node" style="fill:#EA580C">Unrelated</text>
+  <circle cx="550" cy="290" r="4" fill="#0F172A"/>
+  <path d="M550 290 L668.2 269.2" stroke="#2563EB" stroke-width="3.5" marker-end="url(#arrow)"/>
+  <path d="M550 290 L529.2 171.8" stroke="#EA580C" stroke-width="3.5" marker-end="url(#arrow)"/>
+  <text x="674.176930361465" y="261.16221867996836" text-anchor="start" class="group" style="fill:#1D4ED8">A</text>
+  <text x="537.1622186799684" y="163.82306963853503" text-anchor="start" class="group" style="fill:#EA580C">B</text>
+  <path d="M589.4 283.1 A40 40 0 0 0 543.1 250.6" stroke="#94A3B8" stroke-width="2" fill="none"/>
+  <text x="550" y="360" text-anchor="middle" class="group" style="fill:#EA580C">θ = 90°   →   cos θ = 0</text>
+  <text x="550" y="395" text-anchor="middle" class="small">"refund policy" vs "football score"</text>
+  <rect x="800" y="90" width="340" height="330" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="970" y="122" text-anchor="middle" class="node" style="fill:#DC2626">Opposite</text>
+  <circle cx="970" cy="290" r="4" fill="#0F172A"/>
+  <path d="M970 290 L1090.0 290.0" stroke="#2563EB" stroke-width="3.5" marker-end="url(#arrow)"/>
+  <path d="M970 290 L850.0 290.0" stroke="#DC2626" stroke-width="3.5" marker-end="url(#arrow)"/>
+  <text x="1096.0" y="282.0" text-anchor="start" class="group" style="fill:#1D4ED8">A</text>
+  <text x="832.0" y="282.0" text-anchor="start" class="group" style="fill:#DC2626">B</text>
+  <path d="M1010.0 290.0 A40 40 0 0 0 930.0 290.0" stroke="#94A3B8" stroke-width="2" fill="none"/>
+  <text x="970" y="360" text-anchor="middle" class="group" style="fill:#DC2626">θ = 180°   →   cos θ = -1</text>
+  <text x="970" y="395" text-anchor="middle" class="small">rare with text embeddings</text>
+  <rect x="250" y="445" width="700" height="85" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="600.0" y="484" text-anchor="middle" class="node" style="fill:#FFFFFF">cos θ = (A · B) / (‖A‖ × ‖B‖)</text>
+  <text x="600.0" y="510" text-anchor="middle" class="sub" style="fill:#DBEAFE">1 = same direction · 0 = unrelated · -1 = opposite</text>
+</svg>

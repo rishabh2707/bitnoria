@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="560"
+     viewBox="0 0 1200 560"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Embeddings Place Meaning in Space</title>
+  <desc id="desc">A two-dimensional illustration: animals, vehicles and fruit form separate clusters. The query kitten lands next to cat. Real embeddings have 1536 or 3072 dimensions but work the same way.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Embeddings Place Meaning in Space</text>
+  <rect x="90" y="100" width="640" height="420" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M120 490 L710 490" class="line"/>
+  <path d="M120 490 L120 120" class="line"/>
+  <text x="700" y="510" text-anchor="end" class="small">dimension 1</text>
+  <text x="130" y="140" text-anchor="start" class="small">dimension 2</text>
+  <ellipse cx="250.0" cy="168.75" rx="105" ry="62" fill="#7C3AED" fill-opacity="0.08" stroke="#7C3AED" stroke-opacity="0.5" stroke-dasharray="6 4"/>
+  <circle cx="200" cy="170" r="7" fill="#7C3AED"/>
+  <text x="212" y="175" text-anchor="start" class="label">dog</text>
+  <circle cx="240" cy="200" r="7" fill="#7C3AED"/>
+  <text x="252" y="205" text-anchor="start" class="label">puppy</text>
+  <circle cx="300" cy="165" r="7" fill="#7C3AED"/>
+  <text x="312" y="170" text-anchor="start" class="label">cat</text>
+  <circle cx="260" cy="140" r="7" fill="#7C3AED"/>
+  <text x="272" y="145" text-anchor="start" class="label">lion</text>
+  <ellipse cx="582.5" cy="350.0" rx="105" ry="62" fill="#EA580C" fill-opacity="0.08" stroke="#EA580C" stroke-opacity="0.5" stroke-dasharray="6 4"/>
+  <circle cx="560" cy="330" r="7" fill="#EA580C"/>
+  <text x="572" y="335" text-anchor="start" class="label">car</text>
+  <circle cx="610" cy="370" r="7" fill="#EA580C"/>
+  <text x="622" y="375" text-anchor="start" class="label">truck</text>
+  <circle cx="540" cy="390" r="7" fill="#EA580C"/>
+  <text x="552" y="395" text-anchor="start" class="label">bus</text>
+  <circle cx="620" cy="310" r="7" fill="#EA580C"/>
+  <text x="632" y="315" text-anchor="start" class="label">bicycle</text>
+  <ellipse cx="260.0" cy="436.6666666666667" rx="105" ry="62" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-opacity="0.5" stroke-dasharray="6 4"/>
+  <circle cx="230" cy="410" r="7" fill="#059669"/>
+  <text x="242" y="415" text-anchor="start" class="label">apple</text>
+  <circle cx="300" cy="440" r="7" fill="#059669"/>
+  <text x="312" y="445" text-anchor="start" class="label">banana</text>
+  <circle cx="250" cy="460" r="7" fill="#059669"/>
+  <text x="262" y="465" text-anchor="start" class="label">mango</text>
+  <circle cx="330" cy="195" r="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+  <text x="344" y="217" text-anchor="start" class="label" style="fill:#1D4ED8;font-weight:bold">query: "kitten"</text>
+  <path d="M323 190 L308 169" class="thin dashed"/>
+  <rect x="780" y="120" width="380" height="110" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="970.0" y="161" text-anchor="middle" class="node" style="fill:#3B0764">Similar meaning = close</text>
+  <text x="970.0" y="187" text-anchor="middle" class="sub" style="fill:#6D28D9">"cat", "kitten", "puppy" end up</text>
+  <text x="970.0" y="207" text-anchor="middle" class="sub" style="fill:#6D28D9">near each other</text>
+  <rect x="780" y="255" width="380" height="110" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="970.0" y="296" text-anchor="middle" class="node" style="fill:#7C2D12">Different meaning = far</text>
+  <text x="970.0" y="322" text-anchor="middle" class="sub" style="fill:#9A3412">"kitten" is far from "truck"</text>
+  <text x="970.0" y="342" text-anchor="middle" class="sub" style="fill:#9A3412">and "banana"</text>
+  <rect x="780" y="390" width="380" height="110" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="970.0" y="431" text-anchor="middle" class="node" style="fill:#1E3A8A">Real embeddings</text>
+  <text x="970.0" y="457" text-anchor="middle" class="sub" style="fill:#1D4ED8">1536 or 3072 dimensions,</text>
+  <text x="970.0" y="477" text-anchor="middle" class="sub" style="fill:#1D4ED8">not 2 - same idea</text>
+</svg>

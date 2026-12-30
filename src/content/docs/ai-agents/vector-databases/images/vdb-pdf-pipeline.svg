@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="530"
+     viewBox="0 0 1200 530"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Chat with Your PDFs</title>
+  <desc id="desc">The ingestion module extracts text from a PDF page by page, cleans it, chunks each page, embeds the chunks and upserts them to the pdf-docs namespace with source and page metadata. A question is embedded, matching chunks are retrieved, and gpt-4o-mini answers with page citations.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="530" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Chat with Your PDFs</text>
+  <text x="40" y="110" text-anchor="start" class="group" style="fill:#6D28D9">INGESTION MODULE  (pdf_ingestion.py)</text>
+  <text x="40" y="330" text-anchor="start" class="group" style="fill:#9A3412">QUESTION ANSWERING  (ask_pdf.py / pdf_app.py)</text>
+  <rect x="40" y="130" width="170" height="100" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="125.0" y="176" text-anchor="middle" class="node" style="fill:#0F172A">PDF file</text>
+  <text x="125.0" y="202" text-anchor="middle" class="sub" style="fill:#475569">manual.pdf</text>
+  <rect x="242" y="130" width="170" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="327.0" y="166" text-anchor="middle" class="node" style="fill:#3B0764">Extract</text>
+  <text x="327.0" y="192" text-anchor="middle" class="sub" style="fill:#6D28D9">pypdf, page</text>
+  <text x="327.0" y="212" text-anchor="middle" class="sub" style="fill:#6D28D9">by page</text>
+  <path d="M210 180 L240 180" class="line"/>
+  <rect x="444" y="130" width="170" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="529.0" y="166" text-anchor="middle" class="node" style="fill:#3B0764">Clean</text>
+  <text x="529.0" y="192" text-anchor="middle" class="sub" style="fill:#6D28D9">hyphens, spaces,</text>
+  <text x="529.0" y="212" text-anchor="middle" class="sub" style="fill:#6D28D9">page numbers</text>
+  <path d="M412 180 L442 180" class="line"/>
+  <rect x="646" y="130" width="170" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="731.0" y="166" text-anchor="middle" class="node" style="fill:#3B0764">Chunk</text>
+  <text x="731.0" y="192" text-anchor="middle" class="sub" style="fill:#6D28D9">per page, 800</text>
+  <text x="731.0" y="212" text-anchor="middle" class="sub" style="fill:#6D28D9">chars + overlap</text>
+  <path d="M614 180 L644 180" class="line"/>
+  <rect x="848" y="130" width="170" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="933.0" y="166" text-anchor="middle" class="node" style="fill:#3B0764">Embed</text>
+  <text x="933.0" y="192" text-anchor="middle" class="sub" style="fill:#6D28D9">text-embedding-</text>
+  <text x="933.0" y="212" text-anchor="middle" class="sub" style="fill:#6D28D9">3-small</text>
+  <path d="M816 180 L846 180" class="line"/>
+  <rect x="1050" y="130" width="120" height="320" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1110.0" y="216" text-anchor="middle" class="node" style="fill:#FFFFFF;font-size:19px">Pinecone</text>
+  <text x="1110.0" y="242" text-anchor="middle" class="sub" style="fill:#DBEAFE">pdf-docs</text>
+  <text x="1110.0" y="262" text-anchor="middle" class="sub" style="fill:#DBEAFE"></text>
+  <text x="1110.0" y="282" text-anchor="middle" class="sub" style="fill:#DBEAFE">id:</text>
+  <text x="1110.0" y="302" text-anchor="middle" class="sub" style="fill:#DBEAFE">manual.pdf</text>
+  <text x="1110.0" y="322" text-anchor="middle" class="sub" style="fill:#DBEAFE">#p3-c0</text>
+  <text x="1110.0" y="342" text-anchor="middle" class="sub" style="fill:#DBEAFE"></text>
+  <text x="1110.0" y="362" text-anchor="middle" class="sub" style="fill:#DBEAFE">+ source,</text>
+  <text x="1110.0" y="382" text-anchor="middle" class="sub" style="fill:#DBEAFE">page, text</text>
+  <path d="M1040 180 L1048 180" class="line"/>
+  <path d="M1018 180 L1048 180" class="line"/>
+  <rect x="40" y="350" width="170" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="125.0" y="386" text-anchor="middle" class="node" style="fill:#7C2D12">Question</text>
+  <text x="125.0" y="412" text-anchor="middle" class="sub" style="fill:#9A3412">"How do I reset</text>
+  <text x="125.0" y="432" text-anchor="middle" class="sub" style="fill:#9A3412">the hub?"</text>
+  <rect x="242" y="350" width="170" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="327.0" y="396" text-anchor="middle" class="node" style="fill:#7C2D12">Embed</text>
+  <text x="327.0" y="422" text-anchor="middle" class="sub" style="fill:#9A3412">same model</text>
+  <path d="M210 400 L240 400" class="line"/>
+  <rect x="444" y="350" width="170" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="529.0" y="386" text-anchor="middle" class="node" style="fill:#7C2D12">Retrieve</text>
+  <text x="529.0" y="412" text-anchor="middle" class="sub" style="fill:#9A3412">top 5, min score,</text>
+  <text x="529.0" y="432" text-anchor="middle" class="sub" style="fill:#9A3412">optional PDF filter</text>
+  <path d="M412 400 L442 400" class="line"/>
+  <rect x="646" y="350" width="170" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="731.0" y="386" text-anchor="middle" class="node" style="fill:#7C2D12">gpt-4o-mini</text>
+  <text x="731.0" y="412" text-anchor="middle" class="sub" style="fill:#9A3412">answers only from</text>
+  <text x="731.0" y="432" text-anchor="middle" class="sub" style="fill:#9A3412">the excerpts</text>
+  <path d="M614 400 L644 400" class="line"/>
+  <path d="M529.0 350 L529.0 300 L1048 300" class="line dashed"/>
+  <text x="760" y="292" text-anchor="middle" class="label">query</text>
+  <rect x="848" y="350" width="180" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="938.0" y="386" text-anchor="middle" class="node" style="fill:#064E3B">Answer</text>
+  <text x="938.0" y="412" text-anchor="middle" class="sub" style="fill:#047857">"Hold 15 s...</text>
+  <text x="938.0" y="432" text-anchor="middle" class="sub" style="fill:#047857">[manual.pdf p.1]"</text>
+  <path d="M816 400 L846 400" class="line"/>
+  <text x="600" y="500" text-anchor="middle" class="note">Chunking each page separately gives every chunk an exact page number for citations.</text>
+</svg>

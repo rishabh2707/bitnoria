@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="560"
+     viewBox="0 0 1200 560"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">How Vector Indexes Find Neighbours Fast</title>
+  <desc id="desc">Brute force compares the query with every vector. HNSW hops through a navigable graph toward the nearest neighbours. IVF groups vectors into clusters and searches only the clusters nearest to the query.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">How Vector Indexes Find Neighbours Fast</text>
+  <rect x="50" y="90" width="350" height="400" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="225" y="122" text-anchor="middle" class="node" style="fill:#EA580C">Brute force (flat)</text>
+  <text x="225" y="147" text-anchor="middle" class="sub">compare with EVERY vector</text>
+  <path d="M225 300 L174 211" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L269 192" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L235 263" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L97 297" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L91 279" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L100 197" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L203 373" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L116 229" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L262 402" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L247 270" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L363 186" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L329 245" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L122 203" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L169 371" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L132 315" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L265 264" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L239 190" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L97 224" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L277 278" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L171 316" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L211 247" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L310 343" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L151 313" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L232 385" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L292 244" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L364 203" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L201 357" stroke="#FDBA74" stroke-width="1"/>
+  <path d="M225 300 L124 292" stroke="#FDBA74" stroke-width="1"/>
+  <circle cx="174" cy="211" r="4.5" fill="#94A3B8"/>
+  <circle cx="269" cy="192" r="4.5" fill="#94A3B8"/>
+  <circle cx="235" cy="263" r="4.5" fill="#94A3B8"/>
+  <circle cx="97" cy="297" r="4.5" fill="#94A3B8"/>
+  <circle cx="91" cy="279" r="4.5" fill="#94A3B8"/>
+  <circle cx="100" cy="197" r="4.5" fill="#94A3B8"/>
+  <circle cx="203" cy="373" r="4.5" fill="#94A3B8"/>
+  <circle cx="116" cy="229" r="4.5" fill="#94A3B8"/>
+  <circle cx="262" cy="402" r="4.5" fill="#94A3B8"/>
+  <circle cx="247" cy="270" r="4.5" fill="#94A3B8"/>
+  <circle cx="363" cy="186" r="4.5" fill="#94A3B8"/>
+  <circle cx="329" cy="245" r="4.5" fill="#94A3B8"/>
+  <circle cx="122" cy="203" r="4.5" fill="#94A3B8"/>
+  <circle cx="169" cy="371" r="4.5" fill="#94A3B8"/>
+  <circle cx="132" cy="315" r="4.5" fill="#94A3B8"/>
+  <circle cx="265" cy="264" r="4.5" fill="#94A3B8"/>
+  <circle cx="239" cy="190" r="4.5" fill="#94A3B8"/>
+  <circle cx="97" cy="224" r="4.5" fill="#94A3B8"/>
+  <circle cx="277" cy="278" r="4.5" fill="#94A3B8"/>
+  <circle cx="171" cy="316" r="4.5" fill="#94A3B8"/>
+  <circle cx="211" cy="247" r="4.5" fill="#94A3B8"/>
+  <circle cx="310" cy="343" r="4.5" fill="#94A3B8"/>
+  <circle cx="151" cy="313" r="4.5" fill="#94A3B8"/>
+  <circle cx="232" cy="385" r="4.5" fill="#94A3B8"/>
+  <circle cx="292" cy="244" r="4.5" fill="#94A3B8"/>
+  <circle cx="364" cy="203" r="4.5" fill="#94A3B8"/>
+  <circle cx="201" cy="357" r="4.5" fill="#94A3B8"/>
+  <circle cx="124" cy="292" r="4.5" fill="#94A3B8"/>
+  <circle cx="225" cy="300" r="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="3"/>
+  <text x="237" y="290" text-anchor="start" class="label" style="fill:#EA580C;font-weight:bold">query</text>
+  <text x="225" y="470" text-anchor="middle" class="group" style="fill:#EA580C">exact, O(N) - slow at scale</text>
+  <rect x="425" y="90" width="350" height="400" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="600" y="122" text-anchor="middle" class="node" style="fill:#2563EB">HNSW graph</text>
+  <text x="600" y="147" text-anchor="middle" class="sub">hop through a layered graph</text>
+  <path d="M466 335 L473 343" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M466 335 L472 359" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M677 313 L657 318" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M677 313 L623 284" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M709 250 L693 243" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M709 250 L733 211" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M657 318 L677 313" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M657 318 L623 284" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M623 284 L626 238" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M623 284 L657 318" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M699 402 L693 382" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M699 402 L643 413" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M592 334 L567 335" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M592 334 L562 311" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M473 343 L466 335" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M473 343 L472 359" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M643 413 L614 387" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M643 413 L699 402" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M693 243 L709 250" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M693 243 L733 211" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M567 335 L562 311" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M567 335 L592 334" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M462 286 L456 276" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M462 286 L478 283" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M504 203 L506 231" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M504 203 L493 234" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M472 359 L473 343" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M472 359 L466 335" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M493 234 L506 231" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M493 234 L504 203" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M568 384 L559 387" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M568 384 L614 387" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M478 283 L462 286" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M478 283 L456 276" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M614 387 L643 413" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M614 387 L568 384" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M693 382 L699 402" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M693 382 L731 341" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M536 275 L523 291" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M536 275 L562 311" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M559 387 L568 384" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M559 387 L567 335" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M733 211 L709 250" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M733 211 L693 243" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M506 231 L493 234" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M506 231 L504 203" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M523 291 L536 275" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M523 291 L562 311" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M626 238 L623 284" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M626 238 L693 243" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M456 276 L462 286" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M456 276 L478 283" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M562 311 L567 335" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M562 311 L592 334" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M731 341 L693 382" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M731 341 L677 313" stroke="#BFDBFE" stroke-width="1.2"/>
+  <path d="M456 276 L478 283" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M478 283 L523 291" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M523 291 L562 311" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M562 311 L592 334" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrow)"/>
+  <circle cx="466" cy="335" r="4.5" fill="#94A3B8"/>
+  <circle cx="677" cy="313" r="4.5" fill="#94A3B8"/>
+  <circle cx="709" cy="250" r="4.5" fill="#94A3B8"/>
+  <circle cx="657" cy="318" r="4.5" fill="#94A3B8"/>
+  <circle cx="623" cy="284" r="4.5" fill="#94A3B8"/>
+  <circle cx="699" cy="402" r="4.5" fill="#94A3B8"/>
+  <circle cx="592" cy="334" r="4.5" fill="#94A3B8"/>
+  <circle cx="473" cy="343" r="4.5" fill="#94A3B8"/>
+  <circle cx="643" cy="413" r="4.5" fill="#94A3B8"/>
+  <circle cx="693" cy="243" r="4.5" fill="#94A3B8"/>
+  <circle cx="567" cy="335" r="4.5" fill="#94A3B8"/>
+  <circle cx="462" cy="286" r="4.5" fill="#94A3B8"/>
+  <circle cx="504" cy="203" r="4.5" fill="#94A3B8"/>
+  <circle cx="472" cy="359" r="4.5" fill="#94A3B8"/>
+  <circle cx="493" cy="234" r="4.5" fill="#94A3B8"/>
+  <circle cx="568" cy="384" r="4.5" fill="#94A3B8"/>
+  <circle cx="478" cy="283" r="4.5" fill="#94A3B8"/>
+  <circle cx="614" cy="387" r="4.5" fill="#94A3B8"/>
+  <circle cx="693" cy="382" r="4.5" fill="#94A3B8"/>
+  <circle cx="536" cy="275" r="4.5" fill="#94A3B8"/>
+  <circle cx="559" cy="387" r="4.5" fill="#94A3B8"/>
+  <circle cx="733" cy="211" r="4.5" fill="#94A3B8"/>
+  <circle cx="506" cy="231" r="4.5" fill="#94A3B8"/>
+  <circle cx="523" cy="291" r="4.5" fill="#94A3B8"/>
+  <circle cx="626" cy="238" r="4.5" fill="#94A3B8"/>
+  <circle cx="456" cy="276" r="4.5" fill="#94A3B8"/>
+  <circle cx="562" cy="311" r="4.5" fill="#94A3B8"/>
+  <circle cx="731" cy="341" r="4.5" fill="#94A3B8"/>
+  <circle cx="600" cy="300" r="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+  <text x="612" y="290" text-anchor="start" class="label" style="fill:#2563EB;font-weight:bold">query</text>
+  <text x="600" y="470" text-anchor="middle" class="group" style="fill:#2563EB">fast + high recall (Pinecone, FAISS)</text>
+  <rect x="800" y="90" width="350" height="400" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="975" y="122" text-anchor="middle" class="node" style="fill:#059669">IVF clusters</text>
+  <text x="975" y="147" text-anchor="middle" class="sub">search only nearest clusters</text>
+  <circle cx="900" cy="220" r="72" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="1055" cy="230" r="72" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="910" cy="370" r="72" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="1055" cy="375" r="72" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="883" cy="192" r="4.5" fill="#94A3B8"/>
+  <circle cx="931" cy="268" r="4.5" fill="#94A3B8"/>
+  <circle cx="935" cy="251" r="4.5" fill="#94A3B8"/>
+  <circle cx="932" cy="244" r="4.5" fill="#94A3B8"/>
+  <circle cx="873" cy="222" r="4.5" fill="#94A3B8"/>
+  <circle cx="886" cy="173" r="4.5" fill="#94A3B8"/>
+  <circle cx="1008" cy="208" r="4.5" fill="#94A3B8"/>
+  <circle cx="1031" cy="249" r="4.5" fill="#94A3B8"/>
+  <circle cx="1101" cy="225" r="4.5" fill="#94A3B8"/>
+  <circle cx="1099" cy="279" r="4.5" fill="#94A3B8"/>
+  <circle cx="1101" cy="216" r="4.5" fill="#94A3B8"/>
+  <circle cx="1027" cy="203" r="4.5" fill="#94A3B8"/>
+  <circle cx="880" cy="340" r="4.5" fill="#94A3B8"/>
+  <circle cx="922" cy="410" r="4.5" fill="#94A3B8"/>
+  <circle cx="944" cy="368" r="4.5" fill="#94A3B8"/>
+  <circle cx="925" cy="400" r="4.5" fill="#94A3B8"/>
+  <circle cx="868" cy="386" r="4.5" fill="#94A3B8"/>
+  <circle cx="951" cy="398" r="4.5" fill="#94A3B8"/>
+  <circle cx="1080" cy="373" r="4.5" fill="#94A3B8"/>
+  <circle cx="1023" cy="404" r="4.5" fill="#94A3B8"/>
+  <circle cx="1038" cy="405" r="4.5" fill="#94A3B8"/>
+  <circle cx="1102" cy="365" r="4.5" fill="#94A3B8"/>
+  <circle cx="1045" cy="420" r="4.5" fill="#94A3B8"/>
+  <circle cx="1077" cy="342" r="4.5" fill="#94A3B8"/>
+  <circle cx="1045" cy="300" r="8" fill="#FFFFFF" stroke="#059669" stroke-width="3"/>
+  <text x="1057" y="290" text-anchor="start" class="label" style="fill:#059669;font-weight:bold">query</text>
+  <text x="975" y="470" text-anchor="middle" class="group" style="fill:#059669">fast, tune nprobe for recall</text>
+  <text x="600" y="530" text-anchor="middle" class="note">ANN = Approximate Nearest Neighbour: trade a tiny bit of accuracy for 100-1000x speed.</text>
+</svg>

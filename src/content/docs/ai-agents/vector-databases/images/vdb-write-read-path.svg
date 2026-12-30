@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="530"
+     viewBox="0 0 1200 530"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Write Path and Read Path</title>
+  <desc id="desc">Documents are chunked, embedded and upserted into a Pinecone index. A user question is embedded with the same model and queried to get the top-K matches for a search UI or an LLM.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="530" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Write Path and Read Path</text>
+  <text x="40" y="110" text-anchor="start" class="group" style="fill:#6D28D9">WRITE PATH (ingestion, once / on change)</text>
+  <text x="40" y="330" text-anchor="start" class="group" style="fill:#9A3412">READ PATH (every user query)</text>
+  <rect x="40" y="130" width="165" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="122.5" y="166" text-anchor="middle" class="node" style="fill:#3B0764">Documents</text>
+  <text x="122.5" y="192" text-anchor="middle" class="sub" style="fill:#6D28D9">PDF, MD, FAQ,</text>
+  <text x="122.5" y="212" text-anchor="middle" class="sub" style="fill:#6D28D9">products</text>
+  <rect x="245" y="130" width="165" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="327.5" y="166" text-anchor="middle" class="node" style="fill:#3B0764">Clean + chunk</text>
+  <text x="327.5" y="192" text-anchor="middle" class="sub" style="fill:#6D28D9">500-1000 chars,</text>
+  <text x="327.5" y="212" text-anchor="middle" class="sub" style="fill:#6D28D9">with overlap</text>
+  <rect x="450" y="130" width="165" height="100" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="532.5" y="166" text-anchor="middle" class="node" style="fill:#3B0764">Embed</text>
+  <text x="532.5" y="192" text-anchor="middle" class="sub" style="fill:#6D28D9">text-embedding-</text>
+  <text x="532.5" y="212" text-anchor="middle" class="sub" style="fill:#6D28D9">3-small</text>
+  <rect x="40" y="350" width="165" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="122.5" y="386" text-anchor="middle" class="node" style="fill:#7C2D12">User question</text>
+  <text x="122.5" y="412" text-anchor="middle" class="sub" style="fill:#9A3412">"Can I return</text>
+  <text x="122.5" y="432" text-anchor="middle" class="sub" style="fill:#9A3412">a TV?"</text>
+  <rect x="245" y="350" width="165" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="327.5" y="386" text-anchor="middle" class="node" style="fill:#7C2D12">Embed</text>
+  <text x="327.5" y="412" text-anchor="middle" class="sub" style="fill:#9A3412">the SAME</text>
+  <text x="327.5" y="432" text-anchor="middle" class="sub" style="fill:#9A3412">model</text>
+  <rect x="450" y="350" width="165" height="100" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="532.5" y="386" text-anchor="middle" class="node" style="fill:#7C2D12">Query</text>
+  <text x="532.5" y="412" text-anchor="middle" class="sub" style="fill:#9A3412">top_k + metadata</text>
+  <text x="532.5" y="432" text-anchor="middle" class="sub" style="fill:#9A3412">filter</text>
+  <rect x="660" y="200" width="200" height="180" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="760.0" y="266" text-anchor="middle" class="node" style="fill:#FFFFFF;font-size:21px">Pinecone index</text>
+  <text x="760.0" y="292" text-anchor="middle" class="sub" style="fill:#DBEAFE">id + vector</text>
+  <text x="760.0" y="312" text-anchor="middle" class="sub" style="fill:#DBEAFE">+ metadata</text>
+  <text x="760.0" y="332" text-anchor="middle" class="sub" style="fill:#DBEAFE">ANN search</text>
+  <rect x="905" y="350" width="130" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="970.0" y="386" text-anchor="middle" class="node" style="fill:#064E3B">Top-K</text>
+  <text x="970.0" y="412" text-anchor="middle" class="sub" style="fill:#047857">matches</text>
+  <text x="970.0" y="432" text-anchor="middle" class="sub" style="fill:#047857">+ scores</text>
+  <rect x="1065" y="350" width="115" height="100" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1122.5" y="386" text-anchor="middle" class="node" style="fill:#064E3B">App / LLM</text>
+  <text x="1122.5" y="412" text-anchor="middle" class="sub" style="fill:#047857">search UI</text>
+  <text x="1122.5" y="432" text-anchor="middle" class="sub" style="fill:#047857">or RAG</text>
+  <path d="M205 180 L243 180" class="line"/>
+  <path d="M410 180 L448 180" class="line"/>
+  <path d="M615 180 L640 180 L640 250 L658 250" class="line"/>
+  <text x="637" y="168" text-anchor="middle" class="label">upsert</text>
+  <path d="M205 400 L243 400" class="line"/>
+  <path d="M410 400 L448 400" class="line"/>
+  <path d="M615 400 L640 400 L640 330 L658 330" class="line"/>
+  <text x="637" y="420" text-anchor="middle" class="label">query</text>
+  <path d="M860 330 L880 330 L880 400 L903 400" class="line"/>
+  <path d="M1035 400 L1063 400" class="line"/>
+  <text x="600" y="500" text-anchor="middle" class="note">Rule #1: the query must be embedded with the same model (and dimensions) as the documents.</text>
+</svg>

@@ -105,6 +105,31 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: 'Vector Databases',
+          items: [
+            {
+              label: 'Phase 1 – Foundations',
+              items: [{ autogenerate: { directory: 'ai-agents/vector-databases/phase-1-foundations' } }],
+            },
+            {
+              label: 'Phase 2 – Embeddings',
+              items: [{ autogenerate: { directory: 'ai-agents/vector-databases/phase-2-embeddings' } }],
+            },
+            {
+              label: 'Phase 3 – Vector Databases',
+              items: [{ autogenerate: { directory: 'ai-agents/vector-databases/phase-3-vector-databases' } }],
+            },
+            {
+              label: 'Phase 4 – Building Applications',
+              items: [{ autogenerate: { directory: 'ai-agents/vector-databases/phase-4-building-applications' } }],
+            },
+            {
+              label: 'Phase 5 – Advanced and Production',
+              items: [{ autogenerate: { directory: 'ai-agents/vector-databases/phase-5-advanced-and-production' } }],
+            },
+          ],
+        },
       ],
     }),
   ],

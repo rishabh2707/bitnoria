@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="450"
+     viewBox="0 0 1200 450"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">Retrieval-Augmented Generation (RAG)</title>
+  <desc id="desc">The question is embedded, relevant chunks are retrieved from Pinecone, a prompt is built from rules, context and question, and the LLM generates a grounded answer with citations. If nothing relevant is found the assistant says it does not know.</desc>
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#64748B"/>
+    </marker>
+    <style>
+      .heading { font: bold 28px Arial; fill: #0F172A; }
+      .node { font: bold 19px Arial; }
+      .sub { font: 15px Arial; fill: #475569; }
+      .small { font: 13px Arial; fill: #475569; }
+      .note { font: italic 16px Arial; fill: #334155; }
+      .group { font: bold 16px Arial; fill: #334155; }
+      .label { font: 14px Arial; fill: #334155; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; }
+      .mono { font: 13px 'Courier New', monospace; fill: #334155; }
+      .line { stroke: #64748B; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #94A3B8; stroke-width: 1.5; fill: none; }
+      .dashed { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="450" fill="#FFFFFF"/>
+  <text x="600.0" y="52" text-anchor="middle" class="heading">Retrieval-Augmented Generation (RAG)</text>
+  <rect x="40" y="150" width="160" height="120" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <text x="120.0" y="196" text-anchor="middle" class="node" style="fill:#7C2D12">Question</text>
+  <text x="120.0" y="222" text-anchor="middle" class="sub" style="fill:#9A3412">"Can I return</text>
+  <text x="120.0" y="242" text-anchor="middle" class="sub" style="fill:#9A3412">a TV after 40 days?"</text>
+  <rect x="236" y="150" width="160" height="120" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="316.0" y="196" text-anchor="middle" class="node" style="fill:#3B0764">Embed</text>
+  <text x="316.0" y="222" text-anchor="middle" class="sub" style="fill:#6D28D9">text-embedding-</text>
+  <text x="316.0" y="242" text-anchor="middle" class="sub" style="fill:#6D28D9">3-small</text>
+  <path d="M200 210 L234 210" class="line"/>
+  <rect x="432" y="150" width="160" height="120" rx="12" fill="url(#blue)" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="512.0" y="196" text-anchor="middle" class="node" style="fill:#FFFFFF">Retrieve</text>
+  <text x="512.0" y="222" text-anchor="middle" class="sub" style="fill:#DBEAFE">Pinecone top-k</text>
+  <text x="512.0" y="242" text-anchor="middle" class="sub" style="fill:#DBEAFE">+ filter + min score</text>
+  <path d="M396 210 L430 210" class="line"/>
+  <rect x="628" y="150" width="160" height="120" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="708.0" y="196" text-anchor="middle" class="node" style="fill:#0F172A">Build prompt</text>
+  <text x="708.0" y="222" text-anchor="middle" class="sub" style="fill:#475569">system rules +</text>
+  <text x="708.0" y="242" text-anchor="middle" class="sub" style="fill:#475569">context + question</text>
+  <path d="M592 210 L626 210" class="line"/>
+  <rect x="824" y="150" width="160" height="120" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="904.0" y="196" text-anchor="middle" class="node" style="fill:#3B0764">LLM</text>
+  <text x="904.0" y="222" text-anchor="middle" class="sub" style="fill:#6D28D9">gpt-4o-mini</text>
+  <text x="904.0" y="242" text-anchor="middle" class="sub" style="fill:#6D28D9">(MODEL_NAME)</text>
+  <path d="M788 210 L822 210" class="line"/>
+  <rect x="1020" y="150" width="160" height="120" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="1100.0" y="196" text-anchor="middle" class="node" style="fill:#064E3B">Answer</text>
+  <text x="1100.0" y="222" text-anchor="middle" class="sub" style="fill:#047857">grounded +</text>
+  <text x="1100.0" y="242" text-anchor="middle" class="sub" style="fill:#047857">[source] citations</text>
+  <path d="M984 210 L1018 210" class="line"/>
+  <path d="M452 100 L768 100" stroke="none"/>
+  <text x="316.0" y="120" text-anchor="middle" class="group" style="fill:#1D4ED8">R - Retrieval</text>
+  <text x="708.0" y="120" text-anchor="middle" class="group" style="fill:#475569">A - Augmentation</text>
+  <text x="1002.0" y="120" text-anchor="middle" class="group" style="fill:#6D28D9">G - Generation</text>
+  <rect x="330" y="320" width="540" height="100" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+  <text x="600.0" y="366" text-anchor="middle" class="node" style="fill:#1E3A8A">No relevant chunk above the threshold?</text>
+  <text x="600.0" y="392" text-anchor="middle" class="sub" style="fill:#1D4ED8">answer "I don't know" instead of guessing</text>
+  <path d="M512.0 272 L512.0 318" class="line dashed"/>
+</svg>
